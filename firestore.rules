@@ -1,0 +1,1230 @@
+rules_version = '2';
+
+// ============================================================================
+// DocuReady /workspace CRM — Cloud Firestore Security Rules (Prototype)
+// ============================================================================
+//
+// Authentication Architecture:
+//   1. Every client holds a Firebase Anonymous Auth token (request.auth != null).
+//   2. Staff login binds workspace_sessions/{request.auth.uid} to a live user
+//      record in users/{user_id}, verified against auth_lookup/{cred_hash}
+//      where cred_hash = SHA-256(user_id + ":" + 6-digit PIN).
+//   3. All role checks (SUPERADMIN, ADMIN, CALLER) derive exclusively from the
+//      verified server-persisted users/{user_id} document linked via the active
+//      workspace_sessions/{request.auth.uid} and auth_lookup/{cred_hash}.
+//
+// ============================================================================
+// Assumed Data Model
+// ============================================================================
+//
+// Collection: system_meta
+// Document ID: "bootstrap"
+// Fields:
+//   - initialized: bool (required, must be true)
+//   - seeded_at: string (required, ISO-8601 timestamp, 20..35 chars)
+//
+// Document ID: "counters"
+// Fields:
+//   - next_ref_number: int (required, >= 1000 && <= 100000000, monotonic)
+//   - updated_at: string (required, ISO-8601 timestamp, 20..35 chars)
+//
+// Document ID: "pool_calendar"
+// Fields:
+//   - gcal_event_id: string (required, 1..256 chars)
+//   - refill_reminder_date_ist: string (required, ^\d{4}-\d{2}-\d{2}$)
+//   - unassigned_pool_count: int (required, 0..1000000)
+//   - owner_email: string (required, valid email, 5..150 chars)
+//   - html_link: string | null (required key, valid http/https URL <= 500 chars or null)
+//   - updated_at: string (required, ISO-8601 timestamp, 20..35 chars)
+//
+// Collection: users
+// Document ID: {userId} (string, 2..100 chars)
+// Fields:
+//   - id: string (required, == userId, immutable)
+//   - name: string (required, 2..100 chars)
+//   - mobile_number: string (required, 10-digit mobile ^\d{10}$)
+//   - pin_hash: string (required, 64-char lowercase SHA-256 hex)
+//   - role: string (required, 'SUPERADMIN' | 'ADMIN' | 'CALLER')
+//   - payout_cycle: string (required, 'WEEKLY' | 'MONTHLY')
+//   - payout_destination_masked: string | null (optional/nullable, <= 150 chars)
+//   - daily_quota: int (required, 0..250)
+//   - is_active: bool (required)
+//   - must_change_pin: bool (required)
+//   - failed_pin_attempts: int (required, 0..5)
+//   - is_locked: bool (required)
+//   - created_at: string (required, ISO-8601 timestamp, immutable)
+//   - updated_at: string (required, ISO-8601 timestamp)
+//
+// Collection: mobile_to_uid
+// Document ID: {mobile} (10-digit mobile ^\d{10}$)
+// Fields:
+//   - user_id: string (required, 2..100 chars)
+//   - updated_at: string (required, ISO-8601 timestamp)
+//
+// Collection: auth_lookup
+// Document ID: {credHash} (64-char lowercase SHA-256 hex)
+// Fields:
+//   - user_id: string (required, 2..100 chars, immutable)
+//   - role: string (required, 'SUPERADMIN' | 'ADMIN' | 'CALLER', immutable for non-superadmin)
+//   - pin_hash: string (optional, 64-char lowercase SHA-256 hex; omitted only in starter seed)
+//   - created_at: string (required, ISO-8601 timestamp)
+//
+// Collection: login_guards
+// Document ID: {userId} (2..100 chars)
+// Fields:
+//   - user_id: string (required, == userId, immutable)
+//   - failed_attempts: int (required, 0..5)
+//   - is_locked: bool (required)
+//   - is_active: bool (required)
+//   - updated_at: string (required, ISO-8601 timestamp)
+//
+// Collection: workspace_sessions
+// Document ID: {authUid} (must equal request.auth.uid)
+// Fields:
+//   - auth_uid: string (required, == authUid)
+//   - user_id: string (required, 2..100 chars)
+//   - cred_hash: string (required, 64-char lowercase SHA-256 hex)
+//   - updated_at: string (required, ISO-8601 timestamp)
+//
+// Collection: leads
+// Document ID: {leadId} (2..100 chars)
+// Fields:
+//   - id: string (required, == leadId, immutable)
+//   - business_name: string (required, 2..200 chars)
+//   - contact_person: string (required, 1..150 chars)
+//   - phone_number: string (required, ^\d{10}$)
+//   - city: string (required, 1..100 chars)
+//   - category: string (required, 1..100 chars)
+//   - source: string (required, 'DRIP_POOL' | 'SELF_SOURCED', immutable)
+//   - reference_code: string (required, ^DR-\d{4,10}$, immutable)
+//   - assigned_to: string | null (required key, 2..100 chars when non-null)
+//   - released_date: string | null (required key, ISO-8601 timestamp when assigned_to != null)
+//   - status: string (required, valid LeadStatus enum; INTERESTED_WA/HIGH_TICKET_GROUP require mockup_agreed == true)
+//   - service_pitched: string | null (required key, valid ServicePillar enum or null)
+//   - service_variant: string | null (required key, valid ServiceVariant enum or null)
+//   - mockup_agreed: bool (required)
+//   - whatsapp_consent: bool (required)
+//   - is_verified_handoff: bool (required)
+//   - mockup_direction: string | null (required key, <= 500 chars)
+//   - review_window: string | null (required key, <= 150 chars)
+//   - estimated_budget: string | null (required key, <= 100 chars)
+//   - notes: string | null (required key, <= 2000 chars)
+//   - is_canary: bool (required)
+//   - deal_value: number (required, 0..100000000)
+//   - collected_amount: number (required, 0..100000000)
+//   - payout_status: string (required, 'UNPAID' | 'PARTIAL_PAID' | 'PAID')
+//   - created_at: string (required, ISO-8601 timestamp, immutable)
+//   - updated_at: string (required, ISO-8601 timestamp)
+//
+// Collection: lead_phone_index
+// Document ID: {phone10} (^\d{10}$)
+// Fields:
+//   - phone_number: string (required, == phone10, immutable)
+//   - lead_id: string (required, 2..100 chars)
+//   - reference_code: string (required, ^DR-\d{4,10}$)
+//   - created_at: string (required, ISO-8601 timestamp, immutable)
+//
+// Collection: payment_milestones
+// Document ID: {milestoneId} (2..100 chars)
+// Fields:
+//   - id: string (required, == milestoneId, immutable)
+//   - lead_id: string (required, 2..100 chars, immutable)
+//   - caller_id: string (required, 2..100 chars, immutable)
+//   - stage: string (required, 'KICKOFF_50' | 'DELIVERY_50' | 'FULL_100' | 'REFUND_CLAWBACK', immutable)
+//   - amount_cleared: number (required, non-zero; negative for REFUND_CLAWBACK, positive otherwise, immutable)
+//   - commission_rate: number (required, 0..1, immutable)
+//   - commission_amount: number (required, signed per stage, immutable)
+//   - utr_ref: string | null (required key, 2..100 chars when non-null)
+//   - cleared_at: string (required, ISO-8601 timestamp, immutable)
+//   - payout_status: string (required, 'UNPAID' | 'PAID')
+//   - payout_statement_id: string | null (required key, 2..100 chars when non-null)
+//   - created_at: string (required, ISO-8601 timestamp, immutable)
+//
+// Collection: daily_attendance
+// Document ID: {docId} ({userId}_{YYYY-MM-DD})
+// Fields:
+//   - id: string (required, == docId, immutable)
+//   - user_id: string (required, 2..100 chars, immutable)
+//   - work_date_ist: string (required, ^\d{4}-\d{2}-\d{2}$, immutable)
+//   - is_working_day: bool (required, immutable)
+//   - first_login_at: string | null (required key, ISO-8601 timestamp when non-null)
+//   - dials_count: int (required, 0..10000)
+//   - reveals_count: int (required, 0..10000)
+//   - handoffs_count: int (required, 0..10000)
+//   - status: string (required, 'PRESENT' | 'PARTIAL' | 'ABSENT' | 'HOLIDAY')
+//   - updated_at: string (required, ISO-8601 timestamp)
+//
+// Collection: drip_run_logs
+// Document ID: {runDateIst} (^\d{4}-\d{2}-\d{2}$)
+// Fields:
+//   - id: string (required, == runDateIst, immutable)
+//   - run_date_ist: string (required, == runDateIst, immutable)
+//   - leads_assigned_count: int (required, 0..100000)
+//   - triggered_by: string (required, 'AUTO' | 'MANUAL')
+//   - per_caller_dripped: map (required, <= 200 entries)
+//   - admin_full_sweep: bool (required)
+//   - updated_at: string (required, ISO-8601 timestamp)
+//
+// Collection: payout_statements
+// Document ID: {statementId} (2..100 chars)
+// Fields:
+//   - id: string (required, == statementId, immutable)
+//   - caller_id: string (required, 2..100 chars, immutable)
+//   - month: string (required, ^\d{4}-\d{2}$, immutable)
+//   - settled_by: string (required, 2..100 chars, immutable)
+//   - settled_at: string (required, ISO-8601 timestamp, immutable)
+//   - milestone_ids: list (required, 1..500 string IDs)
+//   - total_commission_settled: number (required, -100000000..100000000)
+//   - statement_snapshot: map | null (required key, bounded Doc 6 snapshot map or null)
+//
+// Collection: activity_logs
+// Document ID: {logId} (2..120 chars)
+// Fields:
+//   - id: string (required, == logId, immutable)
+//   - user_id: string (required, 2..100 chars)
+//   - lead_id: string | null (required key, 2..100 chars when non-null)
+//   - action: string (required, valid AUDIT_ACTIONS enum)
+//   - ip_address: string (required, 1..100 chars)
+//   - metadata: string | null (required key, <= 1000 chars)
+//   - timestamp: string (required, ISO-8601 timestamp)
+//
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ========================================================================
+    // Default Deny
+    // ========================================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ========================================================================
+    // Generic Helpers
+    // ========================================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(authUid) {
+      return isAuthenticated() && request.auth.uid == authUid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidNullableString(val, minLen, maxLen) {
+      return val == null || isValidString(val, minLen, maxLen);
+    }
+
+    function isValidIsoTimestamp(val) {
+      return val is string &&
+             val.size() >= 20 &&
+             val.size() <= 35 &&
+             val.matches('^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?(Z|[+-]\\d{2}:\\d{2})$');
+    }
+
+    function isValidIstDate(val) {
+      return val is string &&
+             val.size() == 10 &&
+             val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidMonth(val) {
+      return val is string &&
+             val.size() == 7 &&
+             val.matches('^\\d{4}-\\d{2}$');
+    }
+
+    function isValidMobile10(val) {
+      return val is string &&
+             val.size() == 10 &&
+             val.matches('^\\d{10}$');
+    }
+
+    function isValidUrl(val) {
+      return val is string &&
+             val.size() >= 8 &&
+             val.size() <= 500 &&
+             (val.matches('^https://.*') || val.matches('^http://.*'));
+    }
+
+    function isValidEmail(val) {
+      return val is string &&
+             val.size() >= 5 &&
+             val.size() <= 150 &&
+             val.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    function isValidSha256(val) {
+      return val is string &&
+             val.size() == 64 &&
+             val.matches('^[a-f0-9]{64}$');
+    }
+
+    function isValidRefCode(val) {
+      return val is string &&
+             val.size() >= 7 &&
+             val.size() <= 13 &&
+             val.matches('^DR-\\d{4,10}$');
+    }
+
+    // ========================================================================
+    // Bootstrap & Single-Pass Session / RBAC Authority Helpers
+    // ========================================================================
+    function bootstrapPath() {
+      return /databases/$(database)/documents/system_meta/bootstrap;
+    }
+
+    // Only true during the single atomic batch that creates system_meta/bootstrap.
+    function isBootstrapSeed() {
+      return isAuthenticated() &&
+             !exists(bootstrapPath()) &&
+             existsAfter(bootstrapPath()) &&
+             getAfter(bootstrapPath()).data.initialized == true;
+    }
+
+    function sessionPath() {
+      return /databases/$(database)/documents/workspace_sessions/$(request.auth.uid);
+    }
+
+    function authLookupPath(credHash) {
+      return /databases/$(database)/documents/auth_lookup/$(credHash);
+    }
+
+    function userPath(userId) {
+      return /databases/$(database)/documents/users/$(userId);
+    }
+
+    function hasSessionTargets(s) {
+      return s.keys().hasAll(['auth_uid', 'user_id', 'cred_hash']) &&
+             s.auth_uid == request.auth.uid &&
+             isValidString(s.user_id, 2, 100) &&
+             isValidSha256(s.cred_hash) &&
+             exists(authLookupPath(s.cred_hash)) &&
+             exists(userPath(s.user_id));
+    }
+
+    function hasSessionDocs() {
+      return isAuthenticated() &&
+             exists(sessionPath()) &&
+             hasSessionTargets(get(sessionPath()).data);
+    }
+
+    function isLiveSessionState(s, l, u) {
+      return l.user_id == s.user_id &&
+             u.id == s.user_id &&
+             u.is_active == true &&
+             u.is_locked == false &&
+             (!('pin_hash' in l) || l.pin_hash == u.pin_hash) &&
+             (!('role' in l) || l.role == u.role);
+    }
+
+    function isActiveUserState(s, l, u) {
+      return isLiveSessionState(s, l, u) &&
+             u.must_change_pin == false;
+    }
+
+    function checkActiveRole(allowedRoles) {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && u.role in allowedRoles;
+    }
+
+    function isActiveWorkspaceUser() {
+      return hasSessionDocs() && checkActiveRole(['SUPERADMIN', 'ADMIN', 'CALLER']);
+    }
+
+    function isAdminOrSuper() {
+      return hasSessionDocs() && checkActiveRole(['SUPERADMIN', 'ADMIN']);
+    }
+
+    function isSuperadmin() {
+      return hasSessionDocs() && checkActiveRole(['SUPERADMIN']);
+    }
+
+    // Post-batch verification for workspace_sessions creation/update (handles login + change-pin batch).
+    function hasValidPostBatchCredentialMatch(userId, credHash) {
+      let lookup = getAfter(authLookupPath(credHash)).data;
+      let user = getAfter(userPath(userId)).data;
+      return lookup.user_id == userId &&
+             user.id == userId &&
+             user.is_active == true &&
+             user.is_locked == false &&
+             (!('pin_hash' in lookup) || lookup.pin_hash == user.pin_hash) &&
+             (!('role' in lookup) || lookup.role == user.role);
+    }
+
+    function isVerifiedSessionBinding(userId, credHash) {
+      return existsAfter(authLookupPath(credHash)) &&
+             existsAfter(userPath(userId)) &&
+             hasValidPostBatchCredentialMatch(userId, credHash);
+    }
+
+    // ========================================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ========================================================================
+    function isValidBootstrap(data) {
+      return hasRequiredFields(['initialized', 'seeded_at']) &&
+             hasOnlyAllowedFields(['initialized', 'seeded_at']) &&
+             data.initialized == true &&
+             isValidIsoTimestamp(data.seeded_at);
+    }
+
+    function isValidCounters(data) {
+      return hasRequiredFields(['next_ref_number', 'updated_at']) &&
+             hasOnlyAllowedFields(['next_ref_number', 'updated_at']) &&
+             data.next_ref_number is int &&
+             data.next_ref_number >= 1000 &&
+             data.next_ref_number <= 100000000 &&
+             isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidPoolCalendar(data) {
+      let required = [
+        'gcal_event_id', 'refill_reminder_date_ist', 'unassigned_pool_count',
+        'owner_email', 'html_link', 'updated_at'
+      ];
+      return hasRequiredFields(required) &&
+             hasOnlyAllowedFields(required) &&
+             isValidString(data.gcal_event_id, 1, 256) &&
+             isValidIstDate(data.refill_reminder_date_ist) &&
+             data.unassigned_pool_count is int &&
+             data.unassigned_pool_count >= 0 &&
+             data.unassigned_pool_count <= 1000000 &&
+             isValidEmail(data.owner_email) &&
+             (data.html_link == null || isValidUrl(data.html_link)) &&
+             isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidUser(data, userId) {
+      let allowed = [
+        'id', 'name', 'mobile_number', 'pin_hash', 'role', 'payout_cycle',
+        'payout_destination_masked', 'daily_quota', 'base_salary_override',
+        'is_active', 'must_change_pin', 'failed_pin_attempts', 'is_locked',
+        'created_at', 'updated_at'
+      ];
+      let required = [
+        'id', 'name', 'mobile_number', 'pin_hash', 'role', 'payout_cycle',
+        'daily_quota', 'is_active', 'must_change_pin', 'failed_pin_attempts',
+        'is_locked', 'created_at', 'updated_at'
+      ];
+      return isValidString(userId, 2, 100) &&
+             hasRequiredFields(required) &&
+             hasOnlyAllowedFields(allowed) &&
+             data.id == userId &&
+             isValidString(data.name, 2, 100) &&
+             isValidMobile10(data.mobile_number) &&
+             isValidSha256(data.pin_hash) &&
+             data.role in ['SUPERADMIN', 'ADMIN', 'CALLER'] &&
+             data.payout_cycle in ['WEEKLY', 'MONTHLY'] &&
+             (!('payout_destination_masked' in data) || isValidNullableString(data.payout_destination_masked, 0, 150)) &&
+             data.daily_quota is int &&
+             data.daily_quota >= 0 &&
+             data.daily_quota <= 250 &&
+             (!('base_salary_override' in data) || data.base_salary_override == null || (data.base_salary_override is number && data.base_salary_override >= 0 && data.base_salary_override <= 1000000)) &&
+             data.is_active is bool &&
+             data.must_change_pin is bool &&
+             data.failed_pin_attempts is int &&
+             data.failed_pin_attempts >= 0 &&
+             data.failed_pin_attempts <= 5 &&
+             data.is_locked is bool &&
+             isValidIsoTimestamp(data.created_at) &&
+             isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidMobileToUid(data, mobile) {
+      return isValidMobile10(mobile) &&
+             hasRequiredFields(['user_id', 'updated_at']) &&
+             hasOnlyAllowedFields(['user_id', 'updated_at']) &&
+             isValidString(data.user_id, 2, 100) &&
+             isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidAuthLookup(data, credHash) {
+      return isValidSha256(credHash) &&
+             hasRequiredFields(['user_id', 'role', 'created_at']) &&
+             hasOnlyAllowedFields(['user_id', 'role', 'pin_hash', 'created_at']) &&
+             isValidString(data.user_id, 2, 100) &&
+             data.role in ['SUPERADMIN', 'ADMIN', 'CALLER'] &&
+             (!('pin_hash' in data) || isValidSha256(data.pin_hash)) &&
+             isValidIsoTimestamp(data.created_at);
+    }
+
+    function isValidLoginGuard(data, userId) {
+      return isValidString(userId, 2, 100) &&
+             hasRequiredFields(['user_id', 'failed_attempts', 'is_locked', 'is_active', 'updated_at']) &&
+             hasOnlyAllowedFields(['user_id', 'failed_attempts', 'is_locked', 'is_active', 'updated_at']) &&
+             data.user_id == userId &&
+             data.failed_attempts is int &&
+             data.failed_attempts >= 0 &&
+             data.failed_attempts <= 5 &&
+             data.is_locked is bool &&
+             data.is_active is bool &&
+             isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidWorkspaceSession(data, authUid) {
+      return isValidString(authUid, 2, 128) &&
+             hasRequiredFields(['auth_uid', 'user_id', 'cred_hash', 'updated_at']) &&
+             hasOnlyAllowedFields(['auth_uid', 'user_id', 'cred_hash', 'updated_at']) &&
+             data.auth_uid == authUid &&
+             isValidString(data.user_id, 2, 100) &&
+             isValidSha256(data.cred_hash) &&
+             isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidLead(data, leadId) {
+      let required = [
+        'id', 'business_name', 'contact_person', 'phone_number', 'city', 'category',
+        'source', 'reference_code', 'assigned_to', 'released_date', 'status',
+        'service_pitched', 'service_variant', 'mockup_agreed', 'whatsapp_consent',
+        'is_verified_handoff', 'mockup_direction', 'review_window', 'estimated_budget',
+        'notes', 'is_canary', 'deal_value', 'collected_amount', 'payout_status',
+        'created_at', 'updated_at'
+      ];
+      return isValidString(leadId, 2, 100) &&
+             data.keys().size() == 26 &&
+             hasOnlyAllowedFields(required) &&
+             data.id == leadId &&
+             isValidString(data.business_name, 2, 200) &&
+             isValidString(data.contact_person, 1, 150) &&
+             isValidMobile10(data.phone_number) &&
+             isValidString(data.city, 1, 100) &&
+             isValidString(data.category, 1, 100) &&
+             data.source in ['DRIP_POOL', 'SELF_SOURCED'] &&
+             isValidRefCode(data.reference_code) &&
+             (
+               (data.assigned_to == null && data.released_date == null) ||
+               (isValidString(data.assigned_to, 2, 100) && isValidIsoTimestamp(data.released_date))
+             ) &&
+             data.status in [
+               'NEW', 'INTERESTED_WA', 'HIGH_TICKET_GROUP', 'MEETING_BOOKED',
+               'CALLBACK', 'NOT_INTERESTED', 'NO_ANSWER', 'CLOSED_WON'
+             ] &&
+             (data.service_pitched == null || data.service_pitched in ['BRAND_IDENTITY', 'WEB_INFRASTRUCTURE', 'SOFTWARE_APPS']) &&
+             (data.service_variant == null || data.service_variant in [
+               'VECTORIAL_MARK', 'SYSTEM_IDENTITY_MATRIX', 'INDUSTRIAL_LIVERY_MATRIX',
+               'DIGITAL_NEXUS_CORE', 'ENTERPRISE_GRID', 'SYNAPSE_B2B_SUITE',
+               'MOBILE_UTILITY', 'CORE_ANDROID_RUNTIME', 'PROGRESSIVE_EDGE_PWA',
+               'FULL_STACK_APPLICATION'
+             ]) &&
+             data.mockup_agreed is bool &&
+             data.whatsapp_consent is bool &&
+             data.is_verified_handoff is bool &&
+             ((data.status != 'INTERESTED_WA' && data.status != 'HIGH_TICKET_GROUP') || data.mockup_agreed == true) &&
+             isValidNullableString(data.mockup_direction, 0, 500) &&
+             isValidNullableString(data.review_window, 0, 150) &&
+             isValidNullableString(data.estimated_budget, 0, 100) &&
+             isValidNullableString(data.notes, 0, 2000) &&
+             data.is_canary is bool &&
+             data.deal_value is number && data.deal_value >= 0 && data.deal_value <= 100000000 &&
+             data.collected_amount is number && data.collected_amount >= 0 && data.collected_amount <= 100000000 &&
+             data.payout_status in ['UNPAID', 'PARTIAL_PAID', 'PAID'] &&
+             isValidIsoTimestamp(data.created_at) &&
+             isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidLeadPhoneIndex(data, phone10) {
+      return isValidMobile10(phone10) &&
+             hasRequiredFields(['phone_number', 'lead_id', 'reference_code', 'created_at']) &&
+             hasOnlyAllowedFields(['phone_number', 'lead_id', 'reference_code', 'created_at']) &&
+             data.phone_number == phone10 &&
+             isValidString(data.lead_id, 2, 100) &&
+             isValidRefCode(data.reference_code) &&
+             isValidIsoTimestamp(data.created_at);
+    }
+
+    function isValidPaymentMilestone(data, milestoneId) {
+      let required = [
+        'id', 'lead_id', 'caller_id', 'stage', 'amount_cleared',
+        'commission_rate', 'commission_amount', 'utr_ref', 'cleared_at',
+        'payout_status', 'payout_statement_id', 'created_at'
+      ];
+      return isValidString(milestoneId, 2, 100) &&
+             hasRequiredFields(required) &&
+             hasOnlyAllowedFields(required) &&
+             data.id == milestoneId &&
+             isValidString(data.lead_id, 2, 100) &&
+             isValidString(data.caller_id, 2, 100) &&
+             data.stage in ['KICKOFF_50', 'DELIVERY_50', 'FULL_100', 'REFUND_CLAWBACK'] &&
+             data.amount_cleared is number &&
+             data.commission_rate is number &&
+             data.commission_rate >= 0 &&
+             data.commission_rate <= 1 &&
+             data.commission_amount is number &&
+             (
+               (data.stage == 'REFUND_CLAWBACK' &&
+                data.amount_cleared < 0 && data.amount_cleared >= -100000000 &&
+                data.commission_amount <= 0 && data.commission_amount >= -100000000) ||
+               (data.stage != 'REFUND_CLAWBACK' &&
+                data.amount_cleared > 0 && data.amount_cleared <= 100000000 &&
+                data.commission_amount >= 0 && data.commission_amount <= 100000000)
+             ) &&
+             isValidNullableString(data.utr_ref, 2, 100) &&
+             isValidIsoTimestamp(data.cleared_at) &&
+             data.payout_status in ['UNPAID', 'PAID'] &&
+             isValidNullableString(data.payout_statement_id, 2, 100) &&
+             isValidIsoTimestamp(data.created_at);
+    }
+
+    function isValidDailyAttendance(data, docId) {
+      let required = [
+        'id', 'user_id', 'work_date_ist', 'is_working_day', 'first_login_at',
+        'dials_count', 'reveals_count', 'handoffs_count', 'status', 'updated_at'
+      ];
+      return isValidString(docId, 13, 112) &&
+             hasRequiredFields(required) &&
+             hasOnlyAllowedFields(required) &&
+             data.id == docId &&
+             isValidString(data.user_id, 2, 100) &&
+             isValidIstDate(data.work_date_ist) &&
+             docId == data.user_id + '_' + data.work_date_ist &&
+             data.is_working_day is bool &&
+             (data.first_login_at == null || isValidIsoTimestamp(data.first_login_at)) &&
+             data.dials_count is int &&
+             data.dials_count >= 0 &&
+             data.dials_count <= 10000 &&
+             data.reveals_count is int &&
+             data.reveals_count >= 0 &&
+             data.reveals_count <= 10000 &&
+             data.handoffs_count is int &&
+             data.handoffs_count >= 0 &&
+             data.handoffs_count <= 10000 &&
+             data.status in ['PRESENT', 'PARTIAL', 'ABSENT', 'HOLIDAY'] &&
+             isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidDripRunLog(data, runDateIst) {
+      let required = [
+        'id', 'run_date_ist', 'leads_assigned_count', 'triggered_by',
+        'per_caller_dripped', 'admin_full_sweep', 'updated_at'
+      ];
+      return isValidIstDate(runDateIst) &&
+             hasRequiredFields(required) &&
+             hasOnlyAllowedFields(required) &&
+             data.id == runDateIst &&
+             data.run_date_ist == runDateIst &&
+             data.leads_assigned_count is int &&
+             data.leads_assigned_count >= 0 &&
+             data.leads_assigned_count <= 100000 &&
+             data.triggered_by in ['AUTO', 'MANUAL'] &&
+             data.per_caller_dripped is map &&
+             data.per_caller_dripped.size() <= 200 &&
+             data.admin_full_sweep is bool &&
+             isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidStatementSnapshot(snap) {
+      return snap == null || (
+        snap is map &&
+        snap.keys().hasAll([
+          'document_title', 'month', 'generated_at_ist',
+          'caller', 'attendance_metrics', 'compensation', 'milestones'
+        ]) &&
+        snap.keys().hasOnly([
+          'document_title', 'month', 'generated_at_ist',
+          'caller', 'attendance_metrics', 'compensation', 'milestones'
+        ]) &&
+        isValidString(snap.document_title, 2, 200) &&
+        isValidMonth(snap.month) &&
+        isValidIstDate(snap.generated_at_ist) &&
+        snap.caller is map && snap.caller.size() <= 10 &&
+        snap.attendance_metrics is map && snap.attendance_metrics.size() <= 15 &&
+        snap.compensation is map && snap.compensation.size() <= 15 &&
+        snap.milestones is list && snap.milestones.size() <= 500
+      );
+    }
+
+    function isValidPayoutStatement(data, statementId) {
+      let required = [
+        'id', 'caller_id', 'month', 'settled_by', 'settled_at',
+        'milestone_ids', 'total_commission_settled', 'statement_snapshot'
+      ];
+      return isValidString(statementId, 2, 100) &&
+             hasRequiredFields(required) &&
+             hasOnlyAllowedFields(required) &&
+             data.id == statementId &&
+             isValidString(data.caller_id, 2, 100) &&
+             isValidMonth(data.month) &&
+             isValidString(data.settled_by, 2, 100) &&
+             isValidIsoTimestamp(data.settled_at) &&
+             data.milestone_ids is list &&
+             data.milestone_ids.size() >= 1 &&
+             data.milestone_ids.size() <= 500 &&
+             isValidString(data.milestone_ids[0], 2, 100) &&
+             data.total_commission_settled is number &&
+             data.total_commission_settled >= -100000000 &&
+             data.total_commission_settled <= 100000000 &&
+             isValidStatementSnapshot(data.statement_snapshot);
+    }
+
+    function isValidActivityLog(data, logId) {
+      let required = ['id', 'user_id', 'lead_id', 'action', 'ip_address', 'metadata', 'timestamp'];
+      let validActions = [
+        'LOGIN_SUCCESS', 'LOGIN_FAILED', 'PIN_RESET', 'REVEAL_PHONE',
+        'STATUS_UPDATE', 'SELF_SOURCE_LEAD', 'ROUTE_TO_FOUNDER', 'ADMIN_OVERRIDE'
+      ];
+      return isValidString(logId, 2, 120) &&
+             hasRequiredFields(required) &&
+             hasOnlyAllowedFields(required) &&
+             data.id == logId &&
+             isValidString(data.user_id, 2, 100) &&
+             isValidNullableString(data.lead_id, 2, 100) &&
+             data.action in validActions &&
+             isValidString(data.ip_address, 1, 100) &&
+             isValidNullableString(data.metadata, 0, 1000) &&
+             isValidIsoTimestamp(data.timestamp);
+    }
+
+    // ========================================================================
+    // Single-Pass Per-Collection Authorization Helpers
+    // ========================================================================
+    function canCreateCounters() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && (
+        u.role == 'SUPERADMIN' ||
+        (u.role == 'CALLER' && request.resource.data.next_ref_number == 1001)
+      );
+    }
+
+    function canUpdateCounters() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && (
+        (u.role == 'SUPERADMIN' &&
+         request.resource.data.next_ref_number > resource.data.next_ref_number &&
+         request.resource.data.next_ref_number <= resource.data.next_ref_number + 10000) ||
+        (u.role == 'CALLER' &&
+         request.resource.data.next_ref_number == resource.data.next_ref_number + 1)
+      );
+    }
+
+    function canGetUser(userId) {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isLiveSessionState(s, l, u) && (
+        (u.must_change_pin == false && u.role in ['ADMIN', 'SUPERADMIN']) ||
+        s.user_id == userId
+      );
+    }
+
+    function canUpdateUser(userId) {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isLiveSessionState(s, l, u) && (
+        (u.must_change_pin == false &&
+         u.role == 'SUPERADMIN' &&
+         !(userId == u.id && (request.resource.data.is_active == false || request.resource.data.is_locked == true)) &&
+         !(resource.data.role == 'SUPERADMIN' && userId != u.id) &&
+         !(resource.data.role == 'SUPERADMIN' && request.resource.data.role != 'SUPERADMIN')) ||
+        (s.user_id == userId &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['failed_pin_attempts', 'updated_at']) &&
+         request.resource.data.failed_pin_attempts == 0) ||
+        (s.user_id == userId &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pin_hash', 'must_change_pin', 'failed_pin_attempts', 'updated_at']) &&
+         request.resource.data.must_change_pin == false &&
+         request.resource.data.failed_pin_attempts == 0)
+      );
+    }
+
+    function canDeleteUser(userId) {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) &&
+             u.role == 'SUPERADMIN' &&
+             userId != u.id &&
+             resource.data.role != 'SUPERADMIN';
+    }
+
+    function canCreateAuthLookup() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isLiveSessionState(s, l, u) && (
+        (u.must_change_pin == false && u.role == 'SUPERADMIN') ||
+        (s.user_id == request.resource.data.user_id &&
+         request.resource.data.role == u.role &&
+         'pin_hash' in request.resource.data)
+      );
+    }
+
+    function canUpdateAuthLookup() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isLiveSessionState(s, l, u) && (
+        (u.must_change_pin == false && u.role == 'SUPERADMIN') ||
+        (s.user_id == resource.data.user_id &&
+         request.resource.data.role == resource.data.role &&
+         'pin_hash' in request.resource.data)
+      );
+    }
+
+    function canDeleteAuthLookup() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isLiveSessionState(s, l, u) && (
+        (u.must_change_pin == false && u.role == 'SUPERADMIN') ||
+        s.user_id == resource.data.user_id
+      );
+    }
+
+    function canUpdateLoginGuardWithSession(userId) {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isLiveSessionState(s, l, u) && (
+        (u.must_change_pin == false &&
+         u.role == 'SUPERADMIN' &&
+         !(userId == u.id && (request.resource.data.is_active == false || request.resource.data.is_locked == true)) &&
+         (!exists(userPath(userId)) || get(userPath(userId)).data.role != 'SUPERADMIN' || userId == u.id)) ||
+        (s.user_id == userId &&
+         resource.data.is_active == true &&
+         resource.data.is_locked == false &&
+         areImmutableFieldsUnchanged(['user_id', 'is_active']) &&
+         request.resource.data.failed_attempts == 0 &&
+         request.resource.data.is_locked == false)
+      );
+    }
+
+    function canDeleteLoginGuard(userId) {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) &&
+             u.role == 'SUPERADMIN' &&
+             userId != u.id &&
+             (!exists(userPath(userId)) || get(userPath(userId)).data.role != 'SUPERADMIN');
+    }
+
+    function canReadLead() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && (
+        u.role in ['ADMIN', 'SUPERADMIN'] ||
+        (u.role == 'CALLER' && (resource.data.assigned_to == u.id || resource.data.assigned_to == null))
+      );
+    }
+
+    function canCreateLead(leadId) {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && (
+        u.role == 'SUPERADMIN' ||
+        (u.role == 'CALLER' &&
+         request.resource.data.source == 'SELF_SOURCED' &&
+         request.resource.data.assigned_to == u.id &&
+         request.resource.data.released_date != null &&
+         request.resource.data.status == 'NEW' &&
+         request.resource.data.is_canary == false &&
+         request.resource.data.deal_value == 0 &&
+         request.resource.data.collected_amount == 0 &&
+         request.resource.data.payout_status == 'UNPAID' &&
+         !exists(/databases/$(database)/documents/lead_phone_index/$(request.resource.data.phone_number)) &&
+         existsAfter(/databases/$(database)/documents/lead_phone_index/$(request.resource.data.phone_number)) &&
+         getAfter(/databases/$(database)/documents/lead_phone_index/$(request.resource.data.phone_number)).data.lead_id == leadId &&
+         getAfter(/databases/$(database)/documents/lead_phone_index/$(request.resource.data.phone_number)).data.reference_code == request.resource.data.reference_code)
+      );
+    }
+
+    function canUpdateLeadWithRefs(s, l, u) {
+      return isActiveUserState(s, l, u) && (
+        u.role == 'SUPERADMIN' ||
+        (u.role == 'CALLER' &&
+         resource.data.assigned_to == null &&
+         resource.data.released_date == null &&
+         request.resource.data.assigned_to == u.id &&
+         request.resource.data.released_date != null &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['assigned_to', 'released_date', 'updated_at'])) ||
+        (u.role == 'CALLER' &&
+         resource.data.assigned_to == u.id &&
+         resource.data.released_date != null &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+           'status', 'service_pitched', 'service_variant', 'mockup_agreed',
+           'whatsapp_consent', 'mockup_direction', 'review_window',
+           'estimated_budget', 'notes', 'updated_at'
+         ]))
+      );
+    }
+
+    function canUpdateLeadWithSession(s) {
+      return hasSessionTargets(s) &&
+             canUpdateLeadWithRefs(s, get(authLookupPath(s.cred_hash)).data, get(userPath(s.user_id)).data);
+    }
+
+    function canUpdateLead() {
+      return isAuthenticated() &&
+             exists(sessionPath()) &&
+             canUpdateLeadWithSession(get(sessionPath()).data);
+    }
+
+    function canCreateLeadPhoneIndex(phone10) {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && (
+        u.role == 'SUPERADMIN' ||
+        (u.role == 'CALLER' &&
+         !exists(/databases/$(database)/documents/leads/$(request.resource.data.lead_id)) &&
+         existsAfter(/databases/$(database)/documents/leads/$(request.resource.data.lead_id)) &&
+         getAfter(/databases/$(database)/documents/leads/$(request.resource.data.lead_id)).data.phone_number == phone10 &&
+         getAfter(/databases/$(database)/documents/leads/$(request.resource.data.lead_id)).data.assigned_to == u.id &&
+         getAfter(/databases/$(database)/documents/leads/$(request.resource.data.lead_id)).data.source == 'SELF_SOURCED' &&
+         getAfter(/databases/$(database)/documents/leads/$(request.resource.data.lead_id)).data.reference_code == request.resource.data.reference_code)
+      );
+    }
+
+    function canReadMilestone() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && (
+        u.role in ['ADMIN', 'SUPERADMIN'] ||
+        (u.role == 'CALLER' && resource.data.caller_id == u.id)
+      );
+    }
+
+    function canGetAttendance(docId) {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isLiveSessionState(s, l, u) && (
+        (u.must_change_pin == false && u.role in ['ADMIN', 'SUPERADMIN']) ||
+        docId.matches('^' + u.id + '_\\d{4}-\\d{2}-\\d{2}$') ||
+        (resource != null && resource.data.user_id == u.id)
+      );
+    }
+
+    function canCreateAttendance() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isLiveSessionState(s, l, u) && (
+        (u.must_change_pin == false && u.role == 'SUPERADMIN') ||
+        (s.user_id == request.resource.data.user_id &&
+         request.resource.data.dials_count >= 0 && request.resource.data.dials_count <= 1 &&
+         request.resource.data.reveals_count >= 0 && request.resource.data.reveals_count <= 1 &&
+         request.resource.data.handoffs_count >= 0 && request.resource.data.handoffs_count <= 1 &&
+         request.resource.data.first_login_at != null &&
+         ((request.resource.data.is_working_day && request.resource.data.status == 'PARTIAL') ||
+          (!request.resource.data.is_working_day && request.resource.data.status == 'HOLIDAY')))
+      );
+    }
+
+    function canUpdateAttendance() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isLiveSessionState(s, l, u) && (
+        (u.must_change_pin == false && u.role == 'SUPERADMIN') ||
+        (s.user_id == resource.data.user_id &&
+         (resource.data.first_login_at == null ||
+          request.resource.data.first_login_at == resource.data.first_login_at) &&
+         request.resource.data.dials_count >= resource.data.dials_count &&
+         request.resource.data.dials_count <= resource.data.dials_count + 1 &&
+         request.resource.data.reveals_count >= resource.data.reveals_count &&
+         request.resource.data.reveals_count <= resource.data.reveals_count + 1 &&
+         request.resource.data.handoffs_count >= resource.data.handoffs_count &&
+         request.resource.data.handoffs_count <= resource.data.handoffs_count + 1 &&
+         (
+           (!request.resource.data.is_working_day && request.resource.data.status == 'HOLIDAY') ||
+           (request.resource.data.is_working_day && request.resource.data.dials_count >= 20 && request.resource.data.status == 'PRESENT') ||
+           (request.resource.data.is_working_day && request.resource.data.dials_count < 20 && request.resource.data.status == 'PARTIAL')
+         ))
+      );
+    }
+
+    function canCreateDripLog() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && (
+        u.role == 'SUPERADMIN' ||
+        (u.role == 'CALLER' &&
+         request.resource.data.triggered_by == 'AUTO' &&
+         request.resource.data.admin_full_sweep == false &&
+         request.resource.data.per_caller_dripped.keys().hasOnly([u.id]) &&
+         (!(u.id in request.resource.data.per_caller_dripped) ||
+          (request.resource.data.per_caller_dripped[u.id] is int &&
+           request.resource.data.per_caller_dripped[u.id] >= 0 &&
+           request.resource.data.per_caller_dripped[u.id] <= 10000)))
+      );
+    }
+
+    function canUpdateDripLog() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && (
+        u.role == 'SUPERADMIN' ||
+        (u.role == 'CALLER' &&
+         request.resource.data.triggered_by == 'AUTO' &&
+         request.resource.data.admin_full_sweep == resource.data.admin_full_sweep &&
+         request.resource.data.leads_assigned_count >= resource.data.leads_assigned_count &&
+         request.resource.data.per_caller_dripped.diff(resource.data.per_caller_dripped).affectedKeys().hasOnly([u.id]) &&
+         (!(u.id in request.resource.data.per_caller_dripped) ||
+          (request.resource.data.per_caller_dripped[u.id] is int &&
+           request.resource.data.per_caller_dripped[u.id] >= 0 &&
+           request.resource.data.per_caller_dripped[u.id] <= 10000)))
+      );
+    }
+
+    function canReadPayoutStatement() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && (
+        u.role == 'SUPERADMIN' ||
+        (u.role == 'CALLER' && resource.data.caller_id == u.id)
+      );
+    }
+
+    function canReadActivityLog() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isActiveUserState(s, l, u) && (
+        u.role in ['ADMIN', 'SUPERADMIN'] ||
+        (u.role == 'CALLER' && resource.data.user_id == u.id)
+      );
+    }
+
+    function canCreateActivityLogWithSession() {
+      let s = get(sessionPath()).data;
+      let l = get(authLookupPath(s.cred_hash)).data;
+      let u = get(userPath(s.user_id)).data;
+      return isLiveSessionState(s, l, u) && (
+        (u.must_change_pin == false && u.role in ['ADMIN', 'SUPERADMIN']) ||
+        (s.user_id == request.resource.data.user_id &&
+         request.resource.data.action != 'ADMIN_OVERRIDE')
+      );
+    }
+
+    // ========================================================================
+    // Collection Rules
+    // ========================================================================
+
+    // 1. system_meta/bootstrap, system_meta/counters & system_meta/pool_calendar
+    match /system_meta/bootstrap {
+      allow get: if isAuthenticated();
+      allow list: if false;
+      allow create: if isAuthenticated() &&
+                       !exists(bootstrapPath()) &&
+                       isValidBootstrap(request.resource.data);
+      allow update: if isSuperadmin() && isValidBootstrap(request.resource.data);
+      allow delete: if isSuperadmin();
+    }
+
+    match /system_meta/counters {
+      allow get: if isActiveWorkspaceUser();
+      allow list: if false;
+      allow create: if isValidCounters(request.resource.data) && (
+        isBootstrapSeed() ||
+        (hasSessionDocs() && canCreateCounters())
+      );
+      allow update: if isValidCounters(request.resource.data) &&
+                       hasSessionDocs() &&
+                       canUpdateCounters();
+      allow delete: if false;
+    }
+
+    match /system_meta/pool_calendar {
+      allow get: if isSuperadmin();
+      allow list: if false;
+      allow create, update: if isSuperadmin() && isValidPoolCalendar(request.resource.data);
+      allow delete: if isSuperadmin();
+    }
+
+    // 2. users/{userId} — Strict PII & Credential Isolation
+    match /users/{userId} {
+      allow get: if hasSessionDocs() && canGetUser(userId);
+      allow list: if isAdminOrSuper();
+      allow create: if isValidUser(request.resource.data, userId) &&
+                       (isBootstrapSeed() || isSuperadmin());
+      allow update: if isValidUser(request.resource.data, userId) &&
+                       areImmutableFieldsUnchanged(['id', 'created_at']) &&
+                       hasSessionDocs() &&
+                       canUpdateUser(userId);
+      allow delete: if hasSessionDocs() && canDeleteUser(userId);
+    }
+
+    // 3. mobile_to_uid/{mobile}
+    match /mobile_to_uid/{mobile} {
+      allow get: if isAuthenticated();
+      allow list: if false;
+      allow create: if isValidMobileToUid(request.resource.data, mobile) &&
+                       (isBootstrapSeed() || isSuperadmin());
+      allow update: if isValidMobileToUid(request.resource.data, mobile) &&
+                       isSuperadmin();
+      allow delete: if isSuperadmin();
+    }
+
+    // 4. auth_lookup/{credHash}
+    match /auth_lookup/{credHash} {
+      allow get: if isAuthenticated();
+      allow list: if false;
+      allow create: if isValidAuthLookup(request.resource.data, credHash) && (
+        isBootstrapSeed() ||
+        (hasSessionDocs() && canCreateAuthLookup())
+      );
+      allow update: if isValidAuthLookup(request.resource.data, credHash) &&
+                       areImmutableFieldsUnchanged(['user_id']) &&
+                       hasSessionDocs() &&
+                       canUpdateAuthLookup();
+      allow delete: if hasSessionDocs() && canDeleteAuthLookup();
+    }
+
+    // 5. login_guards/{userId}
+    match /login_guards/{userId} {
+      allow get: if isAuthenticated();
+      allow list: if false;
+      allow create: if isValidLoginGuard(request.resource.data, userId) &&
+                       (isBootstrapSeed() || isSuperadmin());
+      allow update: if isValidLoginGuard(request.resource.data, userId) &&
+                       areImmutableFieldsUnchanged(['user_id']) && (
+        (hasSessionDocs() && canUpdateLoginGuardWithSession(userId)) ||
+        // Pre-session failed PIN attempt increment (strictly +1, locks at 5, cannot unlock or reset)
+        (isAuthenticated() &&
+         resource.data.is_active == true &&
+         resource.data.is_locked == false &&
+         areImmutableFieldsUnchanged(['user_id', 'is_active']) &&
+         request.resource.data.failed_attempts == resource.data.failed_attempts + 1 &&
+         request.resource.data.is_locked == (request.resource.data.failed_attempts >= 5))
+      );
+      allow delete: if hasSessionDocs() && canDeleteLoginGuard(userId);
+    }
+
+    // 6. workspace_sessions/{authUid}
+    match /workspace_sessions/{authUid} {
+      allow get: if isOwner(authUid);
+      allow list: if false;
+      allow create, update: if isOwner(authUid) &&
+                               isValidWorkspaceSession(request.resource.data, authUid) &&
+                               isVerifiedSessionBinding(request.resource.data.user_id, request.resource.data.cred_hash);
+      allow delete: if isOwner(authUid);
+    }
+
+    // 7. leads/{leadId}
+    match /leads/{leadId} {
+      allow read: if hasSessionDocs() && canReadLead();
+      allow create: if isValidLead(request.resource.data, leadId) && (
+        isBootstrapSeed() ||
+        (hasSessionDocs() && canCreateLead(leadId))
+      );
+      allow update: if isValidLead(request.resource.data, leadId) &&
+                       areImmutableFieldsUnchanged(['id', 'source', 'reference_code', 'created_at']) &&
+                       canUpdateLead();
+      allow delete: if isSuperadmin();
+    }
+
+    // 8. lead_phone_index/{phone10}
+    match /lead_phone_index/{phone10} {
+      allow get: if isActiveWorkspaceUser();
+      allow list: if false;
+      allow create: if isValidLeadPhoneIndex(request.resource.data, phone10) && (
+        isBootstrapSeed() ||
+        (hasSessionDocs() && canCreateLeadPhoneIndex(phone10))
+      );
+      allow update: if isSuperadmin() &&
+                       isValidLeadPhoneIndex(request.resource.data, phone10) &&
+                       areImmutableFieldsUnchanged(['phone_number', 'created_at']);
+      allow delete: if isSuperadmin();
+    }
+
+    // 9. payment_milestones/{milestoneId}
+    match /payment_milestones/{milestoneId} {
+      allow read: if hasSessionDocs() && canReadMilestone();
+      allow create: if isValidPaymentMilestone(request.resource.data, milestoneId) &&
+                       (isBootstrapSeed() || isSuperadmin());
+      allow update: if isSuperadmin() &&
+                       isValidPaymentMilestone(request.resource.data, milestoneId) &&
+                       areImmutableFieldsUnchanged([
+                         'id', 'lead_id', 'caller_id', 'stage', 'amount_cleared',
+                         'commission_rate', 'commission_amount', 'cleared_at', 'created_at'
+                       ]) &&
+                       resource.data.payout_status == 'UNPAID' &&
+                       request.resource.data.payout_status == 'PAID' &&
+                       isValidString(request.resource.data.payout_statement_id, 2, 100);
+      allow delete: if false;
+    }
+
+    // 10. daily_attendance/{docId}
+    match /daily_attendance/{docId} {
+      allow get: if hasSessionDocs() && canGetAttendance(docId);
+      allow list: if isAdminOrSuper();
+      allow create: if isValidDailyAttendance(request.resource.data, docId) && (
+        isBootstrapSeed() ||
+        (hasSessionDocs() && canCreateAttendance())
+      );
+      allow update: if isValidDailyAttendance(request.resource.data, docId) &&
+                       areImmutableFieldsUnchanged(['id', 'user_id', 'work_date_ist', 'is_working_day']) &&
+                       hasSessionDocs() &&
+                       canUpdateAttendance();
+      allow delete: if false;
+    }
+
+    // 11. drip_run_logs/{runDateIst}
+    match /drip_run_logs/{runDateIst} {
+      allow get: if isActiveWorkspaceUser();
+      allow list: if isAdminOrSuper();
+      allow create: if isValidDripRunLog(request.resource.data, runDateIst) &&
+                       hasSessionDocs() &&
+                       canCreateDripLog();
+      allow update: if isValidDripRunLog(request.resource.data, runDateIst) &&
+                       areImmutableFieldsUnchanged(['id', 'run_date_ist']) &&
+                       hasSessionDocs() &&
+                       canUpdateDripLog();
+      allow delete: if false;
+    }
+
+    // 12. payout_statements/{statementId}
+    match /payout_statements/{statementId} {
+      allow read: if hasSessionDocs() && canReadPayoutStatement();
+      allow create: if isSuperadmin() &&
+                       isValidPayoutStatement(request.resource.data, statementId) &&
+                       request.resource.data.settled_by == get(sessionPath()).data.user_id;
+      allow update: if isSuperadmin() &&
+                       isValidPayoutStatement(request.resource.data, statementId) &&
+                       areImmutableFieldsUnchanged(['id', 'caller_id', 'month', 'settled_by', 'settled_at']);
+      allow delete: if false;
+    }
+
+    // 13. activity_logs/{logId} — Append-only audit trail
+    match /activity_logs/{logId} {
+      allow read: if hasSessionDocs() && canReadActivityLog();
+      allow create: if isValidActivityLog(request.resource.data, logId) && (
+        isBootstrapSeed() ||
+        (hasSessionDocs() && canCreateActivityLogWithSession()) ||
+        (isAuthenticated() &&
+         request.resource.data.action == 'LOGIN_FAILED' &&
+         exists(/databases/$(database)/documents/login_guards/$(request.resource.data.user_id)))
+      );
+      allow update, delete: if false;
+    }
+  }
+}
