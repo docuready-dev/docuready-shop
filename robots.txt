@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /workspace
+Disallow: /workspace/
+Disallow: /workspace/admin
 
 Sitemap: https://docuready.space/sitemap.xml
