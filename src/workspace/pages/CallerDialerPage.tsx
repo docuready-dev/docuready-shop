@@ -104,6 +104,11 @@ export default function CallerDialerPage() {
   const [issueCategory, setIssueCategory] = useState('Commission / Payout Query');
   const [issueNote, setIssueNote] = useState('');
 
+  // Interactive Earnings Calculator state
+  const [calcDeals, setCalcDeals] = useState(4);
+  const [calcAvgDeal, setCalcAvgDeal] = useState(8000);
+  const [calcBaseSalary, setCalcBaseSalary] = useState<number | null>(null);
+
   // Self-source drawer modal
   const [showSelfSource, setShowSelfSource] = useState(false);
   const [ssForm, setSsForm] = useState({
@@ -410,14 +415,22 @@ export default function CallerDialerPage() {
           {activeTab === 'earnings' && metrics && (
             <div className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('dialer')}
+                  className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-lg p-4 transition-colors cursor-pointer"
+                >
                   <p className="text-[11px] font-medium text-gray-500">Total Collected</p>
                   <div className="mt-1.5 text-2xl font-semibold text-gray-900 tabular-nums">
                     ₹{(metrics.total_collected || 0).toLocaleString('en-IN')}
                   </div>
-                </div>
+                </button>
 
-                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('ws-commission-history')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-lg p-4 transition-colors cursor-pointer"
+                >
                   <p className="text-[11px] font-medium text-gray-500">Earnings Status (20%)</p>
                   <div className="mt-1.5 space-y-1 text-xs tabular-nums">
                     <div className="flex items-center justify-between">
@@ -439,9 +452,13 @@ export default function CallerDialerPage() {
                       </span>
                     </div>
                   </div>
-                </div>
+                </button>
 
-                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('ws-work-history')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-lg p-4 transition-colors cursor-pointer"
+                >
                   <p className="text-[11px] font-medium text-gray-500">
                     Monthly Attendance ({metrics.monthly_attendance?.month_ist || 'IST'})
                   </p>
@@ -454,9 +471,13 @@ export default function CallerDialerPage() {
                   <p className="mt-1 text-[11px] text-gray-500 tabular-nums">
                     Partial: {metrics.monthly_attendance?.partial_days ?? 0} • Absent: {metrics.monthly_attendance?.absent_days ?? 0}
                   </p>
-                </div>
+                </button>
 
-                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('ws-earnings-calc')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-lg p-4 transition-colors cursor-pointer"
+                >
                   <div className="flex items-center justify-between">
                     <p className="text-[11px] font-medium text-gray-500">Monthly Salary</p>
                     {metrics.salary?.is_overridden && (
@@ -471,7 +492,7 @@ export default function CallerDialerPage() {
                   <p className="mt-1 text-[11px] text-gray-500">
                     Payout cycle: {metrics.payout_cycle}
                   </p>
-                </div>
+                </button>
               </div>
 
               <div className="bg-white border border-gray-200 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
@@ -499,8 +520,79 @@ export default function CallerDialerPage() {
                 )}
               </div>
 
+              {/* Interactive Earnings Calculator */}
+              <div id="ws-earnings-calc" className="bg-white border border-gray-200 rounded-lg p-4 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+                  <div>
+                    <h3 className="text-xs font-semibold text-gray-900">Interactive Earnings Calculator</h3>
+                    <p className="text-[11px] text-gray-500 mt-0.5">
+                      Estimate your monthly take-home (Base Salary + 20% commission on deals ≥ ₹3,000).
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold text-gray-900 tabular-nums">
+                    Est. Total: ₹
+                    {(
+                      (calcBaseSalary ?? metrics.salary?.effective_salary ?? 5000) +
+                      (calcAvgDeal >= 3000 ? Math.round(calcDeals * calcAvgDeal * 0.2) : 0)
+                    ).toLocaleString('en-IN')}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-medium text-gray-600 mb-1">
+                      Deals Closed ({calcDeals})
+                    </label>
+                    <input
+                      type="range"
+                      min={0}
+                      max={30}
+                      value={calcDeals}
+                      onChange={(e) => setCalcDeals(Number(e.target.value))}
+                      className="w-full accent-gray-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-medium text-gray-600 mb-1">Avg. Deal Value (₹)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      step={500}
+                      value={calcAvgDeal}
+                      onChange={(e) => setCalcAvgDeal(Math.max(0, Number(e.target.value) || 0))}
+                      className="w-full bg-white border border-gray-300 rounded-md px-2.5 py-1.5 text-xs text-gray-900 tabular-nums focus:outline-none focus:border-gray-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-medium text-gray-600 mb-1">Base Salary (₹)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      step={500}
+                      value={calcBaseSalary ?? metrics.salary?.effective_salary ?? 5000}
+                      onChange={(e) => setCalcBaseSalary(Math.max(0, Number(e.target.value) || 0))}
+                      className="w-full bg-white border border-gray-300 rounded-md px-2.5 py-1.5 text-xs text-gray-900 tabular-nums focus:outline-none focus:border-gray-900"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 text-xs text-gray-600 tabular-nums pt-1">
+                  <span>
+                    20% Commission:{' '}
+                    <strong className="text-gray-900">
+                      ₹{(calcAvgDeal >= 3000 ? Math.round(calcDeals * calcAvgDeal * 0.2) : 0).toLocaleString('en-IN')}
+                    </strong>
+                  </span>
+                  {calcAvgDeal < 3000 && (
+                    <span className="text-amber-700 font-medium">
+                      Deals under ₹3,000 do not qualify for 20% commission.
+                    </span>
+                  )}
+                </div>
+              </div>
+
               {/* Earnings & Commission History */}
-              <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+              <div id="ws-commission-history" className="bg-white border border-gray-200 rounded-lg overflow-hidden">
                 <div className="px-4 py-3 border-b border-gray-200">
                   <h3 className="text-xs font-semibold text-gray-900">Earnings &amp; Commission History</h3>
                 </div>
@@ -551,7 +643,7 @@ export default function CallerDialerPage() {
               </div>
 
               {/* Lead & Work Done History */}
-              <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+              <div id="ws-work-history" className="bg-white border border-gray-200 rounded-lg overflow-hidden">
                 <div className="px-4 py-3 border-b border-gray-200">
                   <h3 className="text-xs font-semibold text-gray-900">Lead &amp; Work Done History</h3>
                 </div>
@@ -636,53 +728,87 @@ export default function CallerDialerPage() {
           {/* KPI Strip */}
           {metrics && (
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-              <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setScope('today');
+                  setStatusFilter('ALL');
+                }}
+                className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-xl p-4 transition-colors cursor-pointer"
+              >
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Today's Progress</p>
                 <div className="mt-2 flex items-baseline gap-2">
                   <span className="text-2xl font-bold text-gray-900 tabular-nums">{metrics.called_today}</span>
                   <span className="text-xs text-gray-500 tabular-nums">/ {metrics.quota} quota</span>
                 </div>
-              </div>
+              </button>
 
-              <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setScope('all');
+                  setStatusFilter('INTERESTED_WA');
+                }}
+                className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-xl p-4 transition-colors cursor-pointer"
+              >
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Routed Today</p>
                 <div className="mt-2 text-2xl font-bold text-emerald-600 tabular-nums">{metrics.routed_today}</div>
-              </div>
+              </button>
 
-              <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => setShowSelfSource(true)}
+                className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-xl p-4 transition-colors cursor-pointer"
+              >
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Self-Sourced Today</p>
                 <div className="mt-2 text-2xl font-bold text-blue-600 tabular-nums">{metrics.self_sourced_today}</div>
-              </div>
+              </button>
 
-              <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => setActiveTab('earnings')}
+                className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-xl p-4 transition-colors cursor-pointer"
+              >
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Cleared 20% Commission</p>
                 <div className="mt-2 flex items-center gap-1 text-2xl font-bold text-emerald-700 tabular-nums">
                   <IndianRupee className="w-5 h-5" />
                   <span>{metrics.cleared_commission.toLocaleString('en-IN')}</span>
                 </div>
-              </div>
+              </button>
 
-              <div className="col-span-2 lg:col-span-1 bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => setActiveTab('earnings')}
+                className="text-left col-span-2 lg:col-span-1 bg-white hover:bg-gray-50 border border-gray-200 rounded-xl p-4 transition-colors cursor-pointer"
+              >
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Pending Pipeline (20%)</p>
                 <div className="mt-2 flex items-center gap-1 text-2xl font-bold text-amber-600 tabular-nums">
                   <IndianRupee className="w-5 h-5" />
                   <span>{metrics.pending_pipeline_commission.toLocaleString('en-IN')}</span>
                 </div>
-              </div>
+              </button>
             </div>
           )}
 
           {/* Earnings, Attendance & Salary Strip */}
           {metrics && (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="bg-white border border-gray-200 rounded-lg p-3.5">
+              <button
+                type="button"
+                onClick={() => setActiveTab('earnings')}
+                className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-lg p-3.5 transition-colors cursor-pointer"
+              >
                 <p className="text-[11px] font-medium text-gray-500">Total Collected</p>
                 <div className="mt-1 text-lg font-semibold text-gray-900 tabular-nums">
                   ₹{(metrics.total_collected || 0).toLocaleString('en-IN')}
                 </div>
-              </div>
+              </button>
 
-              <div className="bg-white border border-gray-200 rounded-lg p-3.5">
+              <button
+                type="button"
+                onClick={() => setActiveTab('earnings')}
+                className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-lg p-3.5 transition-colors cursor-pointer"
+              >
                 <p className="text-[11px] font-medium text-gray-500">Earnings Status (20%)</p>
                 <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-xs tabular-nums">
                   <span className="font-semibold text-emerald-700">
@@ -693,9 +819,13 @@ export default function CallerDialerPage() {
                     Pending ₹{(metrics.unpaid_cleared_commission || 0).toLocaleString('en-IN')}
                   </span>
                 </div>
-              </div>
+              </button>
 
-              <div className="bg-white border border-gray-200 rounded-lg p-3.5">
+              <button
+                type="button"
+                onClick={() => setActiveTab('earnings')}
+                className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-lg p-3.5 transition-colors cursor-pointer"
+              >
                 <p className="text-[11px] font-medium text-gray-500">
                   Monthly Attendance ({metrics.monthly_attendance?.month_ist || 'IST'})
                 </p>
@@ -705,9 +835,13 @@ export default function CallerDialerPage() {
                     ({metrics.monthly_attendance?.attendance_pct ?? 100}%)
                   </span>
                 </div>
-              </div>
+              </button>
 
-              <div className="bg-white border border-gray-200 rounded-lg p-3.5">
+              <button
+                type="button"
+                onClick={() => setActiveTab('earnings')}
+                className="text-left bg-white hover:bg-gray-50 border border-gray-200 rounded-lg p-3.5 transition-colors cursor-pointer"
+              >
                 <div className="flex items-center justify-between">
                   <p className="text-[11px] font-medium text-gray-500">Monthly Salary</p>
                   {metrics.salary?.is_overridden && (
@@ -719,7 +853,7 @@ export default function CallerDialerPage() {
                 <div className="mt-1 text-lg font-semibold text-gray-900 tabular-nums">
                   ₹{(metrics.salary?.effective_salary ?? 5000).toLocaleString('en-IN')}
                 </div>
-              </div>
+              </button>
             </div>
           )}
 
