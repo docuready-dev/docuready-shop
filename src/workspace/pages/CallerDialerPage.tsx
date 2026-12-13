@@ -709,7 +709,14 @@ export default function CallerDialerPage() {
                 <span>
                   <b>EOD Reconciliation Reminder:</b> You still have{' '}
                   <span className="font-bold text-amber-800 tabular-nums">{metrics.untouched_new_today}</span> untouched{' '}
-                  <code className="bg-amber-100 px-1.5 py-0.5 rounded text-amber-900">NEW</code> lead(s) today. Clear all calls before the 6:30 PM IST closing log.
+                  <code className="bg-amber-100 px-1.5 py-0.5 rounded text-amber-900">NEW</code> lead(s) today.{' '}
+                  {(() => {
+                    const istNow = new Date(Date.now() + 330 * 60 * 1000);
+                    const istMins = istNow.getUTCHours() * 60 + istNow.getUTCMinutes();
+                    return istMins >= 18 * 60 + 30
+                      ? 'The 6:30 PM IST closing log has passed — wrap up or carry over remaining calls.'
+                      : 'Clear all calls before the 6:30 PM IST closing log.';
+                  })()}
                 </span>
               </div>
               <button
