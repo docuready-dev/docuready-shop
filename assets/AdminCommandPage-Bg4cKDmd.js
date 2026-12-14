@@ -1,11 +1,11 @@
-import{j as e}from"./vendor-motion-K_OEJGl9.js";import{d as Yt,r}from"./vendor-react-CCHf1yIv.js";import{E as zt,t as o}from"./index-C24LZ_oG.js";import{g as Kt,w as u,A as N,a as Jt,b as Qt,W as Xe,V as Ne,S as Ze}from"./WorkspaceShell-DVuw89j8.js";import{B as Xt,F as Zt}from"./BdePlaybookPanel-D1g8Jopy.js";import{Y as es,g as ts,s as ss}from"./vendor-firebase-S7T3D2NW.js";import{x as et,ad as tt,ae as _e,N as we,af as as,l as rs,Q as ns,E as ls,s as os,J as st,ag as at,T as rt,f as ds,ah as is,ai as cs,aj as xs,K as ms,ak as nt,X as Z,a9 as lt,I as ps,al as us,Z as gs,am as hs,an as bs,ao as ys,_ as fs,a5 as js}from"./vendor-icons-CRuEWkNo.js";function _(n){return String(n??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function A(n){const g=Math.round(Number(n)||0);return`${g<0?"-":""}₹${Math.abs(g).toLocaleString("en-IN")}`}function vs(n,g=[]){var W;const S=new URL(zt,window.location.origin).href,l=`PAY-${n.month}-${n.caller.id.slice(-4).toUpperCase()}`,w=g.filter(c=>c.assigned_to===n.caller.id&&(c.deal_value||0)>=3e3&&(c.collected_amount||0)<(c.deal_value||0)),C=n.milestones.length===0?`<tr><td colspan="8" style="text-align:center; color:#6B7280; padding:12px;">No cleared payment milestones recorded for ${_(n.month)}.</td></tr>`:n.milestones.map(c=>`
+import{j as e}from"./vendor-motion-K_OEJGl9.js";import{d as Yt,r}from"./vendor-react-CCHf1yIv.js";import{E as zt,t as o}from"./index-BozSFshT.js";import{g as Kt,w as u,A as N,a as Jt,b as Qt,W as Xe,V as Ne,S as Ze}from"./WorkspaceShell-Dl2WnxKC.js";import{B as Xt,F as Zt}from"./BdePlaybookPanel-D_45YvAW.js";import{Y as es,g as ts,s as ss}from"./vendor-firebase-S7T3D2NW.js";import{x as et,ad as tt,ae as _e,N as we,af as as,l as rs,Q as ns,E as ls,s as os,J as st,ag as at,T as rt,f as ds,ah as is,ai as cs,aj as xs,K as ms,ak as nt,X as Z,a9 as lt,I as ps,al as us,Z as gs,am as hs,an as bs,ao as ys,_ as fs,a5 as js}from"./vendor-icons-CRuEWkNo.js";function _(n){return String(n??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function A(n){const g=Math.round(Number(n)||0);return`${g<0?"-":""}₹${Math.abs(g).toLocaleString("en-IN")}`}function vs(n,g=[]){var W;const S=new URL(zt,window.location.origin).href,l=`PAY-${n.month}-${n.caller.id.slice(-4).toUpperCase()}`,w=g.filter(c=>c.assigned_to===n.caller.id&&(c.deal_value||0)>=3e3&&(c.collected_amount||0)<(c.deal_value||0)),C=n.milestones.length===0?`<tr><td colspan="8" style="text-align:center; color:#6B7280; padding:12px;">No cleared payment milestones recorded for ${_(n.month)}.</td></tr>`:n.milestones.map(c=>`
           <tr>
             <td><strong>${_(c.reference_code)}</strong></td>
             <td>${_(c.business_name)}</td>
             <td class="num">${A(c.deal_value)}</td>
             <td class="mono">${_(c.stage)}</td>
             <td class="num">${A(c.amount_cleared)}</td>
-            <td class="mono">${_(c.utr_ref||"—")}</td>
+            <td class="mono">${_(c.utr_ref||"-")}</td>
             <td>${_(c.payout_status)}</td>
             <td class="num">${A(c.commission_amount)}</td>
           </tr>`).join(""),M=w.length===0?"":`
@@ -237,8 +237,7 @@ import{j as e}from"./vendor-motion-K_OEJGl9.js";import{d as Yt,r}from"./vendor-r
     </div>
 
     <div class="conf-note">
-      <span>Confidential &mdash; Reserved exclusively for DocuReady Dev internal payout records.</span>
-      <span>Doc 6 Statement</span>
+      <span>Confidential: Reserved exclusively for DocuReady Dev internal payout records.</span>
     </div>
   </div>
 </body>
