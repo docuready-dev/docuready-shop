@@ -92,10 +92,18 @@ export default function CallerDialerPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [leads, setLeads] = useState<WorkspaceLead[]>([]);
   const [scope, setScope] = useState<'today' | 'all'>('today');
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'dialer' | 'earnings'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'dialer' | 'revealed' | 'earnings'>('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [loading, setLoading] = useState(true);
+
+  type RevealedContactEntry = {
+    leadId: string;
+    phoneNumber: string;
+    revealedAt: string;
+    lead: WorkspaceLead;
+  };
+  const [revealedContacts, setRevealedContacts] = useState<RevealedContactEntry[]>([]);
 
   // Per-lead revealed plain number stored strictly in session memory for dialing
   const [revealedPhones, setRevealedPhones] = useState<Record<string, string>>({});
@@ -149,6 +157,24 @@ export default function CallerDialerPage() {
         return;
       }
       setUser(me.user);
+      try {
+        const rawRev = localStorage.getItem(`ws_revealed_${me.user.id}`);
+        if (rawRev) {
+          const parsed = JSON.parse(rawRev) as RevealedContactEntry[];
+          if (Array.isArray(parsed)) {
+            setRevealedContacts(parsed);
+            setRevealedPhones((prev) => {
+              const merged = { ...prev };
+              for (const item of parsed) {
+                if (item.leadId && item.phoneNumber) merged[item.leadId] = item.phoneNumber;
+              }
+              return merged;
+            });
+          }
+        }
+      } catch {
+        // Ignore storage errors
+      }
 
       const [dashData, leadsData] = await Promise.all([
         workspaceFetch<DashboardMetrics>('/api/caller/dashboard'),
@@ -225,7 +251,24 @@ export default function CallerDialerPage() {
         { method: 'POST' }
       );
       setRevealedPhones((prev) => ({ ...prev, [lead.id]: res.phone_number }));
-      toast.success(`Number unlocked (${res.reveals_used_last_hour}/15 hourly reveals used)`);
+      setRevealedContacts((prev) => {
+        const entry: RevealedContactEntry = {
+          leadId: lead.id,
+          phoneNumber: res.phone_number,
+          revealedAt: new Date().toISOString(),
+          lead,
+        };
+        const next = [entry, ...prev.filter((item) => item.leadId !== lead.id)];
+        if (user?.id) {
+          try {
+            localStorage.setItem(`ws_revealed_${user.id}`, JSON.stringify(next));
+          } catch {
+            // Ignore storage errors
+          }
+        }
+        return next;
+      });
+      toast.success(`Number unlocked & added to Revealed Contacts (${res.reveals_used_last_hour}/15 hourly reveals used)`);
       loadWorkspace();
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Unable to reveal phone number.');
@@ -370,6 +413,7 @@ export default function CallerDialerPage() {
           {[
             { id: 'dashboard', label: 'Home & Widgets' },
             { id: 'dialer', label: `Leads & Dialer (${leads.length})` },
+            { id: 'revealed', label: `Revealed Contacts (${revealedContacts.length})` },
             { id: 'earnings', label: 'Earnings & Reports' },
           ].map((tab) => {
             const active = activeTab === tab.id;
@@ -377,7 +421,7 @@ export default function CallerDialerPage() {
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id as 'dashboard' | 'dialer' | 'earnings')}
+                onClick={() => setActiveTab(tab.id as 'dashboard' | 'dialer' | 'revealed' | 'earnings')}
                 className={`px-3.5 py-2.5 border-b-2 transition-colors whitespace-nowrap ${
                   active
                     ? 'border-[#0176D3] text-[#0176D3] font-semibold bg-[#EEF4FF]/40'
@@ -759,6 +803,276 @@ export default function CallerDialerPage() {
                   Raise an Issue
                 </button>
               </div>
+            </div>
+          )}
+
+          {activeTab === 'revealed' && (
+            <div className="space-y-4">
+              <div className="bg-white border border-[#D8DDE6] rounded px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-semibold text-[#181818]">Revealed Contacts ({revealedContacts.length})</h2>
+                  <p className="text-[11px] text-[#5C6773]">
+                    Contacts you have unlocked appear here automatically. Edit status, notes, service fit, or route to Founder anytime.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('dialer')}
+                  className="px-3 py-1.5 text-xs font-medium text-[#0176D3] bg-white hover:bg-[#EEF4FF] border border-[#0176D3] rounded"
+                >
+                  Back to Dialer Queue
+                </button>
+              </div>
+
+              {(() => {
+                const q = searchQuery.trim().toLowerCase();
+                const visibleRevealed = revealedContacts.filter((item) => {
+                  const liveLead = leads.find((l) => l.id === item.leadId) || item.lead;
+                  if (!q) return true;
+                  return (
+                    liveLead.business_name.toLowerCase().includes(q) ||
+                    liveLead.reference_code.toLowerCase().includes(q) ||
+                    liveLead.contact_person.toLowerCase().includes(q) ||
+                    item.phoneNumber.includes(q)
+                  );
+                });
+
+                if (visibleRevealed.length === 0) {
+                  return (
+                    <div className="bg-white border border-[#D8DDE6] rounded p-10 text-center space-y-2">
+                      <p className="text-sm font-medium text-[#181818]">No revealed contacts yet.</p>
+                      <p className="text-xs text-[#5C6773]">
+                        Click <strong>Reveal &amp; Dial</strong> on any lead in <strong>Leads &amp; Dialer</strong> and it will appear here for quick editing and follow-ups.
+                      </p>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="space-y-3">
+                    {visibleRevealed.map((item) => {
+                      const liveLead = leads.find((l) => l.id === item.leadId) || item.lead;
+                      const draft = drafts[liveLead.id] || {
+                        status: liveLead.status,
+                        service_pitched: liveLead.service_pitched,
+                        service_variant: liveLead.service_variant,
+                        mockup_agreed: liveLead.mockup_agreed,
+                        whatsapp_consent: Boolean(liveLead.whatsapp_consent),
+                        mockup_direction: liveLead.mockup_direction || '',
+                        review_window: liveLead.review_window || '',
+                        estimated_budget: liveLead.estimated_budget || '',
+                        notes: liveLead.notes || '',
+                      };
+                      const availableVariants = draft.service_pitched
+                        ? VARIANT_OPTIONS.filter((v) => v.pillar === draft.service_pitched)
+                        : VARIANT_OPTIONS;
+
+                      return (
+                        <div key={item.leadId} className="bg-white border border-[#D8DDE6] rounded p-4 space-y-3">
+                          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E5E7EB] pb-3">
+                            <div>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-xs font-bold text-[#0176D3] bg-[#EEF4FF] border border-[#B0C4DF] px-2 py-0.5 rounded">
+                                  {liveLead.reference_code}
+                                </span>
+                                <span className="text-sm font-semibold text-[#181818]">{liveLead.business_name}</span>
+                                <span className="text-[11px] text-[#5C6773]">
+                                  • Revealed {new Date(item.revealedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
+                                </span>
+                              </div>
+                              <p className="text-xs text-[#5C6773] mt-1">
+                                {liveLead.contact_person} • {liveLead.city} • {liveLead.category}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <a
+                                href={`tel:+91${item.phoneNumber}`}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0176D3] hover:bg-[#014486] text-white text-xs font-medium tabular-nums select-none"
+                              >
+                                <PhoneCall className="w-3.5 h-3.5" />
+                                <span>+91 {item.phoneNumber}</span>
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  navigator.clipboard.writeText(item.phoneNumber);
+                                  toast.success('Copied phone number');
+                                }}
+                                className="px-2.5 py-1.5 rounded border border-[#C9C7C5] bg-white hover:bg-[#F3F6FA] text-xs font-medium text-[#444444]"
+                              >
+                                Copy
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+                            <div>
+                              <label className="block text-[11px] font-medium text-[#5C6773] mb-1">Call Status</label>
+                              <select
+                                value={draft.status || liveLead.status}
+                                onChange={(e) => updateDraft(liveLead.id, { status: e.target.value as LeadStatus })}
+                                className="w-full bg-white border border-[#C9C7C5] rounded px-2.5 py-1.5 text-xs text-[#181818]"
+                              >
+                                {STATUS_OPTIONS.filter((s) => s.key !== 'CLOSED_WON').map((s) => (
+                                  <option key={s.key} value={s.key}>
+                                    {s.label}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <div>
+                              <label className="block text-[11px] font-medium text-[#5C6773] mb-1">Service Pillar</label>
+                              <select
+                                value={draft.service_pitched || ''}
+                                onChange={(e) =>
+                                  updateDraft(liveLead.id, {
+                                    service_pitched: (e.target.value || null) as ServicePillar | null,
+                                    service_variant: null,
+                                  })
+                                }
+                                className="w-full bg-white border border-[#C9C7C5] rounded px-2.5 py-1.5 text-xs text-[#181818]"
+                              >
+                                <option value="">Select Pillar...</option>
+                                {PILLAR_OPTIONS.map((p) => (
+                                  <option key={p.key} value={p.key}>
+                                    {p.label}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <div>
+                              <label className="block text-[11px] font-medium text-[#5C6773] mb-1">Service Variant</label>
+                              <select
+                                value={draft.service_variant || ''}
+                                onChange={(e) =>
+                                  updateDraft(liveLead.id, {
+                                    service_variant: (e.target.value || null) as ServiceVariant | null,
+                                  })
+                                }
+                                className="w-full bg-white border border-[#C9C7C5] rounded px-2.5 py-1.5 text-xs text-[#181818]"
+                              >
+                                <option value="">Select Variant...</option>
+                                {availableVariants.map((v) => (
+                                  <option key={v.key} value={v.key}>
+                                    {v.label} ({v.priceRange})
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <div>
+                              <label className="block text-[11px] font-medium text-[#5C6773] mb-1">Est. Budget (₹)</label>
+                              <input
+                                type="text"
+                                value={draft.estimated_budget || ''}
+                                onChange={(e) => updateDraft(liveLead.id, { estimated_budget: e.target.value })}
+                                placeholder="e.g., 18000"
+                                className="w-full bg-white border border-[#C9C7C5] rounded px-2.5 py-1.5 text-xs text-[#181818]"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                              <label className="block text-[11px] font-medium text-[#5C6773] mb-1">Mockup Direction</label>
+                              <input
+                                type="text"
+                                value={draft.mockup_direction || ''}
+                                onChange={(e) => updateDraft(liveLead.id, { mockup_direction: e.target.value })}
+                                placeholder="Style / focus screen..."
+                                className="w-full bg-white border border-[#C9C7C5] rounded px-2.5 py-1.5 text-xs text-[#181818]"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-medium text-[#5C6773] mb-1">Review Window</label>
+                              <input
+                                type="text"
+                                value={draft.review_window || ''}
+                                onChange={(e) => updateDraft(liveLead.id, { review_window: e.target.value })}
+                                placeholder="e.g., Today 5:30 PM"
+                                className="w-full bg-white border border-[#C9C7C5] rounded px-2.5 py-1.5 text-xs text-[#181818]"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-medium text-[#5C6773] mb-1">Notes</label>
+                              <input
+                                type="text"
+                                value={draft.notes || ''}
+                                onChange={(e) => updateDraft(liveLead.id, { notes: e.target.value })}
+                                placeholder="Call notes / observations..."
+                                className="w-full bg-white border border-[#C9C7C5] rounded px-2.5 py-1.5 text-xs text-[#181818]"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E5E7EB]">
+                            <div className="flex flex-wrap items-center gap-4 text-xs text-[#444444]">
+                              <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  checked={Boolean(draft.mockup_agreed)}
+                                  onChange={(e) => updateDraft(liveLead.id, { mockup_agreed: e.target.checked })}
+                                  className="rounded border-[#C9C7C5]"
+                                />
+                                <span>Mockup agreed</span>
+                              </label>
+                              <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  checked={Boolean(draft.whatsapp_consent)}
+                                  onChange={(e) => updateDraft(liveLead.id, { whatsapp_consent: e.target.checked })}
+                                  className="rounded border-[#C9C7C5]"
+                                />
+                                <span>WhatsApp consent</span>
+                              </label>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                disabled={busyLeadId === liveLead.id}
+                                onClick={async () => {
+                                  await handleSaveStatus(liveLead);
+                                  setRevealedContacts((prev) => {
+                                    const next = prev.map((r) =>
+                                      r.leadId === liveLead.id
+                                        ? { ...r, lead: { ...liveLead, ...draft } as WorkspaceLead }
+                                        : r
+                                    );
+                                    if (user?.id) {
+                                      try {
+                                        localStorage.setItem(`ws_revealed_${user.id}`, JSON.stringify(next));
+                                      } catch {
+                                        // Ignore storage errors
+                                      }
+                                    }
+                                    return next;
+                                  });
+                                }}
+                                className="px-3.5 py-1.5 rounded bg-white hover:bg-[#F3F6FA] border border-[#C9C7C5] text-xs font-medium text-[#181818]"
+                              >
+                                Save Edit
+                              </button>
+                              <button
+                                type="button"
+                                disabled={busyLeadId === liveLead.id}
+                                onClick={() => handleRouteToFounder(liveLead)}
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#0176D3] hover:bg-[#014486] text-white text-xs font-medium"
+                              >
+                                <Send className="w-3.5 h-3.5" />
+                                <span>Route to Founder</span>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
             </div>
           )}
 
