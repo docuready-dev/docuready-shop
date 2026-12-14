@@ -34,6 +34,7 @@ import { toast } from 'sonner';
 import WorkspaceShell from '../components/WorkspaceShell';
 import BdePlaybookPanel from '../components/BdePlaybookPanel';
 import FloatingStickyNote from '../components/FloatingStickyNote';
+import { printDoc6Statement } from '../utils/printDoc6Statement';
 import { ApiError, workspaceFetch } from '../api';
 import {
   LeadStatus,
@@ -1753,8 +1754,9 @@ export default function AdminCommandPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-gray-50 border border-gray-200 text-xs font-semibold text-slate-800"
+                  disabled={!statement}
+                  onClick={() => statement && printDoc6Statement(statement, allLeads)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-gray-50 disabled:opacity-50 border border-gray-200 text-xs font-semibold text-slate-800"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Print Doc 6 Statement</span>
