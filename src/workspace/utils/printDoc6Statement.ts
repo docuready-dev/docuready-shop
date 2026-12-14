@@ -128,19 +128,19 @@ export function printDoc6Statement(
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Doc 6 Statement — ${esc(statement.caller.name)} (${esc(statement.month)})</title>
+  <title>&nbsp;</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+    @page { size: A4; margin: 0; }
     * { box-sizing: border-box; }
     body {
       font-family: 'Inter', Arial, sans-serif;
       color: #111827;
       background: #FFFFFF;
       margin: 0;
-      padding: 0;
+      padding: 14mm;
       font-size: 9.8pt;
       line-height: 1.45;
       -webkit-print-color-adjust: exact;
