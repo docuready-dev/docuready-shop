@@ -2270,7 +2270,7 @@ export default function AdminCommandPage() {
               </div>
             </div>
 
-            <BdePlaybookPanel />
+            <BdePlaybookPanel showDocuments={false} />
           </div>
         )}
       </div>

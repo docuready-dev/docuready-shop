@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Download } from 'lucide-react';
 import { toast } from 'sonner';
 import { ServicePillar, VARIANT_OPTIONS } from '../types';
 
@@ -193,7 +193,40 @@ const CALL_SCRIPTS: Record<
   ],
 };
 
-export default function BdePlaybookPanel() {
+export const BDE_KIT_DOCUMENTS = [
+  {
+    slug: 'Doc-01-Offer-and-Commission-Agreement',
+    title: 'Doc 01 — Offer of Engagement & Commission Agreement',
+    desc: 'Schedule, Tier 1–4 base slabs (₹5k–₹10k), 20% commission, ₹3,000 floor, Weekly/Monthly payout & handover rules.',
+  },
+  {
+    slug: 'Doc-02-Day1-Welcome-and-Workspace-Guide',
+    title: 'Doc 02 — Day-1 Welcome & Private Workspace Access Guide',
+    desc: 'Unlisted URL login, PIN rotation, anti-theft reveal rules, daily IST schedule & 5:00 PM self-sourcing.',
+  },
+  {
+    slug: 'Doc-03-One-Page-Calling-Script-and-Playbook',
+    title: 'Doc 03 — One-Page Calling Script & Field Playbook',
+    desc: '15-second opener, 30-second discovery questions, rapid objection handlers & Mockup-First close.',
+  },
+  {
+    slug: 'Doc-04-Services-and-Ballpark-Cheat-Sheet',
+    title: 'Doc 04 — Service & Anchor Cheat Sheet (3 Pillars / 10 Variants)',
+    desc: 'Official 3 pillars, 10 service variants, deliverables, ballpark anchors & routing triggers.',
+  },
+  {
+    slug: 'Doc-05-Mockup-First-Funnel-Playbook',
+    title: 'Doc 05 — Mockup-First Pitch Funnel & Handoff Protocol',
+    desc: 'Zero-portfolio-link policy, 4-point handoff checklist, DR-XXXX templates & 3-way group escalation.',
+  },
+  {
+    slug: 'Doc-06-Payout-and-Commission-Statement',
+    title: 'Doc 06 — Monthly Payout & Commission Statement Template',
+    desc: 'Attendance & dial qualification, cleared 20% milestone ledger, pending pipeline & net settlement math.',
+  },
+];
+
+export default function BdePlaybookPanel({ showDocuments = true }: { showDocuments?: boolean }) {
   const [lang, setLang] = useState<PlaybookLang>('en');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -206,6 +239,52 @@ export default function BdePlaybookPanel() {
 
   return (
     <div className="space-y-5">
+      {showDocuments && (
+        <div className="bg-white border border-[#D8DDE6] rounded overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#E5E7EB] bg-[#F9FAFB]">
+            <h2 className="text-sm font-semibold text-[#181818]">
+              DocuReady Dev Onboarding &amp; Operations Kit (English &amp; Hinglish PDFs)
+            </h2>
+            <p className="text-[11px] text-[#5C6773]">
+              All 6 official documents on DocuReady letterhead — open or download in English or everyday Hinglish.
+            </p>
+          </div>
+          <div className="divide-y divide-[#E5E7EB]">
+            {BDE_KIT_DOCUMENTS.map((docItem) => (
+              <div
+                key={docItem.slug}
+                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F9FAFB]"
+              >
+                <div>
+                  <p className="text-xs font-semibold text-[#181818]">{docItem.title}</p>
+                  <p className="text-[11px] text-[#5C6773] mt-0.5">{docItem.desc}</p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={`/bde-kit/english/${docItem.slug}.pdf`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0176D3] hover:bg-[#014486] text-white text-xs font-medium"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>English PDF</span>
+                  </a>
+                  <a
+                    href={`/bde-kit/hinglish/${docItem.slug}.pdf`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-[#F3F6FA] border border-[#C9C7C5] text-[#181818] text-xs font-medium"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Hinglish PDF</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Header + EN / Hinglish Toggle */}
       <div className="bg-white border border-[#D8DDE6] rounded px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div>
