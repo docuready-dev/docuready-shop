@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Service &amp; Anchor Cheat Sheet (3 Pillars / 10 Variants — Hinglish)</title>
+  <title>What We Build &amp; Ballpark Anchor Cheat Sheet (Hinglish)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
       font-family: 'Inter', Arial, sans-serif;
       color: #27272A;
       background: #FFFFFF;
-      font-size: 9.8pt;
+      font-size: 9.7pt;
       line-height: 1.56;
       margin: 0;
       padding: 0;
@@ -91,8 +91,16 @@
       border-bottom: 1px solid #E4E4E7;
       page-break-after: avoid;
     }
+    h3 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 13px 0 5px 0;
+      page-break-after: avoid;
+    }
     p { margin: 6px 0; color: #3F3F46; }
-    ul { margin: 5px 0 12px 0; padding-left: 18px; }
+    ul, ol { margin: 5px 0 11px 0; padding-left: 18px; }
     li { margin-bottom: 4.5px; color: #3F3F46; }
     strong { color: #18181B; font-weight: 600; }
     code {
@@ -107,24 +115,58 @@
       width: 100%;
       border-collapse: collapse;
       margin: 8px 0 14px 0;
-      font-size: 9pt;
-      page-break-inside: avoid;
+      font-size: 8.8pt;
     }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
     th {
       background: transparent;
       color: #18181B;
       text-align: left;
-      padding: 7px 9px;
+      padding: 7px 8px;
       font-weight: 600;
-      font-size: 8.4pt;
+      font-size: 8.3pt;
       border-bottom: 1.5pt solid #18181B;
+      vertical-align: bottom;
     }
     td {
-      padding: 6.5px 9px;
+      padding: 6.5px 8px;
       border-bottom: 1px solid #E4E4E7;
       text-align: left;
       vertical-align: top;
       color: #3F3F46;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-lbl {
+      display: block;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #71717A;
+    }
+    .meta-val {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #18181B;
     }
     .box {
       background: #FAFAFA;
@@ -134,15 +176,17 @@
       margin: 10px 0 12px 0;
       font-size: 9pt;
       color: #27272A;
-      white-space: pre-line;
       page-break-inside: avoid;
+    }
+    .box-line {
+      margin: 4px 0;
     }
     .sign-section {
       background: #FAFAFA;
       border-top: 1.5pt solid #18181B;
       border-bottom: 1px solid #D4D4D8;
       padding: 13px 16px;
-      margin-top: 10px;
+      margin-top: 12px;
       page-break-inside: avoid;
     }
     .payout-row {
@@ -176,95 +220,7 @@
       color: #52525B;
       margin-top: 2px;
     }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      background: #FAFAFA;
-      border: 1px solid #E4E4E7;
-      padding: 9px 12px;
-      margin: 10px 0 16px 0;
-      page-break-inside: avoid;
-    }
-    .meta-lbl {
-      display: block;
-      font-size: 7.2pt;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #71717A;
-    }
-    .meta-val {
-      font-size: 8.8pt;
-      font-weight: 600;
-      color: #18181B;
-    }
-    .pillar-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 16px 0 6px 0;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #E4E4E7;
-      page-break-after: avoid;
-    }
-    .pillar-head h2 {
-      margin: 0;
-      padding: 0;
-      border: none;
-    }
-    .pillar-code {
-      font-family: 'Consolas', monospace;
-      font-size: 7.6pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 6px;
-      border-radius: 3px;
-    }
-    .variant-name {
-      display: block;
-      font-weight: 600;
-      color: #18181B;
-      font-size: 9pt;
-    }
-    .variant-code {
-      display: inline-block;
-      margin-top: 2px;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 4px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .anchor-price {
-      font-weight: 600;
-      color: #18181B;
-      white-space: nowrap;
-    }
-    .route-pill {
-      display: inline-block;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      font-weight: 600;
-      padding: 2px 5px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .route-std {
-      background: #F4F4F5;
-      color: #27272A;
-      border: 1px solid #D4D4D8;
-    }
-    .route-ht {
-      background: #18181B;
-      color: #FFFFFF;
-    }
-    .route-cond {
-      background: #FAFAFA;
-      color: #18181B;
-      border: 1px dashed #71717A;
-    }
+    .num { font-weight: 600; color: #18181B; white-space: nowrap; }
     .doc-footer {
       margin-top: 24px;
       padding-top: 9px;
@@ -297,143 +253,138 @@
         <div>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</div>
       </div>
     </header>
-    <div class="doc-tag">DocuReady Dev • Document 4 of 6 (Hinglish)</div>
-    <h1>Service &amp; Anchor Cheat Sheet (3 Pillars / 10 Variants — Hinglish)</h1>
-    <p class="subtitle">Official DocuReady Dev Service Taxonomy, Pricing Anchors aur Routing Triggers</p>
-    <p><code>/workspace/dialer</code> mein pitch ya route ki gayi har lead DocuReady Dev ke 3 core pillars aur 10 exact service variants mein se kisi ek par map honi chahiye.</p>
-    <div class="meta-grid">
-      <div><span class="meta-lbl">Service Taxonomy</span><span class="meta-val">3 Pillars &bull; 10 Variants</span></div>
-      <div><span class="meta-lbl">Commission Floor</span><span class="meta-val">&#8377;3,000+ (20% Cut)</span></div>
-      <div><span class="meta-lbl">Standard Route</span><span class="meta-val">INTERESTED_WA</span></div>
-      <div><span class="meta-lbl">High-Ticket Trigger</span><span class="meta-val">&#8377;40,000+ &rarr; 3-Way Group</span></div>
-    </div>
-      <div class="pillar-head">
-        <h2>Pillar 1: Brand &amp; Industrial Identity</h2>
-        <span class="pillar-code">BRAND_IDENTITY</span>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:23%;">Variant & Code</th>
-            <th style="width:20%;">Kisko Pitch Karein</th>
-            <th style="width:31%;">Deliverables & Scope</th>
-            <th style="width:14%;">Ballpark Anchor</th>
-            <th style="width:12%;">Routing</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-            <tr>
-              <td><span class="variant-name">Vectorial Mark</span><span class="variant-code">VECTORIAL_MARK</span></td>
-              <td>Naye startups, cafes, clinics, solo founders</td>
-              <td>Primary logo system, monogram, font pairing, color codes aur print/social files</td>
-              <td class="anchor-price">₹6,000 – ₹12,000</td>
-              <td><span class="route-pill route-std">INTERESTED_WA</span></td>
-            </tr>
-            <tr>
-              <td><span class="variant-name">System Identity Matrix</span><span class="variant-code">SYSTEM_IDENTITY_MATRIX</span></td>
-              <td>Growing retail brands, D2C labels, agencies</td>
-              <td>Complete visual identity manual, packaging labels, stationery, social templates aur brand guidelines</td>
-              <td class="anchor-price">₹15,000 – ₹30,000</td>
-              <td><span class="route-pill route-std">INTERESTED_WA</span></td>
-            </tr>
-            <tr>
-              <td><span class="variant-name">Industrial Livery Matrix</span><span class="variant-code">INDUSTRIAL_LIVERY_MATRIX</span></td>
-              <td>Logistics fleets, factories, hardware &amp; B2B plants</td>
-              <td>Vehicle wraps, industrial signage, safety/wayfinding specs, uniform aur equipment branding</td>
-              <td class="anchor-price">₹25,000 – ₹55,000+</td>
-              <td><span class="route-pill route-cond">HIGH_TICKET (₹40k+)</span></td>
-            </tr>
-        </tbody>
-      </table>
-      <div class="pillar-head">
-        <h2>Pillar 2: Web Infrastructure &amp; Engineering</h2>
-        <span class="pillar-code">WEB_INFRASTRUCTURE</span>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:23%;">Variant & Code</th>
-            <th style="width:20%;">Kisko Pitch Karein</th>
-            <th style="width:31%;">Deliverables & Scope</th>
-            <th style="width:14%;">Ballpark Anchor</th>
-            <th style="width:12%;">Routing</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-            <tr>
-              <td><span class="variant-name">Digital Nexus Core</span><span class="variant-code">DIGITAL_NEXUS_CORE</span></td>
-              <td>Local businesses, consultants, clinics, restaurants</td>
-              <td>Fast responsive 5–7 page site, WhatsApp conversion funnel, local SEO aur SSL setup</td>
-              <td class="anchor-price">₹18,000 – ₹35,000</td>
-              <td><span class="route-pill route-std">INTERESTED_WA</span></td>
-            </tr>
-            <tr>
-              <td><span class="variant-name">Enterprise Grid</span><span class="variant-code">ENTERPRISE_GRID</span></td>
-              <td>Multi-branch firms, real estate, e-commerce catalogs</td>
-              <td>Custom CMS/product catalog, dynamic filtering, booking/lead CRM integration aur analytics</td>
-              <td class="anchor-price">₹45,000 – ₹80,000</td>
-              <td><span class="route-pill route-ht">HIGH_TICKET_GROUP</span></td>
-            </tr>
-            <tr>
-              <td><span class="variant-name">Synapse B2B Suite</span><span class="variant-code">SYNAPSE_B2B_SUITE</span></td>
-              <td>B2B distributors, SaaS portals, enterprise workflows</td>
-              <td>Custom client/vendor portals, role-based dashboards, API integrations aur automated workflows</td>
-              <td class="anchor-price">₹85,000 – ₹1,60,000+</td>
-              <td><span class="route-pill route-ht">HIGH_TICKET_GROUP</span></td>
-            </tr>
-        </tbody>
-      </table>
-      <div class="pillar-head">
-        <h2>Pillar 3: Software &amp; Application Builds</h2>
-        <span class="pillar-code">SOFTWARE_APPS</span>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:23%;">Variant & Code</th>
-            <th style="width:20%;">Kisko Pitch Karein</th>
-            <th style="width:31%;">Deliverables & Scope</th>
-            <th style="width:14%;">Ballpark Anchor</th>
-            <th style="width:12%;">Routing</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-            <tr>
-              <td><span class="variant-name">Mobile Utility</span><span class="variant-code">MOBILE_UTILITY</span></td>
-              <td>Internal field teams, niche calculators/trackers</td>
-              <td>Focused single-workflow Android utility app, offline-first local storage aur clean UI</td>
-              <td class="anchor-price">₹25,000 – ₹45,000</td>
-              <td><span class="route-pill route-cond">HIGH_TICKET (₹40k+)</span></td>
-            </tr>
-            <tr>
-              <td><span class="variant-name">Core Android Runtime</span><span class="variant-code">CORE_ANDROID_RUNTIME</span></td>
-              <td>Consumer startups, coaching institutes, service apps</td>
-              <td>Native Kotlin/Compose Android app, Play Store release prep, push notifications aur backend sync</td>
-              <td class="anchor-price">₹50,000 – ₹95,000</td>
-              <td><span class="route-pill route-ht">HIGH_TICKET_GROUP</span></td>
-            </tr>
-            <tr>
-              <td><span class="variant-name">Progressive Edge PWA</span><span class="variant-code">PROGRESSIVE_EDGE_PWA</span></td>
-              <td>Retail chains, restaurants, cross-device booking apps</td>
-              <td>Installable iOS/Android/Desktop Progressive Web App, offline caching aur instant updates</td>
-              <td class="anchor-price">₹35,000 – ₹65,000</td>
-              <td><span class="route-pill route-cond">HIGH_TICKET (₹40k+)</span></td>
-            </tr>
-            <tr>
-              <td><span class="variant-name">Full-Stack Application</span><span class="variant-code">FULL_STACK_APPLICATION</span></td>
-              <td>Funded startups, marketplaces, custom SaaS products</td>
-              <td>End-to-end web + mobile ecosystem, admin command center, payment gateway aur cloud database</td>
-              <td class="anchor-price">₹90,000 – ₹2,00,000+</td>
-              <td><span class="route-pill route-ht">HIGH_TICKET_GROUP</span></td>
-            </tr>
-        </tbody>
-      </table><div class="box"><strong>Pricing &amp; Routing Guardrails:</strong><br/>&bull; Cold call par fixed final quote mat dein &mdash; sirf <strong>Ballpark Anchor</strong> batayein aur pehle <strong>Mockup-First</strong> review confirm karein.<br/>&bull; Agar project scope <strong>&#8377;40,000+</strong> ho ya <code>ENTERPRISE_GRID</code>, <code>SYNAPSE_B2B_SUITE</code>, <code>CORE_ANDROID_RUNTIME</code>, ya <code>FULL_STACK_APPLICATION</code> ho, toh hamesha <strong>HIGH_TICKET_GROUP</strong> par route karein.</div>
+    <div class="doc-tag">DocuReady Dev • Document 04 of 06 (Hinglish)</div>
+    <h1>What We Build &amp; Ballpark Anchor Cheat Sheet (Hinglish)</h1>
+    <p class="subtitle">Golden Pricing Rule, 3 Core Pillars, Qualification Routing aur Full 10-Variant Annex</p>
+    
+    <h2>1. GOLDEN PRICING AUR PITCHING RULE (PEHLE YEH PADHEIN)</h2>
+    <ul>
+      <li><strong>Cold call par kabhi bhi final ya pakka price quote na karein.</strong> Final scope, timelines, aur exact pricing client ki zaroorat samajhne ke baad seedha founder confirm karte hain.</li>
+      <li>Neeche di gayi general ranges sirf internal qualification ke liye hain taaki aap sahi solution match karein aur high-value ya complex builds ko sahi se flag kar sakein.</li>
+      <li><strong>Commercial Flow:</strong> Projects founder ke saath seedha 1-on-1 scoping se chalte hain aur aam taur par direct bank/UPI transfer ke zariye 50% milestone kickoff aur 50% verified delivery par hote hain, completion par poora IP, source, ya asset handoff milta hai.</li>
+      <li><strong>Agar prospect call par pricing pooche:</strong> Bolein, "Humare packages scope aur features ke hisaab se (Starting Anchor) ke aas-paas se shuru hote hain, aur humare founder aapke saath directly exact fit aur quote confirm karte hain. Pehle main WhatsApp par aapke liye ek tailored mockup direction arrange kar deta/deti hoon."</li>
+    </ul>
+
+    <h2>2. HUMARE TEEN CORE PILLARS (SIRF YAHI PITCH KAREIN)</h2>
+    <p>DocuReady Dev strictly Brand &amp; Industrial Identity, Web Infrastructure, aur Software &amp; Application Builds par focus karta hai. In teen domains ke bahar ki koi unrelated service pitch na karein.</p>
+
+    <h3>Pillar A: Brand &amp; Industrial Identity (Rs. 1,999 se Rs. 12,499 ke aas-paas se shuru)</h3>
+    <ul>
+      <li><strong>Vectorial Mark:</strong> Early-stage startups, home-run businesses, solo founders, aur chhoti local dukaanon/contractors ke liye best jo shuruat kar rahe hain ya blurry clip-art logos badal rahe hain. Unhe ek sharp, scalable geometric emblem chahiye jo bina zyada kharch kiye chhote tags, shop boards, aur social profiles par saaf dikhe.</li>
+      <li><strong>System Identity Matrix:</strong> Established small-to-mid businesses, growing local brands, clinics, agencies, aur trade suppliers ke liye best jinke paas pehle se steady customers ya traction hai. Unhe consistent invoices, letterheads, purchase orders, email signatures, aur social templates chahiye taaki har touchpoint unified aur trustworthy lage.</li>
+      <li><strong>Industrial Livery Matrix:</strong> Transport/logistics fleet owners, cargo/shipping operators, factories, aur heavy-equipment ya packaging-driven businesses ke liye best. Unhe real-world physical operations ke liye bane practical vehicle/container graphics, uniform/workwear guidelines, aur shipping/stamping layouts chahiye.</li>
+    </ul>
+
+    <h3>Pillar B: Web Infrastructure &amp; Engineering (Rs. 18,000 se Rs. 1,60,000+ ke aas-paas se shuru)</h3>
+    <ul>
+      <li><strong>Digital Nexus Core:</strong> Small-to-mid businesses, local service firms, clinics, consultants, aur single-site operators ke liye best jinke paas abhi proper website nahi hai ya purana page hai. Unhe ek fast, mobile-ready 4 se 6 view ki site chahiye jisme clear service info, WhatsApp/inquiry triggers, aur basic search readiness ho.</li>
+      <li><strong>Enterprise Grid:</strong> Multi-branch businesses, regional distributors, established service companies, aur technical/industrial suppliers ke liye best jo regular quote requests handle karte hain. Unhe 8 se 12 structured service modules, downloadable spec sheets ya brochures, location/hub maps, aur smoother quote capture chahiye.</li>
+      <li><strong>Synapse B2B Suite:</strong> Badi B2B companies, wholesale/supply-chain operators, aur complex workflows wale scaling enterprises ke liye best. Unhe standard brochure ya catalog site se aage custom frontend/backend portals, calculators, API/webhook integrations, ya tailored backend tools chahiye.</li>
+    </ul>
+
+    <h3>Pillar C: Software &amp; Application Builds (Rs. 3,999 se Rs. 9,999+ Standard Tiers ke aas-paas se shuru)</h3>
+    <ul>
+      <li><strong>Mobile Utility:</strong> Field agents, delivery/dispatch staff, technicians, ya chhoti teams ke liye best jo Android par rozana lookups ya quick actions karti hain. Unhe bina heavy app bloat ke offline access aur one-tap call ya WhatsApp actions wala fast, lightweight signed Android APK chahiye.</li>
+      <li><strong>Core Android Runtime:</strong> Growing businesses, local service/booking operators, aur customer ya staff Android app launch karne wale startups ke liye best. Unhe user logins, live synced data, notifications, aur Play Store AAB / signed APK readiness chahiye.</li>
+      <li><strong>Progressive Edge PWA:</strong> Un businesses ke liye best jo mobile aur desktop users ko bina app-store download force kiye instant access dena chahte hain. Unhe offline caching aur quick tools ya calculators ke saath ek installable web-app experience milta hai.</li>
+      <li><strong>Full-Stack Application:</strong> Operations-heavy businesses, agencies, distributors, ya bahut saare orders, leads, ya records manage karne wali teams ke liye best. Unhe role logins, searchable records, aur spreadsheet/CSV exports ke saath ek central cloud web dashboard chahiye.</li>
+    </ul>
+
+    <h2>3. QUICK QUALIFICATION QUESTIONS AUR ROUTING CHEAT SHEET</h2>
+    <ul>
+      <li><strong>Route karne se pehle kam se kam do details capture karein:</strong> (1) Goal &amp; Domain (identity, website/portal, ya app/tool), (2) Timeline (jaldi shuru karna hai ya explore kar rahe hain), aur (3) Key Bottleneck (web presence nahi hai, clunky site, manual tracking, ya outdated branding).</li>
+      <li><strong>Standard Qualified Lead:</strong> <code>INTERESTED_WA</code> ke roop mein log karein, <code>DR-XXXX</code> code attach karein, aur WhatsApp consent confirm karein.</li>
+      <li><strong>High-Ticket / Complex Lead (Enterprise Grid, Synapse B2B Suite, ya multi-feature custom builds):</strong> <code>HIGH_TICKET_GROUP</code> ke roop mein log karein, <code>DR-XXXX</code> code attach karein, aur founder ke saath 3-way WhatsApp intro group shuru karne ke liye workspace prompt follow karein.</li>
+    </ul>
+
+    <h2>4. ANNEX: SERVICE VARIANTS, PRICING/RANGE, DIFFERENCES AUR DELIVERABLES</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%;">Service Area</th>
+          <th style="width:24%;">Variant Name &amp; Summary</th>
+          <th style="width:14%;">Price / Range</th>
+          <th style="width:24%;">Kya Alag Banata Hai</th>
+          <th style="width:24%;">Deliverables</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Brand &amp; Identity</td>
+          <td><strong>Vectorial Mark</strong> (Rozana use ke liye simple geometric logo)</td>
+          <td class="num">Rs. 1,999</td>
+          <td>Chhote ya bade surfaces par crisp scaling ke liye clean geometry se bana</td>
+          <td>SVG vectors, EPS files, high-res transparent PNGs, color specs</td>
+        </tr>
+        <tr>
+          <td>Brand &amp; Identity</td>
+          <td><strong>System Identity Matrix</strong> (Logo + matching stationery &amp; social kit)</td>
+          <td class="num">Rs. 5,499</td>
+          <td>Rozana ke paperwork, emails, aur social posts ko ek look mein jodta hai</td>
+          <td>Brand guide, editable source files, print stationery PDFs, social launch kit</td>
+        </tr>
+        <tr>
+          <td>Brand &amp; Identity</td>
+          <td><strong>Industrial Livery Matrix</strong> (Vehicle, uniform &amp; packaging guide)</td>
+          <td class="num">Rs. 12,499</td>
+          <td>Physical vehicles, uniforms, aur shipping/stamping layouts ke liye tailored</td>
+          <td>Vector prints, decal blueprints, scale markers, full industrial asset kit</td>
+        </tr>
+        <tr>
+          <td>Web Infrastructure</td>
+          <td><strong>Digital Nexus Core</strong> (Inquiry &amp; WA links wali clean company website)</td>
+          <td class="num">Rs. 18,000 se Rs. 40,000</td>
+          <td>Credibility, speed, aur inquiries ke liye bani straightforward business site</td>
+          <td>Live web build, raw assets, domain/DNS setup, browser check</td>
+        </tr>
+        <tr>
+          <td>Web Infrastructure</td>
+          <td><strong>Enterprise Grid</strong> (Quote forms &amp; maps wali badi business site)</td>
+          <td class="num">Rs. 45,000 se Rs. 80,000</td>
+          <td>Multi-page modules, quote intake, downloadable specs, aur hub maps add karta hai</td>
+          <td>Structured site/build, PDF assets, interactive branch map, 30-day support</td>
+        </tr>
+        <tr>
+          <td>Web Infrastructure</td>
+          <td><strong>Synapse B2B Suite</strong> (Logins &amp; APIs wala custom web platform)</td>
+          <td class="num">Rs. 85,000 se Rs. 1,60,000+</td>
+          <td>Accounts, tools/APIs, aur cloud setup wala poora custom web system</td>
+          <td>Git codebase, API docs, admin panel, database/CI-CD setup</td>
+        </tr>
+        <tr>
+          <td>Software &amp; Apps</td>
+          <td><strong>Mobile Utility</strong> (Quick field lookup ke liye simple offline Android app)</td>
+          <td class="num">Rs. 3,999</td>
+          <td>Offline reference aur quick actions wala fast, lightweight Android app</td>
+          <td>Signed Android APK aur master app icons</td>
+        </tr>
+        <tr>
+          <td>Software &amp; Apps</td>
+          <td><strong>Core Android Runtime</strong> (Logins &amp; live sync wala poora Android app)</td>
+          <td class="num">Rs. 9,999</td>
+          <td>User logins, live data sync, alerts, aur store/APK readiness support karta hai</td>
+          <td>Signed APK, Play Store AAB bundle, aur cloud backend</td>
+        </tr>
+        <tr>
+          <td>Software &amp; Apps</td>
+          <td><strong>Progressive Edge PWA</strong> (Browsers par chalne wala installable web app)</td>
+          <td class="num">Rs. 3,999</td>
+          <td>Offline caching aur quick views wala browser-based installable app</td>
+          <td>Web manifest, installable app shell, cross-device check</td>
+        </tr>
+        <tr>
+          <td>Software &amp; Apps</td>
+          <td><strong>Full-Stack Application</strong> (Web-based staff/admin dashboard)</td>
+          <td class="num">Rs. 9,999</td>
+          <td>Role logins, search, CRUD workflows, aur CSV export wala central web app</td>
+          <td>Deployed cloud app aur admin login credentials</td>
+        </tr>
+      </tbody>
+    </table>
+  
     <footer class="doc-footer">
       <div class="ft-row">
-        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Mumbai, India</span>
+        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Graphic Design | Web Design | Mobile App Development</span>
         <span>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</span>
       </div>
       <div class="ft-notice">

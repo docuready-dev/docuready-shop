@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Day-1 Welcome &amp; Private Workspace Access Guide (Hinglish)</title>
+  <title>Day-1 Welcome &amp; Private Workspace Access Sheet (Hinglish)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
       font-family: 'Inter', Arial, sans-serif;
       color: #27272A;
       background: #FFFFFF;
-      font-size: 9.8pt;
+      font-size: 9.7pt;
       line-height: 1.56;
       margin: 0;
       padding: 0;
@@ -91,8 +91,16 @@
       border-bottom: 1px solid #E4E4E7;
       page-break-after: avoid;
     }
+    h3 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 13px 0 5px 0;
+      page-break-after: avoid;
+    }
     p { margin: 6px 0; color: #3F3F46; }
-    ul { margin: 5px 0 12px 0; padding-left: 18px; }
+    ul, ol { margin: 5px 0 11px 0; padding-left: 18px; }
     li { margin-bottom: 4.5px; color: #3F3F46; }
     strong { color: #18181B; font-weight: 600; }
     code {
@@ -107,24 +115,58 @@
       width: 100%;
       border-collapse: collapse;
       margin: 8px 0 14px 0;
-      font-size: 9pt;
-      page-break-inside: avoid;
+      font-size: 8.8pt;
     }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
     th {
       background: transparent;
       color: #18181B;
       text-align: left;
-      padding: 7px 9px;
+      padding: 7px 8px;
       font-weight: 600;
-      font-size: 8.4pt;
+      font-size: 8.3pt;
       border-bottom: 1.5pt solid #18181B;
+      vertical-align: bottom;
     }
     td {
-      padding: 6.5px 9px;
+      padding: 6.5px 8px;
       border-bottom: 1px solid #E4E4E7;
       text-align: left;
       vertical-align: top;
       color: #3F3F46;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-lbl {
+      display: block;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #71717A;
+    }
+    .meta-val {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #18181B;
     }
     .box {
       background: #FAFAFA;
@@ -134,15 +176,17 @@
       margin: 10px 0 12px 0;
       font-size: 9pt;
       color: #27272A;
-      white-space: pre-line;
       page-break-inside: avoid;
+    }
+    .box-line {
+      margin: 4px 0;
     }
     .sign-section {
       background: #FAFAFA;
       border-top: 1.5pt solid #18181B;
       border-bottom: 1px solid #D4D4D8;
       padding: 13px 16px;
-      margin-top: 10px;
+      margin-top: 12px;
       page-break-inside: avoid;
     }
     .payout-row {
@@ -176,95 +220,7 @@
       color: #52525B;
       margin-top: 2px;
     }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      background: #FAFAFA;
-      border: 1px solid #E4E4E7;
-      padding: 9px 12px;
-      margin: 10px 0 16px 0;
-      page-break-inside: avoid;
-    }
-    .meta-lbl {
-      display: block;
-      font-size: 7.2pt;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #71717A;
-    }
-    .meta-val {
-      font-size: 8.8pt;
-      font-weight: 600;
-      color: #18181B;
-    }
-    .pillar-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 16px 0 6px 0;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #E4E4E7;
-      page-break-after: avoid;
-    }
-    .pillar-head h2 {
-      margin: 0;
-      padding: 0;
-      border: none;
-    }
-    .pillar-code {
-      font-family: 'Consolas', monospace;
-      font-size: 7.6pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 6px;
-      border-radius: 3px;
-    }
-    .variant-name {
-      display: block;
-      font-weight: 600;
-      color: #18181B;
-      font-size: 9pt;
-    }
-    .variant-code {
-      display: inline-block;
-      margin-top: 2px;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 4px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .anchor-price {
-      font-weight: 600;
-      color: #18181B;
-      white-space: nowrap;
-    }
-    .route-pill {
-      display: inline-block;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      font-weight: 600;
-      padding: 2px 5px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .route-std {
-      background: #F4F4F5;
-      color: #27272A;
-      border: 1px solid #D4D4D8;
-    }
-    .route-ht {
-      background: #18181B;
-      color: #FFFFFF;
-    }
-    .route-cond {
-      background: #FAFAFA;
-      color: #18181B;
-      border: 1px dashed #71717A;
-    }
+    .num { font-weight: 600; color: #18181B; white-space: nowrap; }
     .doc-footer {
       margin-top: 24px;
       padding-top: 9px;
@@ -297,38 +253,86 @@
         <div>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</div>
       </div>
     </header>
-    <div class="doc-tag">DocuReady Dev • Document 2 of 6 (Hinglish)</div>
-    <h1>Day-1 Welcome &amp; Private Workspace Access Guide (Hinglish)</h1>
-    <p class="subtitle">Unlisted Portal Login, PIN Security, Anti-Theft Guardrails aur Daily Routine</p>
+    <div class="doc-tag">DocuReady Dev • Document 02 of 06 (Hinglish)</div>
+    <h1>Day-1 Welcome &amp; Private Workspace Access Sheet (Hinglish)</h1>
+    <p class="subtitle">Private Workspace Login, Daily Calling Blocks (10:00 AM–6:30 PM IST) aur Guardrails</p>
     
-    <h2>1. Private Internal Workspace Kaise Kholein</h2>
+    <p>Welcome aboard! Aap DocuReady Dev ke saath ek exciting mod par jud rahe hain jab hum ek solo founder-led studio se ek structured, high-trust team ban rahe hain. Jab bhi aap login karein, apna din plan karein, ya koi lead route karein, quick reference ke liye is sheet ko save rakhein.</p>
+
+    <h2>1. PRIVATE WORKSPACE ACCESS (ISE BOOKMARK KAREIN)</h2>
     <ul>
-      <li><strong>Direct Unlisted URL:</strong> <code>https://docuready.space/workspace</code> ko seedha bookmark kar lein. Main DocuReady website par koi public Login button nahi hai.</li>
-      <li><strong>Mobile + 6-Digit PIN Login:</strong> Apne registered 10-digit mobile number (+91) aur 6-digit Security PIN se login karein.</li>
-      <li><strong>First-Login PIN Rotation:</strong> Pehli baar jab aap founder dwara diye gaye temporary PIN se login karenge, toh dialer khulne se pehle system aapse apna private 6-digit PIN set karne ko kahega.</li>
-      <li><strong>Brute-Force Lockout Protection:</strong> Agar lagatar 5 baar galat PIN dala toh security ke liye account lock ho jayega. Verify karke unlock karwane ke liye founder se contact karein.</li>
+      <li><strong>Direct Workspace URL:</strong> <code>https://docuready.space/workspace</code></li>
+      <li><strong>Privacy Rule:</strong> Humari main website par koi public login button nahi hai. Kripya is direct link ko apne browser mein bookmark kar lein aur ise publicly ya team ke bahar kisi ke saath share na karein.</li>
+      <li><strong>Aapka Registered Mobile ID:</strong> +91 ______________ &nbsp;|&nbsp; <strong>Temporary 6-Digit PIN:</strong> ________</li>
+      <li><strong>First-Login Security Step:</strong> Jaise hi aap pehli baar login karenge, system aapko temporary PIN badalkar apna private 6-digit PIN set karne bolega. Apna PIN kisi ke saath share na karein.</li>
+      <li><strong>Lockout Protection:</strong> Lagatar 5 baar galat PIN daalne par security ke liye aapka account automatically lock ho jata hai. Agar kabhi lock ho jaye, toh reset ke liye turant <code>desk@docuready.space</code> par email karein.</li>
     </ul>
-    <h2>2. Workspace Anti-Theft aur CRM Guardrails</h2>
-    <ul>
-      <li><strong>Masked Numbers &amp; Sequential Reveal:</strong> Assigned leads par numbers masked dikhte hain (+91 98XXXXXX12). Number dekhne aur call karne ke liye 'Reveal &amp; Dial' par click karein.</li>
-      <li><strong>Mandatory Disposition Lock:</strong> Jab tak aap current lead ka status update karke ek short call note nahi daalte, tab tak agla number reveal nahi hoga.</li>
-      <li><strong>Hourly Reveal Cap:</strong> Har BDE ke liye ek ghante mein max 15 reveals ki limit hai taaki har call par dhyan se baat ho, list scraping na ho.</li>
-      <li><strong>Canary Monitoring:</strong> Lead pool mein monitored audit numbers bhi hote hain. Agar koi bahar se contact ya data leak karta hai toh turant flag ho jata hai.</li>
-    </ul>
-    <h2>3. Mandatory Daily Operating Schedule (IST)</h2>
+
+    <h2>2. DAILY CALLING BLOCKS AUR CHECK-IN RHYTHM (10:00 AM SE 6:30 PM IST)</h2>
     <table>
-      <tr><th>Time Window (IST)</th><th>Activity Block</th><th>Kya Karna Zaroori Hai</th></tr>
-      <tr><td>08:30 AM – 09:30 AM</td><td>Morning Drip &amp; Prep</td><td><code>/workspace/dialer</code> par login karein; aaj ki up to 40 fresh leads dekhein aur ache local businesses ko prioritize karein.</td></tr>
-      <tr><td>09:30 AM – 01:30 PM</td><td>Primary Calling Block I</td><td>Outbound cold calls karein (25+ dials target), Mockup-First solution pitch karein, aur interested leads ko turant route karein.</td></tr>
-      <tr><td>01:30 PM – 02:30 PM</td><td>Lunch &amp; Recharge</td><td>Dopahar ka break; founder 3-way WhatsApp group intros ke liye WhatsApp notifications on rakhein.</td></tr>
-      <tr><td>02:30 PM – 05:00 PM</td><td>Calling Block II &amp; Follow-Ups</td><td>Bacha hua daily dial target (40 dials/day benchmark) poora karein aur subah ki 'No Answer' / 'Callback' leads par dubara call karein.</td></tr>
-      <tr><td>05:00 PM – 06:30 PM</td><td>Self-Sourcing &amp; EOD Wrap</td><td>Google Maps / Instagram se 10 se 15 local businesses dhoondh kar 'Add Self-Sourced Lead' se submit karein aur 6:30 PM se pehle sab 'NEW' leads clear karein.</td></tr>
+      <thead>
+        <tr>
+          <th style="width:20%;">Time Window (IST)</th>
+          <th style="width:24%;">Block / Touchpoint</th>
+          <th style="width:56%;">Required Action &amp; Focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>8:30 AM</strong></td>
+          <td>Automated Lead Drip</td>
+          <td>Sabhi working days (Monday se Saturday, Sundays aur 2nd &amp; 4th Saturdays chhodkar) par aapka daily 40 leads tak ka batch automatically aapke workspace mein release ho jata hai.</td>
+        </tr>
+        <tr>
+          <td><strong>10:00 AM</strong></td>
+          <td>Morning Kickoff</td>
+          <td>Ek chhota 3-line check-in daalein jisme batayein ki aap online hain, aapka workspace load ho gaya hai, aur morning block ke liye aapka focus kya hai.</td>
+        </tr>
+        <tr>
+          <td><strong>10:15 AM se 1:00 PM</strong></td>
+          <td>Morning Calling Block</td>
+          <td>10-10 leads ke batch mein fast Google, website, ya Instagram check karke ek clear improvement area dhoondhein, phir apne pehle 25 fresh dials aur morning callbacks poore karein.</td>
+        </tr>
+        <tr>
+          <td><strong>1:00 PM se 2:00 PM</strong></td>
+          <td>Lunch &amp; Recharge</td>
+          <td>Dialing se scheduled midday break.</td>
+        </tr>
+        <tr>
+          <td><strong>2:00 PM se 5:00 PM</strong></td>
+          <td>Afternoon Calling &amp; Follow-Ups</td>
+          <td>2:30 PM par apna 1-line midday pulse update share karein, baaki ke 15 fresh dials poore karein, subah ke "NO_ANSWER" leads par second attempt karein, aur scheduled callbacks handle karein.</td>
+        </tr>
+        <tr>
+          <td><strong>5:00 PM se 6:30 PM</strong></td>
+          <td>Self-Sourced Hunt &amp; Cleanup</td>
+          <td>Google Maps ya Instagram se 10 se 15 aise local businesses research karke submit karein jinki website nahi hai ya visuals outdated hain, aur 6:30 PM ke 10-minute debrief call se pehle har revealed lead ko "NEW" se update karke clean notes likhein.</td>
+        </tr>
+      </tbody>
     </table>
-    <div class="box"><strong>Self-Sourced Lead Attribution Rule:</strong> Shaam ki 10–15 prospects hamesha <code>/workspace/dialer</code> ke andar 'Add Self-Sourced Lead' button se hi submit karein. System duplicate numbers khud check karta hai aur valid entries ko <code>SELF_SOURCED</code> tag karta hai taaki close hone par 100% commission aapke naam rahe.</div>
+
+    <h2>3. WORKSPACE RULES AUR ANTI-THEFT GUARDRAILS</h2>
+    <ul>
+      <li><strong>Sequential Reveal Flow:</strong> Jab tak aap "Reveal &amp; Dial" click nahi karte tab tak phone numbers masked rehte hain. Agla number reveal karne se pehle aapko current revealed lead ka status aur notes update karna zaroori hai (har ghante maximum 15 reveals allowed hain).</li>
+      <li><strong>Zero Data Exports:</strong> Kabhi bhi client phone numbers ko <code>docuready.space/workspace</code> ke bahar copy, screenshot, ya store na karein.</li>
+    </ul>
+
+    <h2>4. OFFICIAL HANDOFF AUR ANTI-SPOOFING PROTOCOL</h2>
+    <ol>
+      <li>Workspace mein sabhi zaroori fields (Service Pitched, Estimated Budget, Notes mein 1-line pre-call observation, aur WhatsApp consent) bharein aur "Route to Founder" click karein.</li>
+      <li>Generate hua Reference Code (<code>DR-XXXX</code>) prospect ko batayein aur unhe yaad dilayein ki woh sirf DocuReady Dev ke verified official WhatsApp number par hi reply karein.</li>
+      <li>High-Ticket Leads (Rs. 15,000+ scope) ke liye, workspace prompt ko follow karke founder ke saath 3-way WhatsApp intro group shuru karein.</li>
+    </ol>
+
+    <h2>5. LIVE EARNINGS AUR SUPPORT</h2>
+    <ul>
+      <li><strong>Track Your Numbers Live:</strong> Aapka daily dial progress, verified handoffs, closed deals, aur 20% commission ledger seedha aapke workspace dashboard ke andar live update hota hai.</li>
+      <li><strong>Official Support &amp; Escalations:</strong> Kisi bhi workspace issue, notice, ya urgent query ke liye seedha <code>desk@docuready.space</code> par likhein.</li>
+    </ul>
   
     <footer class="doc-footer">
       <div class="ft-row">
-        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Mumbai, India</span>
+        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Graphic Design | Web Design | Mobile App Development</span>
         <span>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</span>
       </div>
       <div class="ft-notice">

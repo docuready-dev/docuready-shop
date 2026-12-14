@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Formal BDE Offer &amp; Commission Agreement (Hinglish)</title>
+  <title>Offer of Engagement &amp; Commission Agreement (Hinglish)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
       font-family: 'Inter', Arial, sans-serif;
       color: #27272A;
       background: #FFFFFF;
-      font-size: 9.8pt;
+      font-size: 9.7pt;
       line-height: 1.56;
       margin: 0;
       padding: 0;
@@ -91,8 +91,16 @@
       border-bottom: 1px solid #E4E4E7;
       page-break-after: avoid;
     }
+    h3 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 13px 0 5px 0;
+      page-break-after: avoid;
+    }
     p { margin: 6px 0; color: #3F3F46; }
-    ul { margin: 5px 0 12px 0; padding-left: 18px; }
+    ul, ol { margin: 5px 0 11px 0; padding-left: 18px; }
     li { margin-bottom: 4.5px; color: #3F3F46; }
     strong { color: #18181B; font-weight: 600; }
     code {
@@ -107,24 +115,58 @@
       width: 100%;
       border-collapse: collapse;
       margin: 8px 0 14px 0;
-      font-size: 9pt;
-      page-break-inside: avoid;
+      font-size: 8.8pt;
     }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
     th {
       background: transparent;
       color: #18181B;
       text-align: left;
-      padding: 7px 9px;
+      padding: 7px 8px;
       font-weight: 600;
-      font-size: 8.4pt;
+      font-size: 8.3pt;
       border-bottom: 1.5pt solid #18181B;
+      vertical-align: bottom;
     }
     td {
-      padding: 6.5px 9px;
+      padding: 6.5px 8px;
       border-bottom: 1px solid #E4E4E7;
       text-align: left;
       vertical-align: top;
       color: #3F3F46;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-lbl {
+      display: block;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #71717A;
+    }
+    .meta-val {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #18181B;
     }
     .box {
       background: #FAFAFA;
@@ -134,15 +176,17 @@
       margin: 10px 0 12px 0;
       font-size: 9pt;
       color: #27272A;
-      white-space: pre-line;
       page-break-inside: avoid;
+    }
+    .box-line {
+      margin: 4px 0;
     }
     .sign-section {
       background: #FAFAFA;
       border-top: 1.5pt solid #18181B;
       border-bottom: 1px solid #D4D4D8;
       padding: 13px 16px;
-      margin-top: 10px;
+      margin-top: 12px;
       page-break-inside: avoid;
     }
     .payout-row {
@@ -176,95 +220,7 @@
       color: #52525B;
       margin-top: 2px;
     }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      background: #FAFAFA;
-      border: 1px solid #E4E4E7;
-      padding: 9px 12px;
-      margin: 10px 0 16px 0;
-      page-break-inside: avoid;
-    }
-    .meta-lbl {
-      display: block;
-      font-size: 7.2pt;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #71717A;
-    }
-    .meta-val {
-      font-size: 8.8pt;
-      font-weight: 600;
-      color: #18181B;
-    }
-    .pillar-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 16px 0 6px 0;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #E4E4E7;
-      page-break-after: avoid;
-    }
-    .pillar-head h2 {
-      margin: 0;
-      padding: 0;
-      border: none;
-    }
-    .pillar-code {
-      font-family: 'Consolas', monospace;
-      font-size: 7.6pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 6px;
-      border-radius: 3px;
-    }
-    .variant-name {
-      display: block;
-      font-weight: 600;
-      color: #18181B;
-      font-size: 9pt;
-    }
-    .variant-code {
-      display: inline-block;
-      margin-top: 2px;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 4px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .anchor-price {
-      font-weight: 600;
-      color: #18181B;
-      white-space: nowrap;
-    }
-    .route-pill {
-      display: inline-block;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      font-weight: 600;
-      padding: 2px 5px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .route-std {
-      background: #F4F4F5;
-      color: #27272A;
-      border: 1px solid #D4D4D8;
-    }
-    .route-ht {
-      background: #18181B;
-      color: #FFFFFF;
-    }
-    .route-cond {
-      background: #FAFAFA;
-      color: #18181B;
-      border: 1px dashed #71717A;
-    }
+    .num { font-weight: 600; color: #18181B; white-space: nowrap; }
     .doc-footer {
       margin-top: 24px;
       padding-top: 9px;
@@ -297,63 +253,86 @@
         <div>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</div>
       </div>
     </header>
-    <div class="doc-tag">DocuReady Dev • Document 1 of 6 (Hinglish)</div>
-    <h1>Formal BDE Offer &amp; Commission Agreement (Hinglish)</h1>
-    <p class="subtitle">Role Terms, Performance Base Slabs, 20% Commission Rules aur Handover Policy</p>
+    <div class="doc-tag">DocuReady Dev • Document 01 of 06 (Hinglish)</div>
+    <h1>Offer of Engagement &amp; Commission Agreement (Hinglish)</h1>
+    <p class="subtitle">Work Schedule, Performance Base Pay (Rs. 5,000–10,000), 20% Commission aur Data Rules</p>
     
-    <h2>1. Engagement aur Role Overview</h2>
+    <div class="meta-grid">
+      <div><span class="meta-lbl">Date</span><span class="meta-val">DD / MM / YYYY</span></div>
+      <div><span class="meta-lbl">Role</span><span class="meta-val">Business Development Executive (Remote + Monthly In-Person Sessions)</span></div>
+      <div><span class="meta-lbl">Candidate Name</span><span class="meta-val">____________________</span></div>
+      <div><span class="meta-lbl">Workspace ID</span><span class="meta-val">+91 ______________</span></div>
+    </div>
+
+    <p>Dear Candidate,</p>
+    <p>Humein aapko DocuReady Dev mein Business Development Executive ki position offer karte hue khushi ho rahi hai. Jaise humara studio ek solo founder-led operation se ek structured team ki taraf badh raha hai, hum aapko ek open, collaborative aur growth-focused mindset ke saath team mein welcome karte hain.</p>
+
+    <h2>1. WORK SCHEDULE AUR WORK MODE</h2>
     <ul>
-      <li><strong>Company:</strong> DocuReady Dev (docuready.space), jo strictly Brand &amp; Industrial Identity, Web Infrastructure &amp; Engineering, aur Software &amp; Application Builds par kaam karti hai.</li>
-      <li><strong>Role Title:</strong> Business Development Executive (Outbound Cold Calling &amp; Lead Generation).</li>
-      <li><strong>Work Mode:</strong> Shuruat mein Work From Home (WFH) rahega, saath hi mahine mein 2 se 4 mandatory in-person strategy aur review sessions Mumbai mein WeWork ya designated venue par honge. Aage WFH ya hybrid mode aapki monthly target consistency par depend karega.</li>
-      <li><strong>Working Schedule (IST):</strong> Hafte mein 6 din (Monday se Saturday). Sabhi Sundays aur har mahine ka 2nd aur 4th Saturday official holiday rahega.</li>
+      <li><strong>Work Mode:</strong> Mukhya roop se Work From Home (Remote), saath hi har mahine Mumbai/Thane ke WeWork coworking space ya designated venue par 2 se 4 mandatory in-person team sessions honge strategy reviews, live calling sprints aur roleplay training ke liye.</li>
+      <li><strong>Working Days &amp; Hours:</strong> Monday se Saturday (hafte ke 6 din), subah 10:00 AM se shaam 6:30 PM IST tak. Sabhi Sundays aur har mahine ke 2nd aur 4th Saturdays scheduled holidays rahenge.</li>
+      <li><strong>Daily Check-In Rhythm:</strong> Aap roz 3 chhote daily touchpoints mein hissa lenge: 10:00 AM morning kickoff update, 2:30 PM midday pulse check, aur 6:30 PM par 10-minute end-of-day debrief.</li>
     </ul>
-    <h2>2. Performance-Based Monthly Base Salary Slabs (₹5,000 – ₹10,000)</h2>
-    <p>Mahine ke end mein aapki base salary aapki verified working-day attendance, daily dial consistency (40 dials/day benchmark), verified Mockup-First handoffs, aur random spot-check audits pass karne ke hisaab se decide hoti hai:</p>
-    <table>
-      <tr><th>Performance Tier</th><th>Monthly Base Pay</th><th>Attendance Req.</th><th>Dial Average</th><th>Verified Handoffs / Mo</th></tr>
-      <tr><td>Foundation Tier</td><td>₹5,000 / month</td><td>85%+ working days</td><td>30+ dials / day</td><td>15+ verified handoffs</td></tr>
-      <tr><td>Growth Tier</td><td>₹6,500 / month</td><td>90%+ working days</td><td>35+ dials / day</td><td>25+ verified handoffs</td></tr>
-      <tr><td>Pro Tier</td><td>₹8,000 / month</td><td>92%+ working days</td><td>40+ dials / day</td><td>30+ verified handoffs</td></tr>
-      <tr><td>Elite Quota Tier</td><td>₹10,000 / month</td><td>95%+ working days</td><td>40+ dials / day</td><td>35+ verified handoffs</td></tr>
-    </table>
-    <h2>3. Flat 20% Commission aur Milestone Rules</h2>
+
+    <h2>2. PERFORMANCE-BASED MONTHLY BASE PAY (RS. 5,000 SE RS. 10,000)</h2>
+    <p>Aapka monthly base pay Rs. 5,000 se Rs. 10,000 ke beech aapki verified daily calling discipline aur internal workspace (<code>docuready.space/workspace</code>) mein route ki gayi qualified leads ke base par decide hota hai, basharte koi falsified call logs ya spot-check failures na hon:</p>
     <ul>
-      <li><strong>Commission Rate:</strong> DocuReady Dev ke official bank account mein jo bhi net client payment clear hoti hai, uspe flat 20% commission milta hai.</li>
-      <li><strong>Minimum Project Floor (₹3,000):</strong> Commission sirf un projects par milta hai jinki total agreed deal value ₹3,000 ya usse zyada ho. ₹3,000 se kam ke chhote kaam par ₹0 commission rahega.</li>
-      <li><strong>50/50 Milestone Split:</strong> Normal projects mein 50% Kickoff Advance aur 50% Delivery Balance (ya 100% upfront) liya jata hai. Commission sirf unhi paison par release hota hai jo har milestone mein sach mein clear ho chuke hain—uncollected invoices par nahi.</li>
-      <li><strong>Refund &amp; Cancellation Clawback:</strong> Agar koi client galat commitment ya misrepresentation ki wajah se kickoff ke 14 din ke andar cancel ya refund leta hai, toh uska 20% commission agle payout cycle mein adjust kiya jayega.</li>
-      <li><strong>Payout Cycle Choice:</strong> Har BDE ya toh Weekly Payout Cycle (har Saturday ko cleared commissions settle) ya Monthly Payout Cycle (agle mahine ki 5 tareekh ko base salary ke saath settle) choose kar sakta hai.</li>
+      <li><strong>Tier 1 (Rs. 5,000/month):</strong> Working days par minimum 85% attendance aur honest CRM logging (15 se kam verified qualified handoffs).</li>
+      <li><strong>Tier 2 (Rs. 6,500/month):</strong> Minimum 90% attendance, lagatar daily calling activity, aur mahine mein 15 se 24 verified qualified handoffs.</li>
+      <li><strong>Tier 3 (Rs. 8,000/month):</strong> Minimum 95% attendance, lagatar 40 dials/day average, clean CRM notes, aur mahine mein 25 se 34 verified qualified handoffs.</li>
+      <li><strong>Tier 4 (Rs. 10,000/month):</strong> Minimum 95% attendance, lagatar 40 dials/day average, zero spot-check issues, aur mahine mein 35 ya zyada verified qualified handoffs (ya 2 ya zyada closed paid client deals).</li>
     </ul>
-    <h2>4. Data Confidentiality, Anti-Poaching aur Exit Handover</h2>
+    <div class="box"><strong>Verification Rule:</strong> Sirf wahi handoffs monthly slab totals mein count honge jo Graphic Design, Web Design, ya Mobile App Development mein genuinely interested verify hon (unresponsive, invalid, ya irrelevant numbers count nahi honge).</div>
+
+    <h2>3. COLLECTED CLIENT PAYMENTS PAR 20% COMMISSION</h2>
+    <p>Aapke monthly base pay ke alawa, har us client par jo aap source, qualify aur official workspace workflow se route karte hain, aapko flat 20% commission milega in transparent rules ke hisaab se:</p>
     <ul>
-      <li><strong>Proprietary CRM Data:</strong> <code>docuready.space/workspace</code> se drip hui ya working hours mein self-source ki gayi sabhi leads DocuReady Dev ki intellectual property hain. Leads ko export karna, screenshot lena, ya official channel ke bahar contact karna turant termination aur pending payout forfeiture ka reason banega.</li>
-      <li><strong>Exit &amp; Leave Handover:</strong> Resignation, termination, ya lambi chhutti par jaane par sabhi active callbacks aur pending handoffs Superadmin turant reassign kar denge. Commission sirf unhi deals par payable hoga jinka kickoff payment aapke aakhri working day se pehle clear ho chuka ho.</li>
+      <li><strong>Collected-Cash Basis:</strong> Commission sirf actual cleared advance aur milestone payments par calculate hota hai jo DocuReady Dev ke bank account mein receive hote hain, uncollected invoice totals par nahi. (Example: Agar Rs. 20,000 ke project mein Rs. 10,000 advance aata hai, toh advance clear hone par aapko Rs. 2,000 aur final Rs. 10,000 clear hone par Rs. 2,000 milenge.)</li>
+      <li><strong>Live Workspace Earnings Tracking:</strong> Aapki sabhi closed deals, cleared client payments, aur earned 20% commissions aapke workspace dashboard (<code>docuready.space/workspace</code>) mein live log aur track hoti hain taaki aapko hamesha poori visibility rahe.</li>
+      <li><strong>Minimum Eligible Project Floor:</strong> Sirf wahi projects jinki total billed value Rs. 3,000 ya usse zyada hai, 20% commission structure ke liye eligible honge.</li>
+      <li><strong>Refunds &amp; Cancellations:</strong> Agar koi client project cancel karta hai aur delivery milestones poore hone se pehle refund leta hai, toh us refunded amount par pehle diya gaya unearned commission aage ke commission payouts se adjust kiya jayega.</li>
+      <li><strong>Flexible Payout Schedule (Weekly ya Monthly):</strong> Aap weekly commission payout (har Saturday us hafte clear hui client payments ke liye) ya monthly commission payout (har mahine ki 5 tareekh ko monthly base pay ke saath) mein se ek choose kar sakte hain, ek clear Payout Statement ke saath. Aapki chuni hui payout preference: <strong>Weekly / Monthly</strong>.</li>
     </ul>
-    <h2>Acknowledgment &amp; Acceptance</h2>
+
+    <h2>4. DATA SECURITY, CRM INTEGRITY AUR NON-POACHING RULES</h2>
+    <ul>
+      <li><strong>Workspace Exclusivity:</strong> <code>docuready.space/workspace</code> ke andar ka saara prospect data DocuReady Dev ki confidential property hai. Lead phone numbers ko export karna, screenshot lena, copy karna ya workspace ke bahar share karna sakht mana hai.</li>
+      <li><strong>Official Channel Handoffs Only:</strong> Sabhi interested prospects ko strictly official workspace handoff flow aur DocuReady Dev ke verified WhatsApp number se unke assigned <code>DR-XXXX</code> reference code ke saath route karna hoga. Personal phone numbers par leads route karna ya studio leads ko alag freelance kaam pitch karne par turant termination aur unpaid incentives forfeit ho jayenge.</li>
+      <li><strong>Honest Reporting:</strong> Jaan-boojhkar uncalled numbers ko "Not Interested" ya "No Answer" mark karna, ya jhoothe call notes likhna trust todna mana jayega aur immediate dismissal ka reason banega.</li>
+    </ul>
+
+    <h2>5. NOTICE PERIOD AUR TERMINATION</h2>
+    <ul>
+      <li><strong>Initial 30 Days (Trial Period):</strong> Engagement ke pehle 30 dino ke dauran dono mein se koi bhi party email (<code>desk@docuready.space</code>) par 7 din ka written notice dekar engagement khatam kar sakti hai.</li>
+      <li><strong>After 30 Days:</strong> 30 din baad dono mein se koi bhi party email (<code>desk@docuready.space</code>) par 15 din ka written notice dekar engagement khatam kar sakti hai. Aakhri din se pehle candidate ko <code>docuready.space/workspace</code> ke andar sabhi active callback aur follow-up leads ka clean status update aur handover poora karna hoga.</li>
+      <li><strong>Immediate Termination:</strong> Data theft, off-channel solicitation, ya falsified reporting ke cases mein DocuReady Dev bina notice ke turant engagement terminate karne ka haq rakhta hai.</li>
+    </ul>
+
+    <p>Kripya apne personal email address se is email par <strong>"I ACCEPT THE TERMS OF THIS OFFER"</strong> likhkar reply karein, saath mein apni bank/UPI details aur preferred commission payout cycle (Weekly ya Monthly) bhejein, ya acceptance confirm karne ke liye neeche sign karein.</p>
+
     <div class="sign-section">
       <div class="payout-row">
-        <div><strong>Selected Payout Cycle:</strong></div>
-        <div>[ &nbsp; ] Weekly (Har Saturday)</div>
-        <div>[ &nbsp; ] Monthly (Agle Mahine ki 5 Tareekh)</div>
+        <div><strong>Preferred Commission Payout:</strong></div>
+        <div>( &nbsp; ) Weekly (Har Saturday)</div>
+        <div>( &nbsp; ) Monthly (Har Mahine ki 5 Tareekh)</div>
       </div>
       <div class="sign-cols">
         <div>
           <div class="sign-line"></div>
-          <div class="sign-title">Candidate Name &amp; Signature</div>
-          <div class="sign-sub">Mobile (+91): ______________________ &bull; Date: ____________</div>
+          <div class="sign-title">For DocuReady Dev — Ashley Ajoy Ghose</div>
+          <div class="sign-sub">Founder, DocuReady Dev &bull; Date: ____________</div>
         </div>
         <div>
           <div class="sign-line"></div>
-          <div class="sign-title">Ashley Ajoy Ghose</div>
-          <div class="sign-sub">Founder, DocuReady Dev &bull; Date: ____________</div>
+          <div class="sign-title">Candidate Acceptance — Name &amp; Signature</div>
+          <div class="sign-sub">Workspace ID (+91): ______________________ &bull; Date: ____________</div>
         </div>
       </div>
     </div>
   
     <footer class="doc-footer">
       <div class="ft-row">
-        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Mumbai, India</span>
+        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Graphic Design | Web Design | Mobile App Development</span>
         <span>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</span>
       </div>
       <div class="ft-notice">
