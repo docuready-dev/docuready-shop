@@ -431,7 +431,7 @@ export default function CallerDialerPage() {
             { id: 'dialer', label: `Leads & Dialer (${leads.length})` },
             { id: 'revealed', label: `Revealed Contacts (${revealedContacts.length})` },
             { id: 'earnings', label: 'Earnings & Reports' },
-            { id: 'docs', label: 'Docs & Playbook' },
+            { id: 'docs', label: 'Training & Playbook' },
           ].map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -483,7 +483,7 @@ export default function CallerDialerPage() {
               onClick={() => setActiveTab('docs')}
               className="hover:text-[#0176D3] font-medium"
             >
-              Docs &amp; Playbook
+              Training &amp; Playbook
             </button>
           </div>
           <button
@@ -844,7 +844,7 @@ export default function CallerDialerPage() {
             </div>
           )}
 
-          {activeTab === 'docs' && <BdePlaybookPanel />}
+          {activeTab === 'docs' && <BdePlaybookPanel showDocuments={false} />}
 
           {activeTab === 'revealed' && (
             <div className="space-y-4">
