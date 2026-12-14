@@ -1085,7 +1085,7 @@ service cloud.firestore {
     // 4. auth_lookup/{credHash}
     match /auth_lookup/{credHash} {
       allow get: if isAuthenticated();
-      allow list: if false;
+      allow list: if isSuperadmin();
       allow create: if isValidAuthLookup(request.resource.data, credHash) && (
         isBootstrapSeed() ||
         (hasSessionDocs() && canCreateAuthLookup())
@@ -1143,7 +1143,7 @@ service cloud.firestore {
     // 8. lead_phone_index/{phone10}
     match /lead_phone_index/{phone10} {
       allow get: if isActiveWorkspaceUser();
-      allow list: if false;
+      allow list: if isSuperadmin();
       allow create: if isValidLeadPhoneIndex(request.resource.data, phone10) && (
         isBootstrapSeed() ||
         (hasSessionDocs() && canCreateLeadPhoneIndex(phone10))
