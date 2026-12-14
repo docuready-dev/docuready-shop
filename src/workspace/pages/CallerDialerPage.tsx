@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import WorkspaceShell from '../components/WorkspaceShell';
+import BdeDashboardWidgets from '../components/BdeDashboardWidgets';
 import { ApiError, workspaceFetch } from '../api';
 import {
   LeadStatus,
@@ -91,7 +92,8 @@ export default function CallerDialerPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [leads, setLeads] = useState<WorkspaceLead[]>([]);
   const [scope, setScope] = useState<'today' | 'all'>('today');
-  const [activeTab, setActiveTab] = useState<'dialer' | 'earnings'>('dialer');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'dialer' | 'earnings'>('dashboard');
+  const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [loading, setLoading] = useState(true);
 
@@ -358,21 +360,85 @@ export default function CallerDialerPage() {
   return (
     <WorkspaceShell
       user={user}
-      title="Caller Dialer Workspace"
-      subtitle="Sequential Lead Queue & Mockup-First Handoff Engine"
+      title="Sales Workspace"
+      subtitle="Customizable Dashboard, Dialer & Earnings"
+      searchValue={searchQuery}
+      onSearchChange={setSearchQuery}
+      searchPlaceholder="Search leads, ref codes (DR-...), or notes..."
+      navBar={
+        <nav className="flex items-center gap-1 text-xs font-medium">
+          {[
+            { id: 'dashboard', label: 'Home & Widgets' },
+            { id: 'dialer', label: `Leads & Dialer (${leads.length})` },
+            { id: 'earnings', label: 'Earnings & Reports' },
+          ].map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id as 'dashboard' | 'dialer' | 'earnings')}
+                className={`px-3.5 py-2.5 border-b-2 transition-colors whitespace-nowrap ${
+                  active
+                    ? 'border-[#0176D3] text-[#0176D3] font-semibold bg-[#EEF4FF]/40'
+                    : 'border-transparent text-[#444444] hover:text-[#181818] hover:bg-[#F3F6FA]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </nav>
+      }
+      bottomBar={
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5C6773]">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setActiveTab('dashboard')}
+              className="hover:text-[#0176D3] font-medium"
+            >
+              To Do &amp; Quick Notes
+            </button>
+            <span>•</span>
+            <button
+              type="button"
+              onClick={() => setActiveTab('dialer')}
+              className="hover:text-[#0176D3] font-medium"
+            >
+              Dialer Queue ({metrics?.called_today ?? 0}/{metrics?.quota ?? 40})
+            </button>
+            <span>•</span>
+            <button
+              type="button"
+              onClick={() => setActiveTab('earnings')}
+              className="hover:text-[#0176D3] font-medium"
+            >
+              Earnings Calculator
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowIssueModal(true)}
+            className="text-[#0176D3] hover:underline font-medium"
+          >
+            Raise an Issue (WhatsApp)
+          </button>
+        </div>
+      }
       actions={
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setShowIssueModal(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-200 rounded-md transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#444444] hover:text-[#181818] bg-white hover:bg-[#F3F6FA] border border-[#C9C7C5] rounded transition-colors"
           >
             <span>Raise an Issue</span>
           </button>
           <button
             type="button"
             onClick={() => setShowSelfSource(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium bg-gray-900 hover:bg-gray-800 text-white rounded-md transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium bg-[#0176D3] hover:bg-[#014486] text-white rounded transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Self-Sourced Lead</span>
@@ -382,35 +448,32 @@ export default function CallerDialerPage() {
     >
       {loading ? (
         <div className="min-h-[60vh] flex items-center justify-center">
-          <div className="w-6 h-6 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-[#0176D3] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
-        <div className="space-y-6">
-          {/* Minimal Tab Bar */}
-          <div className="flex items-center gap-2 border-b border-gray-200 pb-3">
-            <button
-              type="button"
-              onClick={() => setActiveTab('dialer')}
-              className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                activeTab === 'dialer'
-                  ? 'bg-gray-900 text-white'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-              }`}
-            >
-              Dialer Queue
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('earnings')}
-              className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                activeTab === 'earnings'
-                  ? 'bg-gray-900 text-white'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-              }`}
-            >
-              Earnings &amp; Attendance
-            </button>
-          </div>
+        <div className="space-y-5">
+          {activeTab === 'dashboard' && user && (
+            <BdeDashboardWidgets
+              userId={user.id}
+              leads={leads}
+              metrics={metrics}
+              searchQuery={searchQuery}
+              onJumpToDialer={(nextStatus, nextScope) => {
+                if (nextScope) setScope(nextScope);
+                if (nextStatus) setStatusFilter(nextStatus);
+                setActiveTab('dialer');
+              }}
+              onJumpToEarnings={(sectionId) => {
+                setActiveTab('earnings');
+                if (sectionId) {
+                  setTimeout(() => {
+                    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+                  }, 80);
+                }
+              }}
+              onOpenSelfSource={() => setShowSelfSource(true)}
+            />
+          )}
 
           {activeTab === 'earnings' && metrics && (
             <div className="space-y-5">
@@ -908,7 +971,18 @@ export default function CallerDialerPage() {
           </div>
 
           {/* Sequential Lead Cards */}
-          {leads.length === 0 ? (
+          {(() => {
+            const q = searchQuery.trim().toLowerCase();
+            const visibleLeads = q
+              ? leads.filter(
+                  (l) =>
+                    l.business_name.toLowerCase().includes(q) ||
+                    l.reference_code.toLowerCase().includes(q) ||
+                    l.contact_person.toLowerCase().includes(q) ||
+                    l.city.toLowerCase().includes(q)
+                )
+              : leads;
+            return visibleLeads.length === 0 ? (
             <div className="bg-white border border-gray-200 rounded-lg p-10 text-center  space-y-2">
               <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 text-gray-500">
                 <Clock className="w-5 h-5" />
@@ -920,7 +994,7 @@ export default function CallerDialerPage() {
             </div>
           ) : (
             <div className="space-y-4">
-              {leads.map((lead) => {
+              {visibleLeads.map((lead) => {
                 const draft = drafts[lead.id] || {};
                 const plainPhone = revealedPhones[lead.id];
                 const pillar = (draft.service_pitched as ServicePillar) || null;
@@ -1181,7 +1255,8 @@ export default function CallerDialerPage() {
                 );
               })}
             </div>
-          )}
+          );
+          })()}
           </div>
           )}
         </div>

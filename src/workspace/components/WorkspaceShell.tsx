@@ -1,5 +1,5 @@
 import { ReactNode, useEffect } from 'react';
-import { LogOut } from 'lucide-react';
+import { LogOut, Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { workspaceFetch } from '../api';
 import { WorkspaceUser } from '../types';
@@ -11,6 +11,11 @@ interface WorkspaceShellProps {
   subtitle?: string;
   children: ReactNode;
   actions?: ReactNode;
+  navBar?: ReactNode;
+  bottomBar?: ReactNode;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
+  searchPlaceholder?: string;
 }
 
 export default function WorkspaceShell({
@@ -19,6 +24,11 @@ export default function WorkspaceShell({
   subtitle,
   children,
   actions,
+  navBar,
+  bottomBar,
+  searchValue,
+  onSearchChange,
+  searchPlaceholder = 'Search leads, ref codes, notes...',
 }: WorkspaceShellProps) {
   const navigate = useNavigate();
 
@@ -90,52 +100,81 @@ export default function WorkspaceShell({
 
   return (
     <div
-      className="min-h-screen bg-[#FAFAFA] text-gray-900 selection:bg-gray-900/10 selection:text-gray-950"
+      className="min-h-screen bg-[#F3F6FA] text-[#181818] selection:bg-[#0176D3]/15 selection:text-[#014486] flex flex-col"
       style={{ fontFamily: "'Inter', system-ui, -apple-system, sans-serif" }}
     >
       {user && (
-        <header className="sticky top-0 z-40 border-b border-gray-200 bg-white print:hidden">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5 min-w-0">
+        <header className="sticky top-0 z-40 bg-white border-b border-[#D8DDE6] print:hidden">
+          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
               <img src={logoBlackImg} alt="DocuReady Dev" className="h-7 w-auto object-contain shrink-0" />
-              <div className="hidden sm:block h-4 w-px bg-gray-200" />
+              <div className="hidden sm:block h-4 w-px bg-[#D8DDE6]" />
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-gray-900 truncate">
+                  <span className="text-sm font-semibold text-[#181818] truncate">
                     {title || 'Internal CRM Workspace'}
                   </span>
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium tracking-wide rounded bg-gray-100 text-gray-700 border border-gray-200">
+                  <span className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold tracking-wide rounded bg-[#EEF4FF] text-[#0176D3] border border-[#B0C4DF]">
                     {user.role}
                   </span>
                 </div>
-                {subtitle && <p className="text-xs text-gray-500 truncate">{subtitle}</p>}
+                {subtitle && <p className="text-[11px] text-[#5C6773] truncate">{subtitle}</p>}
               </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
+            {onSearchChange && (
+              <div className="hidden md:flex flex-1 max-w-md mx-2">
+                <div className="relative w-full">
+                  <Search className="w-3.5 h-3.5 text-[#706E6B] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchValue || ''}
+                    onChange={(e) => onSearchChange(e.target.value)}
+                    placeholder={searchPlaceholder}
+                    className="w-full h-8 pl-8 pr-3 bg-white border border-[#C9C7C5] focus:border-[#0176D3] rounded text-xs text-[#181818] placeholder-[#706E6B] focus:outline-none focus:ring-1 focus:ring-[#0176D3]"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="flex items-center gap-2.5 shrink-0">
               {actions}
-              <span className="hidden lg:inline-block text-xs text-gray-500 tabular-nums">
+              <span className="hidden xl:inline-block text-[11px] text-[#5C6773] tabular-nums">
                 {istTime} IST
               </span>
-              <div className="hidden md:flex flex-col items-end text-right">
-                <span className="text-xs font-medium text-gray-900">{user.name}</span>
-                <span className="text-[11px] text-gray-500 tabular-nums">+91 {user.mobile_number}</span>
+              <div className="hidden lg:flex flex-col items-end text-right">
+                <span className="text-xs font-medium text-[#181818]">{user.name}</span>
+                <span className="text-[11px] text-[#5C6773] tabular-nums">+91 {user.mobile_number}</span>
               </div>
               <button
                 type="button"
                 onClick={handleLogout}
                 title="Sign out"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-gray-600 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-200 rounded-md transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#444444] hover:text-[#181818] bg-white hover:bg-[#F3F6FA] border border-[#C9C7C5] rounded transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Sign Out</span>
               </button>
             </div>
           </div>
+
+          {navBar && (
+            <div className="border-t border-[#E5E7EB] bg-white">
+              <div className="max-w-[1480px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 overflow-x-auto">
+                {navBar}
+              </div>
+            </div>
+          )}
         </header>
       )}
 
-      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">{children}</main>
+      <main className="max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-5 flex-1">{children}</main>
+
+      {bottomBar && (
+        <div className="sticky bottom-0 z-30 border-t border-[#D8DDE6] bg-white px-4 sm:px-6 py-2 print:hidden">
+          <div className="max-w-[1480px] mx-auto">{bottomBar}</div>
+        </div>
+      )}
     </div>
   );
 }

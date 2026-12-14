@@ -134,6 +134,7 @@ export default function AdminCommandPage() {
   const [allLeads, setAllLeads] = useState<WorkspaceLead[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<'handoffs' | 'pool' | 'ledger' | 'team' | 'audit'>('handoffs');
+  const [adminSearch, setAdminSearch] = useState('');
   const [showRunwayDetails, setShowRunwayDetails] = useState(false);
   const [calendarSyncBusy, setCalendarSyncBusy] = useState(false);
 
@@ -753,12 +754,46 @@ export default function AdminCommandPage() {
       user={user}
       title={isSuperadmin ? 'Superadmin Command Center' : 'Operations Admin View'}
       subtitle="DocuReady Dev CRM • Global Lead Controls, 8:30 AM Drip Engine & Payout Ledger"
+      searchValue={adminSearch}
+      onSearchChange={setAdminSearch}
+      searchPlaceholder="Search handoffs, leads, ref codes (DR-...)..."
+      navBar={
+        <nav className="flex items-center gap-1 text-xs font-medium print:hidden">
+          {[
+            { id: 'handoffs', label: 'Hot Handoffs Feed', icon: Zap, show: true },
+            { id: 'pool', label: 'Master Lead Pool & Importer', icon: Upload, show: isSuperadmin },
+            { id: 'ledger', label: 'Ledger, Attendance & Doc 6', icon: FileSpreadsheet, show: isSuperadmin },
+            { id: 'team', label: isSuperadmin ? 'Employees, Quotas & PINs' : 'Team Directory', icon: Users, show: true },
+            { id: 'audit', label: 'Searchable Audit Trail', icon: Activity, show: isSuperadmin },
+          ]
+            .filter((t) => t.show)
+            .map((t) => {
+              const Icon = t.icon;
+              const active = tab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTab(t.id as any)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 border-b-2 transition-colors whitespace-nowrap ${
+                    active
+                      ? 'border-[#0176D3] text-[#0176D3] font-semibold bg-[#EEF4FF]/40'
+                      : 'border-transparent text-[#444444] hover:text-[#181818] hover:bg-[#F3F6FA]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{t.label}</span>
+                </button>
+              );
+            })}
+        </nav>
+      }
       actions={
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handleSpotCheck}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-gray-50 border border-gray-200 text-xs font-semibold text-slate-700 transition-colors shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-[#F3F6FA] border border-[#C9C7C5] text-xs font-medium text-[#444444] transition-colors"
           >
             <Eye className="w-3.5 h-3.5 text-amber-600" />
             <span>Spot-Check Audit</span>
@@ -767,7 +802,7 @@ export default function AdminCommandPage() {
             <button
               type="button"
               onClick={handleManualDrip}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold transition-colors "
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0176D3] hover:bg-[#014486] text-white text-xs font-medium transition-colors"
             >
               <Play className="w-3.5 h-3.5" />
               <span>Run Manual Drip Now</span>
@@ -776,38 +811,62 @@ export default function AdminCommandPage() {
         </div>
       }
     >
-      <div className="space-y-6">
-        {/* Overview KPI Bar */}
+      <div className="space-y-5">
+        {/* Clickable Overview KPI Bar */}
         {overview && (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 print:hidden">
-            <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Master Pool Free</p>
-              <p className="mt-1.5 text-2xl font-bold text-gray-900 tabular-nums">{overview.unassigned_pool}</p>
-            </div>
-            <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Dripped Today</p>
-              <p className="mt-1.5 text-2xl font-bold text-blue-600 tabular-nums">{overview.dripped_today}</p>
-            </div>
-            <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Hot Handoffs</p>
-              <p className="mt-1.5 text-2xl font-bold text-emerald-600 tabular-nums">{overview.hot_handoffs_active}</p>
-            </div>
-            <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Active BDEs</p>
-              <p className="mt-1.5 text-2xl font-bold text-gray-900 tabular-nums">{overview.active_callers}</p>
-            </div>
-            <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Cleared Revenue</p>
-              <p className="mt-1.5 text-2xl font-bold text-emerald-700 tabular-nums">
+            <button
+              type="button"
+              onClick={() => isSuperadmin && setTab('pool')}
+              className="text-left bg-white hover:bg-[#F8FAFC] border border-[#D8DDE6] hover:border-[#0176D3] rounded p-3.5 transition-colors cursor-pointer"
+            >
+              <p className="text-[11px] font-medium text-[#5C6773]">Master Pool Free</p>
+              <p className="mt-1 text-2xl font-semibold text-[#181818] tabular-nums">{overview.unassigned_pool}</p>
+            </button>
+            <button
+              type="button"
+              onClick={() => isSuperadmin && setTab('pool')}
+              className="text-left bg-white hover:bg-[#F8FAFC] border border-[#D8DDE6] hover:border-[#0176D3] rounded p-3.5 transition-colors cursor-pointer"
+            >
+              <p className="text-[11px] font-medium text-[#5C6773]">Dripped Today</p>
+              <p className="mt-1 text-2xl font-semibold text-[#0176D3] tabular-nums">{overview.dripped_today}</p>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('handoffs')}
+              className="text-left bg-white hover:bg-[#F8FAFC] border border-[#D8DDE6] hover:border-[#0176D3] rounded p-3.5 transition-colors cursor-pointer"
+            >
+              <p className="text-[11px] font-medium text-[#5C6773]">Hot Handoffs</p>
+              <p className="mt-1 text-2xl font-semibold text-emerald-700 tabular-nums">{overview.hot_handoffs_active}</p>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('team')}
+              className="text-left bg-white hover:bg-[#F8FAFC] border border-[#D8DDE6] hover:border-[#0176D3] rounded p-3.5 transition-colors cursor-pointer"
+            >
+              <p className="text-[11px] font-medium text-[#5C6773]">Active BDEs</p>
+              <p className="mt-1 text-2xl font-semibold text-[#181818] tabular-nums">{overview.active_callers}</p>
+            </button>
+            <button
+              type="button"
+              onClick={() => isSuperadmin && setTab('ledger')}
+              className="text-left bg-white hover:bg-[#F8FAFC] border border-[#D8DDE6] hover:border-[#0176D3] rounded p-3.5 transition-colors cursor-pointer"
+            >
+              <p className="text-[11px] font-medium text-[#5C6773]">Cleared Revenue</p>
+              <p className="mt-1 text-2xl font-semibold text-emerald-700 tabular-nums">
                 ₹{overview.total_revenue_cleared.toLocaleString('en-IN')}
               </p>
-            </div>
-            <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-2xs">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Unpaid Comm.</p>
-              <p className="mt-1.5 text-2xl font-bold text-amber-600 tabular-nums">
+            </button>
+            <button
+              type="button"
+              onClick={() => isSuperadmin && setTab('ledger')}
+              className="text-left bg-white hover:bg-[#F8FAFC] border border-[#D8DDE6] hover:border-[#0176D3] rounded p-3.5 transition-colors cursor-pointer"
+            >
+              <p className="text-[11px] font-medium text-[#5C6773]">Unpaid Comm.</p>
+              <p className="mt-1 text-2xl font-semibold text-amber-700 tabular-nums">
                 ₹{overview.unpaid_commission.toLocaleString('en-IN')}
               </p>
-            </div>
+            </button>
           </div>
         )}
 
@@ -908,47 +967,28 @@ export default function AdminCommandPage() {
           </div>
         )}
 
-        {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 pb-3 print:hidden">
-          {[
-            { id: 'handoffs', label: 'Hot Handoffs Feed', icon: Zap, show: true },
-            { id: 'pool', label: 'Master Lead Pool & Importer', icon: Upload, show: isSuperadmin },
-            { id: 'ledger', label: 'Ledger, Attendance & Doc 6', icon: FileSpreadsheet, show: isSuperadmin },
-            { id: 'team', label: isSuperadmin ? 'Employees, Quotas & PINs' : 'Team Directory', icon: Users, show: true },
-            { id: 'audit', label: 'Searchable Audit Trail', icon: Activity, show: isSuperadmin },
-          ]
-            .filter((t) => t.show)
-            .map((t) => {
-              const Icon = t.icon;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setTab(t.id as any)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition-colors ${
-                    tab === t.id
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs'
-                      : 'bg-white text-slate-600 hover:text-gray-900 border-gray-200 hover:bg-gray-50'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{t.label}</span>
-                </button>
-              );
-            })}
-        </div>
-
         {/* ================================================================= */}
         {/* TAB 1: HOT HANDOFFS LIVE FEED + HANDOFF VERIFICATION TOGGLE       */}
         {/* ================================================================= */}
         {tab === 'handoffs' && (
           <div className="space-y-4">
-            {handoffs.length === 0 ? (
+            {(() => {
+              const q = adminSearch.trim().toLowerCase();
+              const visibleHandoffs = q
+                ? handoffs.filter(
+                    (h) =>
+                      h.business_name.toLowerCase().includes(q) ||
+                      h.reference_code.toLowerCase().includes(q) ||
+                      (h.contact_person || '').toLowerCase().includes(q) ||
+                      (h.assignee?.name || '').toLowerCase().includes(q)
+                  )
+                : handoffs;
+              return visibleHandoffs.length === 0 ? (
               <div className="bg-white border border-gray-200 rounded-lg p-10 text-center text-sm text-gray-500 shadow-2xs">
                 No hot handoffs routed yet.
               </div>
             ) : (
-              handoffs.map((h) => {
+              visibleHandoffs.map((h) => {
                 const vMeta = VARIANT_OPTIONS.find((v) => v.key === h.service_variant);
                 const verified = h.is_verified_handoff !== false;
                 return (
@@ -1070,7 +1110,8 @@ export default function AdminCommandPage() {
                   </div>
                 );
               })
-            )}
+            );
+            })()}
           </div>
         )}
 
