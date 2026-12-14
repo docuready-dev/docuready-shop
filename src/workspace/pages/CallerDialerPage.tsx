@@ -102,6 +102,7 @@ export default function CallerDialerPage() {
   const [user, setUser] = useState<WorkspaceUser | null>(null);
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [leads, setLeads] = useState<WorkspaceLead[]>([]);
+  const [allAssignedLeads, setAllAssignedLeads] = useState<WorkspaceLead[]>([]);
   const [scope, setScope] = useState<'today' | 'all'>('today');
   const [activeTab, setActiveTab] = useState<'dashboard' | 'dialer' | 'revealed' | 'earnings' | 'docs'>('dashboard');
   const [quickFillLang, setQuickFillLang] = useState<PlaybookLang>('en');
@@ -192,15 +193,17 @@ export default function CallerDialerPage() {
         // Ignore storage errors
       }
 
-      const [dashData, leadsData] = await Promise.all([
+      const [dashData, leadsData, allLeadsData] = await Promise.all([
         workspaceFetch<DashboardMetrics>('/api/caller/dashboard'),
         workspaceFetch<{ leads: WorkspaceLead[] }>(
           `/api/caller/leads?scope=${scope}${statusFilter !== 'ALL' ? `&status=${statusFilter}` : ''}`
         ),
+        workspaceFetch<{ leads: WorkspaceLead[] }>('/api/caller/leads?scope=all'),
       ]);
 
       setMetrics(dashData);
       setLeads(leadsData.leads);
+      setAllAssignedLeads(allLeadsData.leads);
       setDrafts((prev) => {
         const next = { ...prev };
         for (const l of leadsData.leads) {
@@ -423,7 +426,66 @@ export default function CallerDialerPage() {
       subtitle="Customizable Dashboard, Dialer & Earnings"
       searchValue={searchQuery}
       onSearchChange={setSearchQuery}
-      searchPlaceholder="Search leads, ref codes (DR-...), or notes..."
+      searchPlaceholder="Search DR-1020, 1020, name, or phone..."
+      searchResults={(() => {
+        const raw = searchQuery.trim();
+        if (!raw) return null;
+        const q = raw.toLowerCase();
+        const digits = raw.replace(/\D/g, '');
+        const revMap = new Map(revealedContacts.map((r) => [r.leadId, r.phoneNumber]));
+        const matched = allAssignedLeads
+          .filter((l) => {
+            const ref = (l.reference_code || '').toLowerCase();
+            const unmasked = (revMap.get(l.id) || '').replace(/\D/g, '');
+            const masked = (l.phone_number || '').replace(/\D/g, '');
+            return (
+              ref.includes(q) ||
+              (digits.length >= 2 && ref.includes(digits)) ||
+              (digits.length >= 3 && (unmasked.includes(digits) || masked.includes(digits))) ||
+              (l.business_name || '').toLowerCase().includes(q) ||
+              (l.contact_person || '').toLowerCase().includes(q) ||
+              (l.city || '').toLowerCase().includes(q) ||
+              (l.notes || '').toLowerCase().includes(q)
+            );
+          })
+          .slice(0, 8);
+
+        return (
+          <div className="absolute left-0 right-0 top-9 z-50 bg-white border border-[#D8DDE6] rounded shadow-lg max-h-80 overflow-y-auto divide-y divide-[#E5E7EB]">
+            {matched.length === 0 ? (
+              <div className="p-3 text-xs text-[#5C6773]">No matching leads for "{raw}".</div>
+            ) : (
+              matched.map((l) => {
+                const isRevealed = revMap.has(l.id);
+                return (
+                  <button
+                    key={l.id}
+                    type="button"
+                    onClick={() => {
+                      setScope('all');
+                      setStatusFilter('ALL');
+                      setSearchQuery(l.reference_code);
+                      setActiveTab(isRevealed ? 'revealed' : 'dialer');
+                    }}
+                    className="w-full text-left px-3 py-2 hover:bg-[#F3F6FA] flex items-center justify-between gap-2 text-xs cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <span className="font-mono font-semibold text-[#0176D3] mr-1.5">{l.reference_code}</span>
+                      <span className="font-medium text-[#181818]">{l.business_name}</span>
+                      <p className="text-[11px] text-[#5C6773] truncate">
+                        {l.contact_person} • {isRevealed ? `+91 ${revMap.get(l.id)}` : l.phone_number} • {l.city}
+                      </p>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-[#EEF4FF] text-[#0176D3] text-[10px] font-medium shrink-0">
+                      {l.status}
+                    </span>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        );
+      })()}
       navBar={
         <nav className="flex items-center gap-1 text-xs font-medium">
           {[

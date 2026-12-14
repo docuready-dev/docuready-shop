@@ -1,5 +1,5 @@
 import { ReactNode, useEffect } from 'react';
-import { LogOut, Search } from 'lucide-react';
+import { LogOut, Search, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { workspaceFetch } from '../api';
 import { WorkspaceUser } from '../types';
@@ -16,6 +16,7 @@ interface WorkspaceShellProps {
   searchValue?: string;
   onSearchChange?: (value: string) => void;
   searchPlaceholder?: string;
+  searchResults?: ReactNode;
 }
 
 export default function WorkspaceShell({
@@ -29,6 +30,7 @@ export default function WorkspaceShell({
   searchValue,
   onSearchChange,
   searchPlaceholder = 'Search leads, ref codes, notes...',
+  searchResults,
 }: WorkspaceShellProps) {
   const navigate = useNavigate();
 
@@ -123,7 +125,7 @@ export default function WorkspaceShell({
             </div>
 
             {onSearchChange && (
-              <div className="hidden md:flex flex-1 max-w-md mx-2">
+              <div className="flex-1 max-w-md mx-2 relative">
                 <div className="relative w-full">
                   <Search className="w-3.5 h-3.5 text-[#706E6B] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
@@ -131,9 +133,20 @@ export default function WorkspaceShell({
                     value={searchValue || ''}
                     onChange={(e) => onSearchChange(e.target.value)}
                     placeholder={searchPlaceholder}
-                    className="w-full h-8 pl-8 pr-3 bg-white border border-[#C9C7C5] focus:border-[#0176D3] rounded text-xs text-[#181818] placeholder-[#706E6B] focus:outline-none focus:ring-1 focus:ring-[#0176D3]"
+                    className="w-full h-8 pl-8 pr-7 bg-white border border-[#C9C7C5] focus:border-[#0176D3] rounded text-xs text-[#181818] placeholder-[#706E6B] focus:outline-none focus:ring-1 focus:ring-[#0176D3]"
                   />
+                  {searchValue && (
+                    <button
+                      type="button"
+                      onClick={() => onSearchChange('')}
+                      aria-label="Clear search"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#706E6B] hover:text-[#181818]"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
+                {searchResults}
               </div>
             )}
 

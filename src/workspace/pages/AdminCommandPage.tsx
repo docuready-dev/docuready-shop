@@ -776,7 +776,95 @@ export default function AdminCommandPage() {
       subtitle="DocuReady Dev CRM • Global Lead Controls, 8:30 AM Drip Engine & Payout Ledger"
       searchValue={adminSearch}
       onSearchChange={setAdminSearch}
-      searchPlaceholder="Search handoffs, leads, ref codes (DR-...)..."
+      searchPlaceholder="Search DR-1020, 1020, name, or phone..."
+      searchResults={(() => {
+        const raw = adminSearch.trim();
+        if (!raw) return null;
+        const q = raw.toLowerCase();
+        const digits = raw.replace(/\D/g, '');
+        const matchedLeads = allLeads
+          .filter((l) => {
+            const ref = (l.reference_code || '').toLowerCase();
+            const phone = (l.phone_number || '').replace(/\D/g, '');
+            return (
+              ref.includes(q) ||
+              (digits.length >= 2 && ref.includes(digits)) ||
+              (digits.length >= 3 && phone.includes(digits)) ||
+              (l.business_name || '').toLowerCase().includes(q) ||
+              (l.contact_person || '').toLowerCase().includes(q) ||
+              (l.city || '').toLowerCase().includes(q) ||
+              (l.notes || '').toLowerCase().includes(q)
+            );
+          })
+          .slice(0, 8);
+        const matchedTeam = team
+          .filter((u) => {
+            const mob = (u.mobile_number || '').replace(/\D/g, '');
+            return (
+              u.name.toLowerCase().includes(q) ||
+              (digits.length >= 3 && mob.includes(digits))
+            );
+          })
+          .slice(0, 4);
+
+        return (
+          <div className="absolute left-0 right-0 top-9 z-50 bg-white border border-[#D8DDE6] rounded shadow-lg max-h-80 overflow-y-auto divide-y divide-[#E5E7EB]">
+            {matchedLeads.length === 0 && matchedTeam.length === 0 ? (
+              <div className="p-3 text-xs text-[#5C6773]">No matching leads or employees for "{raw}".</div>
+            ) : (
+              <>
+                {matchedLeads.map((l) => (
+                  <button
+                    key={l.id}
+                    type="button"
+                    onClick={() => {
+                      setAdminSearch('');
+                      if (isSuperadmin) {
+                        setLeadSearch(l.reference_code);
+                        setTab('pool');
+                        setEditLeadModal(l);
+                      } else {
+                        setTab('handoffs');
+                      }
+                    }}
+                    className="w-full text-left px-3 py-2 hover:bg-[#F3F6FA] flex items-center justify-between gap-2 text-xs cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <span className="font-mono font-semibold text-[#0176D3] mr-1.5">{l.reference_code}</span>
+                      <span className="font-medium text-[#181818]">{l.business_name}</span>
+                      <p className="text-[11px] text-[#5C6773] truncate">
+                        {l.contact_person} • +91 {l.phone_number} • {l.city}
+                      </p>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-[#EEF4FF] text-[#0176D3] text-[10px] font-medium shrink-0">
+                      {l.status}
+                    </span>
+                  </button>
+                ))}
+                {matchedTeam.map((u) => (
+                  <button
+                    key={u.id}
+                    type="button"
+                    onClick={() => {
+                      setAdminSearch('');
+                      setTab('team');
+                    }}
+                    className="w-full text-left px-3 py-2 hover:bg-[#F3F6FA] flex items-center justify-between gap-2 text-xs cursor-pointer"
+                  >
+                    <div>
+                      <span className="font-medium text-[#181818]">{u.name}</span>
+                      <span className="text-[11px] text-[#5C6773] ml-2">+91 {u.mobile_number}</span>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-gray-100 text-gray-700 text-[10px] font-medium">
+                      {u.role}
+                    </span>
+                  </button>
+                ))}
+              </>
+            )}
+          </div>
+        );
+      })()}
       navBar={
         <nav className="flex items-center gap-1 text-xs font-medium print:hidden">
           {[
