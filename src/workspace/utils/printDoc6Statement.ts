@@ -33,12 +33,24 @@ export interface PrintableDoc6Statement {
     prior_settled_commission_deducted: number;
     unpaid_commission_due: number;
     net_total_payable: number;
+    is_fifth_of_month?: boolean;
   };
   milestones: (PaymentMilestone & {
     reference_code: string;
     business_name: string;
     deal_value: number;
   })[];
+}
+
+export type Doc6StatementType =
+  | 'WEEKLY'
+  | 'MONTHLY'
+  | 'SALARY_ONLY'
+  | 'SALARY_PLUS_COMMISSION';
+
+export interface Doc6PrintOptions {
+  statementType?: Doc6StatementType;
+  selectedMilestoneIds?: string[];
 }
 
 function esc(str: unknown): string {
@@ -57,10 +69,47 @@ function fmtInr(amount: number): string {
 
 export function printDoc6Statement(
   statement: PrintableDoc6Statement,
-  allLeads: WorkspaceLead[] = []
+  allLeads: WorkspaceLead[] = [],
+  options: Doc6PrintOptions = {}
 ): void {
   const resolvedLogoUrl = new URL(logoBlackUrl, window.location.origin).href;
   const stmtCode = `PAY-${statement.month}-${statement.caller.id.slice(-4).toUpperCase()}`;
+
+  const defaultType: Doc6StatementType = statement.compensation.is_fifth_of_month
+    ? 'SALARY_PLUS_COMMISSION'
+    : statement.caller.payout_cycle === 'WEEKLY'
+    ? 'WEEKLY'
+    : 'MONTHLY';
+  const stmtType: Doc6StatementType = options.statementType || defaultType;
+
+  const includeBaseSalary = stmtType === 'SALARY_ONLY' || stmtType === 'SALARY_PLUS_COMMISSION';
+  const includeCommission = stmtType !== 'SALARY_ONLY';
+
+  const selectedSet = options.selectedMilestoneIds ? new Set(options.selectedMilestoneIds) : null;
+  const activeMilestones = includeCommission
+    ? statement.milestones.filter((m) =>
+        selectedSet ? selectedSet.has(m.id) : m.payout_status === 'UNPAID'
+      )
+    : [];
+
+  const includedCommissionTotal = activeMilestones.reduce(
+    (s, m) => s + Number(m.commission_amount || 0),
+    0
+  );
+  const includedClearedRevenue = activeMilestones.reduce(
+    (s, m) => s + Number(m.amount_cleared || 0),
+    0
+  );
+  const includedSalaryAmount = includeBaseSalary ? statement.compensation.base_salary_slab : 0;
+  const computedNetPayable = Math.max(0, includedSalaryAmount + includedCommissionTotal);
+
+  const stmtHeadingMap: Record<Doc6StatementType, string> = {
+    WEEKLY: 'WEEKLY COMMISSION STATEMENT',
+    MONTHLY: 'MONTHLY COMMISSION STATEMENT',
+    SALARY_ONLY: 'MONTHLY SALARY STATEMENT',
+    SALARY_PLUS_COMMISSION: 'SALARY & COMMISSION STATEMENT',
+  };
+  const stmtHeading = stmtHeadingMap[stmtType];
 
   const pendingLeads = allLeads.filter(
     (l) =>
@@ -69,12 +118,13 @@ export function printDoc6Statement(
       (l.collected_amount || 0) < (l.deal_value || 0)
   );
 
-  const ledgerRowsHtml =
-    statement.milestones.length === 0
-      ? `<tr><td colspan="8" style="text-align:center; color:#6B7280; padding:12px;">No cleared payment milestones recorded for ${esc(statement.month)}.</td></tr>`
-      : statement.milestones
-          .map(
-            (m) => `
+  const ledgerRowsHtml = !includeCommission
+    ? `<tr><td colspan="8" style="text-align:center; color:#6B7280; padding:12px;">Salary-only statement (${esc(statement.month)}). Pending commissions remain in your unpaid pool.</td></tr>`
+    : activeMilestones.length === 0
+    ? `<tr><td colspan="8" style="text-align:center; color:#6B7280; padding:12px;">No commissions selected from the unpaid pool for this statement.</td></tr>`
+    : activeMilestones
+        .map(
+          (m) => `
           <tr>
             <td><strong>${esc(m.reference_code)}</strong></td>
             <td>${esc(m.business_name)}</td>
@@ -85,8 +135,8 @@ export function printDoc6Statement(
             <td>${esc(m.payout_status)}</td>
             <td class="num">${fmtInr(m.commission_amount)}</td>
           </tr>`
-          )
-          .join('');
+        )
+        .join('');
 
   const pipelineRowsHtml =
     pendingLeads.length === 0
@@ -265,7 +315,7 @@ export function printDoc6Statement(
     <div class="top">
       <img src="${esc(resolvedLogoUrl)}" alt="DocuReady Dev" />
       <div style="text-align:right;">
-        <div style="font-size:12.5pt; font-weight:700; letter-spacing:0.02em;">PAYOUT &amp; COMMISSION STATEMENT</div>
+        <div style="font-size:12.5pt; font-weight:700; letter-spacing:0.02em;">${esc(stmtHeading)}</div>
         <div class="mono" style="font-size:8.6pt; color:#374151; margin-top:2px;">${esc(stmtCode)} &bull; Period: ${esc(statement.month)} &bull; ${esc(statement.generated_at_ist)}</div>
       </div>
     </div>
@@ -282,10 +332,10 @@ export function printDoc6Statement(
 
       <div class="box">
         <h3>Earnings &amp; Adjustments</h3>
-        <div class="kv"><span>A. Qualified Base Pay (${esc(statement.compensation.base_tier_label)}):</span><span class="mono">${fmtInr(statement.compensation.base_salary_slab)}</span></div>
-        <div class="kv"><span>B. Total Cleared Commission (20%):</span><span class="mono">${fmtInr(statement.compensation.total_earned_commission)}</span></div>
-        <div class="kv"><span>C. Less Prior Weekly Settled:</span><span class="mono">${fmtInr(statement.compensation.prior_settled_commission_deducted)}</span></div>
-        <div class="kv"><span>D. Unpaid Commission Due:</span><span class="mono">${fmtInr(statement.compensation.unpaid_commission_due)}</span></div>
+        <div class="kv"><span>A. Qualified Base Pay (${esc(statement.compensation.base_tier_label)}):</span><span class="mono">${fmtInr(statement.compensation.base_salary_slab)} ${includeBaseSalary ? '(Included)' : '(Paid 5th Next Mo)'}</span></div>
+        <div class="kv"><span>B. Selected Commission (20%):</span><span class="mono">${fmtInr(includedCommissionTotal)}</span></div>
+        <div class="kv"><span>C. Prior Weekly Settled:</span><span class="mono">${fmtInr(statement.compensation.prior_settled_commission_deducted)}</span></div>
+        <div class="kv"><span>D. Remaining Unpaid Pool:</span><span class="mono">${fmtInr(Math.max(0, statement.compensation.unpaid_commission_due - includedCommissionTotal))}</span></div>
         <div class="kv"><span>Destination Ref:</span><span class="mono">${esc(statement.caller.payout_destination_masked || 'On File')}</span></div>
       </div>
     </div>
@@ -313,9 +363,9 @@ export function printDoc6Statement(
     <div class="net">
       <div>
         <strong style="font-size:10pt;">NET PAYOUT TRANSFERRED (${esc(statement.caller.payout_destination_masked || statement.caller.payout_cycle)})</strong>
-        <div style="font-size:8pt; color:#4B5563; margin-top:2px;">Total Cleared Client Cash: ${fmtInr(statement.compensation.total_cleared_revenue)} &bull; All figures mirror live workspace ledger</div>
+        <div style="font-size:8pt; color:#4B5563; margin-top:2px;">Cleared Cash Included: ${fmtInr(includedClearedRevenue)} &bull; ${includeBaseSalary ? 'Includes Base Salary' : `Base Salary (${fmtInr(statement.compensation.base_salary_slab)}) payable on 5th of next month`}</div>
       </div>
-      <div class="mono" style="font-size:16pt; font-weight:700;">${fmtInr(statement.compensation.net_total_payable)}</div>
+      <div class="mono" style="font-size:16pt; font-weight:700;">${fmtInr(computedNetPayable)}</div>
     </div>
 
     <div class="sig">

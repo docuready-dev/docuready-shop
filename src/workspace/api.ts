@@ -684,12 +684,18 @@ async function generateDoc6Statement(callerId: string, monthStr: string) {
     verifiedHandoffs,
   });
 
-  const netPayableTotal = Math.max(0, baseEval.slabAmount + unpaidCommissionBalance);
+  const istToday = getIstDateString();
+  const istDay = Number(istToday.split('-')[2]);
+  const isFifthOfMonth = istDay === 5;
+  const netPayableTotal = Math.max(
+    0,
+    (isFifthOfMonth ? baseEval.slabAmount : 0) + unpaidCommissionBalance
+  );
 
   return {
     document_title: `DocuReady Dev — Doc 6 Payout & Commission Statement (${monthStr})`,
     month: monthStr,
-    generated_at_ist: getIstDateString(),
+    generated_at_ist: istToday,
     caller: {
       id: caller.id,
       name: caller.name,
@@ -718,6 +724,7 @@ async function generateDoc6Statement(callerId: string, monthStr: string) {
       prior_settled_commission_deducted: priorWeeklyPaid,
       unpaid_commission_due: unpaidCommissionBalance,
       net_total_payable: netPayableTotal,
+      is_fifth_of_month: isFifthOfMonth,
     },
     milestones: milestones.map((m) => {
       const lead = leadById.get(m.lead_id);

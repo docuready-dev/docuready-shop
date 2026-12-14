@@ -34,7 +34,7 @@ import { toast } from 'sonner';
 import WorkspaceShell from '../components/WorkspaceShell';
 import BdePlaybookPanel from '../components/BdePlaybookPanel';
 import FloatingStickyNote from '../components/FloatingStickyNote';
-import { printDoc6Statement } from '../utils/printDoc6Statement';
+import { Doc6StatementType, printDoc6Statement } from '../utils/printDoc6Statement';
 import { ApiError, workspaceFetch } from '../api';
 import {
   LeadStatus,
@@ -114,6 +114,7 @@ interface Doc6Statement {
     prior_settled_commission_deducted: number;
     unpaid_commission_due: number;
     net_total_payable: number;
+    is_fifth_of_month?: boolean;
   };
   milestones: (PaymentMilestone & {
     reference_code: string;
@@ -187,6 +188,7 @@ export default function AdminCommandPage() {
   );
   const [statement, setStatement] = useState<Doc6Statement | null>(null);
   const [selectedMilestones, setSelectedMilestones] = useState<string[]>([]);
+  const [statementType, setStatementType] = useState<Doc6StatementType>('WEEKLY');
   const [attendanceRows, setAttendanceRows] = useState<AttendanceRecord[]>([]);
   const [overrideDate, setOverrideDate] = useState('');
   const [overrideStatus, setOverrideStatus] = useState<'PRESENT' | 'PARTIAL' | 'ABSENT' | 'HOLIDAY'>('HOLIDAY');
@@ -362,6 +364,13 @@ export default function AdminCommandPage() {
       ]);
       setStatement(stmtData);
       setSelectedMilestones(stmtData.milestones.filter((m) => m.payout_status === 'UNPAID').map((m) => m.id));
+      setStatementType(
+        stmtData.compensation.is_fifth_of_month
+          ? 'SALARY_PLUS_COMMISSION'
+          : stmtData.caller.payout_cycle === 'MONTHLY'
+          ? 'MONTHLY'
+          : 'WEEKLY'
+      );
       setAttendanceRows(attData.attendance);
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Unable to generate Doc 6 statement.');
@@ -1756,7 +1765,13 @@ export default function AdminCommandPage() {
                 <button
                   type="button"
                   disabled={!statement}
-                  onClick={() => statement && printDoc6Statement(statement, allLeads)}
+                  onClick={() =>
+                    statement &&
+                    printDoc6Statement(statement, allLeads, {
+                      statementType,
+                      selectedMilestoneIds: selectedMilestones,
+                    })
+                  }
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-gray-50 disabled:opacity-50 border border-gray-200 text-xs font-semibold text-slate-800"
                 >
                   <Printer className="w-4 h-4" />
@@ -1765,8 +1780,77 @@ export default function AdminCommandPage() {
               </div>
             </div>
 
-            {statement && (
+            {statement && (() => {
+              const includeBaseSalary =
+                statementType === 'SALARY_ONLY' || statementType === 'SALARY_PLUS_COMMISSION';
+              const includeCommission = statementType !== 'SALARY_ONLY';
+              const unpaidPool = statement.milestones.filter((m) => m.payout_status === 'UNPAID');
+              const selectedCommissionTotal = includeCommission
+                ? statement.milestones
+                    .filter((m) => selectedMilestones.includes(m.id))
+                    .reduce((s, m) => s + Number(m.commission_amount || 0), 0)
+                : 0;
+              const includedBaseAmount = includeBaseSalary
+                ? statement.compensation.base_salary_slab
+                : 0;
+              const liveNetPayable = Math.max(0, includedBaseAmount + selectedCommissionTotal);
+
+              return (
               <div className="bg-white border border-gray-200 rounded-lg p-6 space-y-6 ">
+                {/* Statement Type & Commission Pool Controls */}
+                <div className="bg-gray-50 border border-gray-200 rounded-lg p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                      Statement Type {!statement.compensation.is_fifth_of_month ? '• Non-5th Day (Commission-Only Default)' : '• 5th of Month (Salary Day)'}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(
+                        [
+                          { id: 'WEEKLY', label: 'Weekly Commission' },
+                          { id: 'MONTHLY', label: 'Monthly Commission' },
+                          { id: 'SALARY_ONLY', label: 'Salary Only (5th)' },
+                          { id: 'SALARY_PLUS_COMMISSION', label: 'Salary + Commission (5th)' },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setStatementType(opt.id)}
+                          className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-colors ${
+                            statementType === opt.id
+                              ? 'bg-gray-900 text-white border-gray-900'
+                              : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-100'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {includeCommission && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs text-gray-500">
+                        Pool: <strong>{selectedMilestones.length}</strong>/{unpaidPool.length} unpaid selected
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedMilestones(unpaidPool.map((m) => m.id))}
+                        className="px-2.5 py-1 rounded border border-gray-300 bg-white hover:bg-gray-100 text-[11px] font-medium text-gray-800"
+                      >
+                        Select All Unpaid
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedMilestones([])}
+                        className="px-2.5 py-1 rounded border border-gray-300 bg-white hover:bg-gray-100 text-[11px] font-medium text-gray-600"
+                      >
+                        Clear Pool
+                      </button>
+                    </div>
+                  )}
+                </div>
+
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 pb-4">
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-700">
@@ -1783,7 +1867,7 @@ export default function AdminCommandPage() {
                   <div className="text-left sm:text-right">
                     <span className="text-[11px] uppercase tracking-wider text-gray-500 block font-semibold">Net Total Payable</span>
                     <span className="text-3xl font-extrabold text-emerald-700 tabular-nums">
-                      ₹{statement.compensation.net_total_payable.toLocaleString('en-IN')}
+                      ₹{liveNetPayable.toLocaleString('en-IN')}
                     </span>
                   </div>
                 </div>
@@ -1812,15 +1896,21 @@ export default function AdminCommandPage() {
                     <span className="text-xl font-bold text-amber-700 tabular-nums">
                       ₹{statement.compensation.base_salary_slab.toLocaleString('en-IN')}
                     </span>
-                    <span className="text-[11px] text-gray-500 block mt-1">{statement.compensation.base_tier_label}</span>
+                    <span className="text-[11px] text-gray-500 block mt-1">
+                      {includeBaseSalary
+                        ? `${statement.compensation.base_tier_label} (Included)`
+                        : 'Paid on 5th of next month (₹0 today)'}
+                    </span>
                   </div>
                   <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
-                    <span className="text-[11px] uppercase text-gray-500 block font-semibold">Unpaid Commission Due</span>
+                    <span className="text-[11px] uppercase text-gray-500 block font-semibold">
+                      {includeCommission ? 'Selected Commission Due' : 'Commission (Excluded)'}
+                    </span>
                     <span className="text-xl font-bold text-emerald-700 tabular-nums">
-                      ₹{statement.compensation.unpaid_commission_due.toLocaleString('en-IN')}
+                      ₹{selectedCommissionTotal.toLocaleString('en-IN')}
                     </span>
                     <span className="text-[11px] text-gray-500 block mt-1">
-                      Prior weekly settled: ₹{statement.compensation.prior_settled_commission_deducted.toLocaleString('en-IN')}
+                      Total unpaid pool: ₹{statement.compensation.unpaid_commission_due.toLocaleString('en-IN')}
                     </span>
                   </div>
                 </div>
@@ -1885,7 +1975,8 @@ export default function AdminCommandPage() {
                   </table>
                 </div>
               </div>
-            )}
+              );
+            })()}
 
             {/* Attendance Overrides Panel */}
             <div className="bg-white border border-gray-200 rounded-lg p-5 space-y-4  print:hidden">
