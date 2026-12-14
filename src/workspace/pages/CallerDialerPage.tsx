@@ -93,6 +93,10 @@ export default function CallerDialerPage() {
   const [leads, setLeads] = useState<WorkspaceLead[]>([]);
   const [scope, setScope] = useState<'today' | 'all'>('today');
   const [activeTab, setActiveTab] = useState<'dashboard' | 'dialer' | 'revealed' | 'earnings'>('dashboard');
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeTab]);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [loading, setLoading] = useState(true);

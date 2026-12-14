@@ -135,6 +135,10 @@ export default function AdminCommandPage() {
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<'handoffs' | 'pool' | 'ledger' | 'team' | 'audit'>('handoffs');
   const [adminSearch, setAdminSearch] = useState('');
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [tab]);
   const [showRunwayDetails, setShowRunwayDetails] = useState(false);
   const [calendarSyncBusy, setCalendarSyncBusy] = useState(false);
 
