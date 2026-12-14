@@ -1268,17 +1268,22 @@ async function handleCaller(method: string, route: string, params: URLSearchPara
 
     const latestReveal = revealLogs[0];
     if (latestReveal?.lead_id && latestReveal.lead_id !== lead.id) {
-      const prevSnap = await getDoc(doc(db, 'leads', latestReveal.lead_id));
-      if (prevSnap.exists()) {
-        const prevLead = prevSnap.data() as WorkspaceLead;
-        if (prevLead.status === 'NEW') {
-          throw new ApiError(
-            `Update previous lead "${prevLead.business_name}" (${prevLead.reference_code}) from NEW before revealing the next number.`,
-            409,
-            'PREVIOUS_LEAD_UNUPDATED',
-            prevLead.id
-          );
+      try {
+        const prevSnap = await getDoc(doc(db, 'leads', latestReveal.lead_id));
+        if (prevSnap.exists()) {
+          const prevLead = prevSnap.data() as WorkspaceLead;
+          if (prevLead.assigned_to === user.id && prevLead.status === 'NEW') {
+            throw new ApiError(
+              `Update previous lead "${prevLead.business_name}" (${prevLead.reference_code}) from NEW before revealing the next number.`,
+              409,
+              'PREVIOUS_LEAD_UNUPDATED',
+              prevLead.id
+            );
+          }
         }
+      } catch (err) {
+        if (err instanceof ApiError) throw err;
+        // Ignore if the previously revealed lead was deleted or reassigned
       }
     }
 
