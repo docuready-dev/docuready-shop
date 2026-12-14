@@ -81,7 +81,7 @@ export function printDoc6Statement(
             <td class="num">${fmtInr(m.deal_value)}</td>
             <td class="mono">${esc(m.stage)}</td>
             <td class="num">${fmtInr(m.amount_cleared)}</td>
-            <td class="mono">${esc(m.utr_ref || '—')}</td>
+            <td class="mono">${esc(m.utr_ref || '-')}</td>
             <td>${esc(m.payout_status)}</td>
             <td class="num">${fmtInr(m.commission_amount)}</td>
           </tr>`
@@ -330,8 +330,7 @@ export function printDoc6Statement(
     </div>
 
     <div class="conf-note">
-      <span>Confidential &mdash; Reserved exclusively for DocuReady Dev internal payout records.</span>
-      <span>Doc 6 Statement</span>
+      <span>Confidential: Reserved exclusively for DocuReady Dev internal payout records.</span>
     </div>
   </div>
 </body>
