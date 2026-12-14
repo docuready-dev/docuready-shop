@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <title>Formal BDE Offer &amp; Commission Agreement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    @page { size: A4; margin: 15mm; }
+    @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-      color: #111827;
-      font-size: 10pt;
-      line-height: 1.48;
+      font-family: 'Source Sans 3', 'Calibri', Arial, sans-serif;
+      color: #374151;
+      background: #FFFFFF;
+      font-size: 10.2pt;
+      line-height: 1.55;
       margin: 0;
       padding: 0;
     }
@@ -18,33 +22,106 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding-bottom: 10px;
-      border-bottom: 2pt solid #111827;
-      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2pt solid #14282C;
+      margin-bottom: 20px;
     }
-    .lh-left img { height: 38px; width: auto; display: block; }
-    .lh-right { text-align: right; font-size: 8.8pt; line-height: 1.38; color: #374151; }
-    .lh-name { font-size: 10.5pt; font-weight: 700; color: #111827; }
+    .lh-left img { height: 40px; width: auto; display: block; }
+    .lh-right {
+      text-align: right;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      color: #4B5563;
+    }
+    .lh-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #14282C;
+    }
     .doc-tag {
-      font-size: 8.5pt; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #0176D3; margin-bottom: 3px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin-bottom: 4px;
     }
-    h1 { font-size: 15.5pt; font-weight: 700; margin: 0 0 4px 0; color: #111827; }
-    .subtitle { font-size: 9.5pt; color: #4B5563; margin: 0 0 14px 0; }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16pt;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: #14282C;
+    }
+    .subtitle {
+      font-size: 9.8pt;
+      color: #6B7280;
+      margin: 0 0 18px 0;
+    }
     h2 {
-      font-size: 10.8pt; font-weight: 700; color: #111827;
-      margin: 14px 0 6px 0; border-bottom: 1px solid #E5E7EB; padding-bottom: 3px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #14282C;
+      margin: 16px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #E5E7EB;
       page-break-after: avoid;
     }
-    p { margin: 5px 0; }
-    ul { margin: 5px 0 8px 0; padding-left: 18px; }
+    p { margin: 6px 0; }
+    ul { margin: 6px 0 10px 0; padding-left: 18px; }
     li { margin-bottom: 4px; }
-    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 8.8pt; }
-    th, td { border: 1px solid #D1D5DB; padding: 6px 8px; text-align: left; vertical-align: top; }
-    th { background-color: #F3F4F6; font-weight: 700; color: #111827; }
+    strong { color: #14282C; }
+    code {
+      font-family: 'Consolas', monospace;
+      font-size: 9pt;
+      color: #14282C;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9pt;
+    }
+    th, td {
+      border: 1px solid #D1D5DB;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      font-weight: 700;
+      color: #14282C;
+    }
     .box {
-      background: #F9FAFB; border: 1px solid #D1D5DB; border-left: 3px solid #111827;
-      padding: 8px 10px; margin: 8px 0; font-size: 9.2pt; page-break-inside: avoid;
+      border-top: 1px solid #D1D5DB;
+      border-bottom: 1px solid #D1D5DB;
+      padding: 9px 2px;
+      margin: 10px 0;
+      font-size: 9.5pt;
+      color: #374151;
+      page-break-inside: avoid;
+    }
+    .doc-footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 2pt solid #14282C;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: #4B5563;
+      page-break-inside: avoid;
+    }
+    .doc-footer strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #14282C;
+      text-transform: lowercase;
+      letter-spacing: 0.03em;
     }
   </style>
 </head>
@@ -61,5 +138,11 @@
   <h1>Formal BDE Offer &amp; Commission Agreement</h1>
   <p class="subtitle">Role Terms, Performance Base Slabs, 20% Commission Rules &amp; Handover Policy</p>
   <h2>1. Engagement &amp; Role Overview</h2><ul><li><strong>Company:</strong> DocuReady Dev (docuready.space), specializing strictly in Brand &amp; Industrial Identity, Web Infrastructure &amp; Engineering, and Software &amp; Application Builds.</li><li><strong>Role Title:</strong> Business Development Executive (Outbound Cold Calling &amp; Lead Generation).</li><li><strong>Work Mode:</strong> Work From Home (WFH) initially with 2 to 4 mandatory in-person strategy and review sessions per month at WeWork / designated Mumbai venue. Future WFH or hybrid mode is determined by monthly target consistency.</li><li><strong>Working Schedule (IST):</strong> 6 days per week (Monday to Saturday). All Sundays plus the 2nd and 4th Saturdays of every month are official holidays.</li></ul><h2>2. Performance-Based Monthly Base Salary Slabs (₹5,000 – ₹10,000)</h2><p>Monthly base compensation is determined at month-end by verified working-day attendance, daily dial consistency (40 dials/day benchmark), verified Mockup-First handoffs, and passing random spot-check audits:</p><table><tr><th>Performance Tier</th><th>Monthly Base Pay</th><th>Attendance Req.</th><th>Dial Average</th><th>Verified Handoffs / Mo</th></tr><tr><td>Foundation Tier</td><td>₹5,000 / month</td><td>85%+ working days</td><td>30+ dials / day</td><td>15+ verified handoffs</td></tr><tr><td>Growth Tier</td><td>₹6,500 / month</td><td>90%+ working days</td><td>35+ dials / day</td><td>25+ verified handoffs</td></tr><tr><td>Pro Tier</td><td>₹8,000 / month</td><td>92%+ working days</td><td>40+ dials / day</td><td>30+ verified handoffs</td></tr><tr><td>Elite Quota Tier</td><td>₹10,000 / month</td><td>95%+ working days</td><td>40+ dials / day</td><td>35+ verified handoffs</td></tr></table><h2>3. Flat 20% Commission &amp; Milestone Rules</h2><ul><li><strong>Commission Rate:</strong> Flat 20% commission on all net client payments cleared into DocuReady Dev's official bank account.</li><li><strong>Minimum Project Floor (₹3,000):</strong> Commission applies strictly to projects with a total agreed deal value of ₹3,000 or higher. Micro-tasks or deals under ₹3,000 carry ₹0 commission.</li><li><strong>50/50 Milestone Split:</strong> Standard projects collect 50% Kickoff Advance and 50% Delivery Balance (or 100% upfront). Commission is released strictly on funds actually cleared in each milestone—never on uncollected invoices.</li><li><strong>Refund &amp; Cancellation Clawback:</strong> If a client cancels or receives a refund within 14 days of kickoff due to misrepresentation or unapproved promises, the corresponding 20% commission is adjusted against the next payout cycle.</li><li><strong>Payout Cycle Choice:</strong> Each BDE selects either a Weekly Payout Cycle (settled every Saturday for cleared commissions) or a Monthly Payout Cycle (settled on the 5th of the following month alongside base salary).</li></ul><h2>4. Data Confidentiality, Anti-Poaching &amp; Exit Handover</h2><ul><li><strong>Proprietary CRM Data:</strong> All leads dripped via docuready.space/workspace or self-sourced during working hours remain the sole intellectual property of DocuReady Dev. Exporting, screenshotting, or contacting leads outside official channels results in immediate termination and forfeiture of pending payouts.</li><li><strong>Exit &amp; Leave Handover:</strong> Upon resignation, termination, or extended leave, all active callbacks and pending handoffs are reassigned immediately by Superadmin. Commissions remain payable only on deals whose kickoff payment cleared prior to the final working day.</li></ul><div class="box">Acknowledgment &amp; Acceptance Candidate Name: ____________________________   Mobile (+91): ______________________ Selected Payout Cycle:  [  ] Weekly (Saturday)    [  ] Monthly (5th of Next Month) Signature &amp; Date: ___________________________   Founder Sign-Off: __________________</div>
+  <footer class="doc-footer">
+    <strong>contact us</strong>
+    <span>Phone: +91 90048 04043</span>
+    <span>Email: desk@docuready.space</span>
+    <span>Web: docuready.space</span>
+  </footer>
 </body>
 </html>

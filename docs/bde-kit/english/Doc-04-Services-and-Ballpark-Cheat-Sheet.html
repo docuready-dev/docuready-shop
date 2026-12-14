@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <title>Service &amp; Anchor Cheat Sheet (3 Pillars / 10 Variants)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    @page { size: A4; margin: 15mm; }
+    @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-      color: #111827;
-      font-size: 10pt;
-      line-height: 1.48;
+      font-family: 'Source Sans 3', 'Calibri', Arial, sans-serif;
+      color: #374151;
+      background: #FFFFFF;
+      font-size: 10.2pt;
+      line-height: 1.55;
       margin: 0;
       padding: 0;
     }
@@ -18,33 +22,106 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding-bottom: 10px;
-      border-bottom: 2pt solid #111827;
-      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2pt solid #14282C;
+      margin-bottom: 20px;
     }
-    .lh-left img { height: 38px; width: auto; display: block; }
-    .lh-right { text-align: right; font-size: 8.8pt; line-height: 1.38; color: #374151; }
-    .lh-name { font-size: 10.5pt; font-weight: 700; color: #111827; }
+    .lh-left img { height: 40px; width: auto; display: block; }
+    .lh-right {
+      text-align: right;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      color: #4B5563;
+    }
+    .lh-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #14282C;
+    }
     .doc-tag {
-      font-size: 8.5pt; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #0176D3; margin-bottom: 3px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin-bottom: 4px;
     }
-    h1 { font-size: 15.5pt; font-weight: 700; margin: 0 0 4px 0; color: #111827; }
-    .subtitle { font-size: 9.5pt; color: #4B5563; margin: 0 0 14px 0; }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16pt;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: #14282C;
+    }
+    .subtitle {
+      font-size: 9.8pt;
+      color: #6B7280;
+      margin: 0 0 18px 0;
+    }
     h2 {
-      font-size: 10.8pt; font-weight: 700; color: #111827;
-      margin: 14px 0 6px 0; border-bottom: 1px solid #E5E7EB; padding-bottom: 3px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #14282C;
+      margin: 16px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #E5E7EB;
       page-break-after: avoid;
     }
-    p { margin: 5px 0; }
-    ul { margin: 5px 0 8px 0; padding-left: 18px; }
+    p { margin: 6px 0; }
+    ul { margin: 6px 0 10px 0; padding-left: 18px; }
     li { margin-bottom: 4px; }
-    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 8.8pt; }
-    th, td { border: 1px solid #D1D5DB; padding: 6px 8px; text-align: left; vertical-align: top; }
-    th { background-color: #F3F4F6; font-weight: 700; color: #111827; }
+    strong { color: #14282C; }
+    code {
+      font-family: 'Consolas', monospace;
+      font-size: 9pt;
+      color: #14282C;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9pt;
+    }
+    th, td {
+      border: 1px solid #D1D5DB;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      font-weight: 700;
+      color: #14282C;
+    }
     .box {
-      background: #F9FAFB; border: 1px solid #D1D5DB; border-left: 3px solid #111827;
-      padding: 8px 10px; margin: 8px 0; font-size: 9.2pt; page-break-inside: avoid;
+      border-top: 1px solid #D1D5DB;
+      border-bottom: 1px solid #D1D5DB;
+      padding: 9px 2px;
+      margin: 10px 0;
+      font-size: 9.5pt;
+      color: #374151;
+      page-break-inside: avoid;
+    }
+    .doc-footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 2pt solid #14282C;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: #4B5563;
+      page-break-inside: avoid;
+    }
+    .doc-footer strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #14282C;
+      text-transform: lowercase;
+      letter-spacing: 0.03em;
     }
   </style>
 </head>
@@ -61,5 +138,11 @@
   <h1>Service &amp; Anchor Cheat Sheet (3 Pillars / 10 Variants)</h1>
   <p class="subtitle">Official DocuReady Dev Service Taxonomy, Ballpark Pricing Anchors &amp; Routing Triggers</p>
   <p>Every lead pitched or routed in /workspace/dialer must map to one of DocuReady Dev's 3 core pillars and 10 exact service variants. Minimum commissionable deal floor: ₹3,000.</p><h2>Pillar 1: Brand &amp; Industrial Identity (BRAND_IDENTITY)</h2><table><tr><th>Variant Code &amp; Name</th><th>Ideal Client Profile</th><th>Deliverables &amp; Scope</th><th>Ballpark Anchor</th><th>Routing</th></tr><tr><td>VECTORIAL_MARK Vectorial Mark</td><td>New startups, cafes, clinics, solo founders</td><td>Primary logo system, monogram, typography pairing, color codes &amp; print/social files</td><td>₹6,000 – ₹12,000</td><td>INTERESTED_WA</td></tr><tr><td>SYSTEM_IDENTITY_MATRIX System Identity Matrix</td><td>Growing retail brands, D2C labels, agencies</td><td>Complete visual identity manual, packaging labels, stationery, social templates &amp; brand guidelines</td><td>₹15,000 – ₹30,000</td><td>INTERESTED_WA</td></tr><tr><td>INDUSTRIAL_LIVERY_MATRIX Industrial Livery Matrix</td><td>Logistics fleets, factories, hardware &amp; B2B plants</td><td>Vehicle wraps, industrial signage, safety/wayfinding specs, uniform &amp; equipment branding</td><td>₹25,000 – ₹55,000+</td><td>HIGH_TICKET if ₹40k+</td></tr></table><h2>Pillar 2: Web Infrastructure &amp; Engineering (WEB_INFRASTRUCTURE)</h2><table><tr><th>Variant Code &amp; Name</th><th>Ideal Client Profile</th><th>Deliverables &amp; Scope</th><th>Ballpark Anchor</th><th>Routing</th></tr><tr><td>DIGITAL_NEXUS_CORE Digital Nexus Core</td><td>Local businesses, consultants, clinics, restaurants</td><td>High-speed responsive 5–7 page site, WhatsApp conversion funnel, local SEO &amp; SSL setup</td><td>₹18,000 – ₹35,000</td><td>INTERESTED_WA</td></tr><tr><td>ENTERPRISE_GRID Enterprise Grid</td><td>Multi-branch firms, real estate, e-commerce catalogs</td><td>Custom CMS/product catalog, dynamic filtering, booking/lead CRM integration &amp; analytics</td><td>₹45,000 – ₹80,000</td><td>HIGH_TICKET_GROUP</td></tr><tr><td>SYNAPSE_B2B_SUITE Synapse B2B Suite</td><td>B2B distributors, SaaS portals, enterprise workflows</td><td>Custom client/vendor portals, role-based dashboards, API integrations &amp; automated workflows</td><td>₹85,000 – ₹1,60,000+</td><td>HIGH_TICKET_GROUP</td></tr></table><h2>Pillar 3: Software &amp; Application Builds (SOFTWARE_APPS)</h2><table><tr><th>Variant Code &amp; Name</th><th>Ideal Client Profile</th><th>Deliverables &amp; Scope</th><th>Ballpark Anchor</th><th>Routing</th></tr><tr><td>MOBILE_UTILITY Mobile Utility</td><td>Internal field teams, niche calculators/trackers</td><td>Focused single-workflow Android utility app with offline-first local storage &amp; clean UI</td><td>₹25,000 – ₹45,000</td><td>HIGH_TICKET if ₹40k+</td></tr><tr><td>CORE_ANDROID_RUNTIME Core Android Runtime</td><td>Consumer startups, coaching institutes, service apps</td><td>Native Kotlin/Compose Android app, Play Store release prep, push notifications &amp; backend sync</td><td>₹50,000 – ₹95,000</td><td>HIGH_TICKET_GROUP</td></tr><tr><td>PROGRESSIVE_EDGE_PWA Progressive Edge PWA</td><td>Retail chains, restaurants, cross-device booking apps</td><td>Installable iOS/Android/Desktop Progressive Web App with offline caching &amp; instant updates</td><td>₹35,000 – ₹65,000</td><td>HIGH_TICKET if ₹40k+</td></tr><tr><td>FULL_STACK_APPLICATION Full-Stack Application</td><td>Funded startups, marketplaces, custom SaaS products</td><td>End-to-end web + mobile ecosystem, admin command center, payment gateway &amp; cloud database</td><td>₹90,000 – ₹2,00,000+</td><td>HIGH_TICKET_GROUP</td></tr></table>
+  <footer class="doc-footer">
+    <strong>contact us</strong>
+    <span>Phone: +91 90048 04043</span>
+    <span>Email: desk@docuready.space</span>
+    <span>Web: docuready.space</span>
+  </footer>
 </body>
 </html>

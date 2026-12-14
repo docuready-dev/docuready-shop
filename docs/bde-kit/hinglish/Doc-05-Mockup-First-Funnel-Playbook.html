@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <title>Mockup-First Pitch Funnel &amp; Handoff Protocol (Hinglish)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    @page { size: A4; margin: 15mm; }
+    @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-      color: #111827;
-      font-size: 10pt;
-      line-height: 1.48;
+      font-family: 'Source Sans 3', 'Calibri', Arial, sans-serif;
+      color: #374151;
+      background: #FFFFFF;
+      font-size: 10.2pt;
+      line-height: 1.55;
       margin: 0;
       padding: 0;
     }
@@ -18,33 +22,106 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding-bottom: 10px;
-      border-bottom: 2pt solid #111827;
-      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2pt solid #14282C;
+      margin-bottom: 20px;
     }
-    .lh-left img { height: 38px; width: auto; display: block; }
-    .lh-right { text-align: right; font-size: 8.8pt; line-height: 1.38; color: #374151; }
-    .lh-name { font-size: 10.5pt; font-weight: 700; color: #111827; }
+    .lh-left img { height: 40px; width: auto; display: block; }
+    .lh-right {
+      text-align: right;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      color: #4B5563;
+    }
+    .lh-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #14282C;
+    }
     .doc-tag {
-      font-size: 8.5pt; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #0176D3; margin-bottom: 3px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin-bottom: 4px;
     }
-    h1 { font-size: 15.5pt; font-weight: 700; margin: 0 0 4px 0; color: #111827; }
-    .subtitle { font-size: 9.5pt; color: #4B5563; margin: 0 0 14px 0; }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16pt;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: #14282C;
+    }
+    .subtitle {
+      font-size: 9.8pt;
+      color: #6B7280;
+      margin: 0 0 18px 0;
+    }
     h2 {
-      font-size: 10.8pt; font-weight: 700; color: #111827;
-      margin: 14px 0 6px 0; border-bottom: 1px solid #E5E7EB; padding-bottom: 3px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #14282C;
+      margin: 16px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #E5E7EB;
       page-break-after: avoid;
     }
-    p { margin: 5px 0; }
-    ul { margin: 5px 0 8px 0; padding-left: 18px; }
+    p { margin: 6px 0; }
+    ul { margin: 6px 0 10px 0; padding-left: 18px; }
     li { margin-bottom: 4px; }
-    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 8.8pt; }
-    th, td { border: 1px solid #D1D5DB; padding: 6px 8px; text-align: left; vertical-align: top; }
-    th { background-color: #F3F4F6; font-weight: 700; color: #111827; }
+    strong { color: #14282C; }
+    code {
+      font-family: 'Consolas', monospace;
+      font-size: 9pt;
+      color: #14282C;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9pt;
+    }
+    th, td {
+      border: 1px solid #D1D5DB;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      font-weight: 700;
+      color: #14282C;
+    }
     .box {
-      background: #F9FAFB; border: 1px solid #D1D5DB; border-left: 3px solid #111827;
-      padding: 8px 10px; margin: 8px 0; font-size: 9.2pt; page-break-inside: avoid;
+      border-top: 1px solid #D1D5DB;
+      border-bottom: 1px solid #D1D5DB;
+      padding: 9px 2px;
+      margin: 10px 0;
+      font-size: 9.5pt;
+      color: #374151;
+      page-break-inside: avoid;
+    }
+    .doc-footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 2pt solid #14282C;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: #4B5563;
+      page-break-inside: avoid;
+    }
+    .doc-footer strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #14282C;
+      text-transform: lowercase;
+      letter-spacing: 0.03em;
     }
   </style>
 </head>
@@ -84,5 +161,11 @@
     <div class="box"><strong>Template A: Standard Mockup-First WhatsApp Follow-Up (INTERESTED_WA)</strong><br/>"Hi [Contact Person], aapse baat karke accha laga! Jaisa baat hui, maine humare design &amp; tech desk par aapki request log kar di hai (Ref: *[DR-XXXX]*) taaki *[Business Name]* ke liye ek tailored *[Service Variant]* mockup direction ready ho sake. Please note: Humari official team sirf verified DocuReady Dev desk thread se hi *[DR-XXXX]* reference ke saath *[Review Window]* se pehle reach out karegi. Speak soon!"</div>
     <div class="box"><strong>Template B: High-Ticket 3-Way Group Intro (HIGH_TICKET_GROUP)</strong><br/>"Hi [Contact Person], Ashley (Founder &amp; Lead Architect, DocuReady Dev) ke saath yeh dedicated project thread bana raha hoon Ref: *[DR-XXXX]* ke under. *[Business Name]* ke liye short summary: • Scope: *[Service Variant]* • Direction: *[Mockup Direction]* • Review Window: *[Review Window]*. Ashley yahin initial architecture aur mockup roadmap share karenge."</div>
   
+  <footer class="doc-footer">
+    <strong>contact us</strong>
+    <span>Phone: +91 90048 04043</span>
+    <span>Email: desk@docuready.space</span>
+    <span>Web: docuready.space</span>
+  </footer>
 </body>
 </html>

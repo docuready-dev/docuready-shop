@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <title>Mockup-First Pitch Funnel &amp; Handoff Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    @page { size: A4; margin: 15mm; }
+    @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-      color: #111827;
-      font-size: 10pt;
-      line-height: 1.48;
+      font-family: 'Source Sans 3', 'Calibri', Arial, sans-serif;
+      color: #374151;
+      background: #FFFFFF;
+      font-size: 10.2pt;
+      line-height: 1.55;
       margin: 0;
       padding: 0;
     }
@@ -18,33 +22,106 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding-bottom: 10px;
-      border-bottom: 2pt solid #111827;
-      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2pt solid #14282C;
+      margin-bottom: 20px;
     }
-    .lh-left img { height: 38px; width: auto; display: block; }
-    .lh-right { text-align: right; font-size: 8.8pt; line-height: 1.38; color: #374151; }
-    .lh-name { font-size: 10.5pt; font-weight: 700; color: #111827; }
+    .lh-left img { height: 40px; width: auto; display: block; }
+    .lh-right {
+      text-align: right;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      color: #4B5563;
+    }
+    .lh-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #14282C;
+    }
     .doc-tag {
-      font-size: 8.5pt; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #0176D3; margin-bottom: 3px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin-bottom: 4px;
     }
-    h1 { font-size: 15.5pt; font-weight: 700; margin: 0 0 4px 0; color: #111827; }
-    .subtitle { font-size: 9.5pt; color: #4B5563; margin: 0 0 14px 0; }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16pt;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: #14282C;
+    }
+    .subtitle {
+      font-size: 9.8pt;
+      color: #6B7280;
+      margin: 0 0 18px 0;
+    }
     h2 {
-      font-size: 10.8pt; font-weight: 700; color: #111827;
-      margin: 14px 0 6px 0; border-bottom: 1px solid #E5E7EB; padding-bottom: 3px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #14282C;
+      margin: 16px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #E5E7EB;
       page-break-after: avoid;
     }
-    p { margin: 5px 0; }
-    ul { margin: 5px 0 8px 0; padding-left: 18px; }
+    p { margin: 6px 0; }
+    ul { margin: 6px 0 10px 0; padding-left: 18px; }
     li { margin-bottom: 4px; }
-    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 8.8pt; }
-    th, td { border: 1px solid #D1D5DB; padding: 6px 8px; text-align: left; vertical-align: top; }
-    th { background-color: #F3F4F6; font-weight: 700; color: #111827; }
+    strong { color: #14282C; }
+    code {
+      font-family: 'Consolas', monospace;
+      font-size: 9pt;
+      color: #14282C;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9pt;
+    }
+    th, td {
+      border: 1px solid #D1D5DB;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      font-weight: 700;
+      color: #14282C;
+    }
     .box {
-      background: #F9FAFB; border: 1px solid #D1D5DB; border-left: 3px solid #111827;
-      padding: 8px 10px; margin: 8px 0; font-size: 9.2pt; page-break-inside: avoid;
+      border-top: 1px solid #D1D5DB;
+      border-bottom: 1px solid #D1D5DB;
+      padding: 9px 2px;
+      margin: 10px 0;
+      font-size: 9.5pt;
+      color: #374151;
+      page-break-inside: avoid;
+    }
+    .doc-footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 2pt solid #14282C;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: #4B5563;
+      page-break-inside: avoid;
+    }
+    .doc-footer strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #14282C;
+      text-transform: lowercase;
+      letter-spacing: 0.03em;
     }
   </style>
 </head>
@@ -61,5 +138,11 @@
   <h1>Mockup-First Pitch Funnel &amp; Handoff Protocol</h1>
   <p class="subtitle">DR-XXXX Tagging, Mandatory Handoff Fields, WhatsApp Templates &amp; 3-Way Escalation</p>
   <h2>1. Why Mockup-First (Strict Zero-Portfolio-Link Policy)</h2><ul><li><strong>No Unsolicited Portfolio Links:</strong> BDEs must NEVER paste external portfolio links (e.g., drdypfolio.online) during cold outreach unless explicitly instructed by the founder.</li><li><strong>Show Tailored Value First:</strong> Prospects respond faster when shown a custom visual or screen direction tailored to their exact business name and industry.</li></ul><h2>2. Mandatory 4-Point Handoff Checklist in /workspace/dialer</h2><p>Before clicking 'Route to Founder', the workspace enforces all 4 fields:</p><ul><li><strong>1. Pillar &amp; Exact Variant:</strong> Select the primary pillar and 1 of the 10 variants (e.g., WEB_INFRASTRUCTURE -&gt; DIGITAL_NEXUS_CORE).</li><li><strong>2. Mockup Agreement Confirmed:</strong> Check 'Prospect agreed to review mockup on WhatsApp' (mockup_agreed = true).</li><li><strong>3. Visual / Functional Direction:</strong> Log 1–2 lines describing style, colors, reference vibe, or core screens requested by the prospect.</li><li><strong>4. Agreed Review Window:</strong> Log when the prospect will check WhatsApp (e.g., 'Today 6:00 PM' or 'Tomorrow 11:00 AM').</li></ul><h2>3. Standard vs. High-Ticket Routing Rules</h2><table><tr><th>Route Status</th><th>When to Use</th><th>Action Executed</th></tr><tr><td>INTERESTED_WA</td><td>Standard builds under ₹40,000 (Vectorial Mark, System Identity Matrix, Digital Nexus Core, standard Mobile Utility).</td><td>Generates DR-XXXX code, emails desk@docuready.space, and provides 1-click WhatsApp confirmation message.</td></tr><tr><td>HIGH_TICKET_GROUP</td><td>Enterprise Grid (₹45k–80k), Synapse B2B Suite (₹85k–1.6L+), Core Android Runtime, Full-Stack App, or any scope ₹40,000+.</td><td>Flags priority alert to founder and provides 3-way WhatsApp group intro script to bring the founder directly into the chat.</td></tr></table><h2>4. Official WhatsApp Handoff Templates (Copy from Dialer)</h2><div class="box">Template A: Standard Mockup-First WhatsApp Follow-Up (INTERESTED_WA) "Hi [Contact Person], great speaking with you! As discussed, I've logged your request with our design &amp; tech desk at DocuReady Dev (Ref: *[DR-XXXX]*) to prepare a tailored *[Service Variant]* mockup direction for *[Business Name]*. Please note: Our official project team will reach out to you only from our verified DocuReady Dev desk thread referencing *[DR-XXXX]* before *[Review Window]*. Speak soon!"</div><div class="box">Template B: High-Ticket 3-Way Group Intro (HIGH_TICKET_GROUP) "Hi [Contact Person], creating this dedicated project thread with Ashley (Founder &amp; Lead Architect, DocuReady Dev) under Ref: *[DR-XXXX]*. Brief Summary for *[Business Name]*: • Scope: *[Service Variant]* • Direction: *[Mockup Direction]* • Review Window: *[Review Window]* Ashley will share the initial architecture &amp; mockup roadmap right here."</div>
+  <footer class="doc-footer">
+    <strong>contact us</strong>
+    <span>Phone: +91 90048 04043</span>
+    <span>Email: desk@docuready.space</span>
+    <span>Web: docuready.space</span>
+  </footer>
 </body>
 </html>
