@@ -188,9 +188,27 @@ export default function BdeDashboardWidgets({
   const [todoDraft, setTodoDraft] = useState('');
 
   useEffect(() => writeJsonStorage(widgetKey, activeWidgets), [widgetKey, activeWidgets]);
-  useEffect(() => writeJsonStorage(notesKey, notes), [notesKey, notes]);
+  useEffect(() => {
+    writeJsonStorage(notesKey, notes);
+    window.dispatchEvent(new CustomEvent('ws_sticky_sync', { detail: { userId, source: 'dashboard' } }));
+  }, [notesKey, notes, userId]);
   useEffect(() => writeJsonStorage(calKey, calEvents), [calKey, calEvents]);
-  useEffect(() => writeJsonStorage(todoKey, todos), [todoKey, todos]);
+  useEffect(() => {
+    writeJsonStorage(todoKey, todos);
+    window.dispatchEvent(new CustomEvent('ws_sticky_sync', { detail: { userId, source: 'dashboard' } }));
+  }, [todoKey, todos, userId]);
+
+  useEffect(() => {
+    const onSync = (e: Event) => {
+      const custom = e as CustomEvent<{ userId?: string; source?: string }>;
+      if (custom.detail?.source === 'dashboard') return;
+      if (custom.detail?.userId && custom.detail.userId !== userId) return;
+      setNotes(readJsonStorage<QuickNote[]>(notesKey, []));
+      setTodos(readJsonStorage<TodoItem[]>(todoKey, []));
+    };
+    window.addEventListener('ws_sticky_sync', onSync);
+    return () => window.removeEventListener('ws_sticky_sync', onSync);
+  }, [userId, notesKey, todoKey]);
 
   // Pipeline breakdown counts
   const statusCounts = useMemo(() => {

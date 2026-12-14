@@ -13,10 +13,12 @@ import {
   Lock,
   ExternalLink,
   Clock,
+  StickyNote,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import WorkspaceShell from '../components/WorkspaceShell';
 import BdeDashboardWidgets from '../components/BdeDashboardWidgets';
+import FloatingStickyNote from '../components/FloatingStickyNote';
 import DailyTargetTracker from '../components/DailyTargetTracker';
 import BdePlaybookPanel, {
   MOCKUP_DIRECTION_PRESETS,
@@ -128,6 +130,7 @@ export default function CallerDialerPage() {
   const [busyLeadId, setBusyLeadId] = useState<string | null>(null);
 
   const [showIssueModal, setShowIssueModal] = useState(false);
+  const [showStickyNote, setShowStickyNote] = useState(false);
   const [issueCategory, setIssueCategory] = useState('Commission / Payout Query');
   const [issueNote, setIssueNote] = useState('');
 
@@ -518,10 +521,15 @@ export default function CallerDialerPage() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setActiveTab('dashboard')}
-              className="hover:text-[#0176D3] font-medium"
+              onClick={() => setShowStickyNote((v) => !v)}
+              className={`inline-flex items-center gap-1.5 font-medium px-2 py-0.5 rounded transition-colors ${
+                showStickyNote
+                  ? 'bg-[#FEF08A] text-[#854D0E] border border-[#EAB308]/50'
+                  : 'hover:text-[#0176D3]'
+              }`}
             >
-              To Do &amp; Quick Notes
+              <StickyNote className="w-3 h-3" />
+              <span>To Do &amp; Quick Notes</span>
             </button>
             <span>•</span>
             <button
@@ -2032,6 +2040,11 @@ export default function CallerDialerPage() {
           </div>
         </div>
       )}
+      <FloatingStickyNote
+        userId={user?.id || 'guest'}
+        isOpen={showStickyNote}
+        onClose={() => setShowStickyNote(false)}
+      />
     </WorkspaceShell>
   );
 }

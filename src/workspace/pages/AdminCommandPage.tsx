@@ -27,10 +27,12 @@ import {
   Download,
   Plus,
   FileText,
+  StickyNote,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import WorkspaceShell from '../components/WorkspaceShell';
 import BdePlaybookPanel from '../components/BdePlaybookPanel';
+import FloatingStickyNote from '../components/FloatingStickyNote';
 import { ApiError, workspaceFetch } from '../api';
 import {
   LeadStatus,
@@ -151,6 +153,7 @@ export default function AdminCommandPage() {
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<'handoffs' | 'pool' | 'ledger' | 'team' | 'audit' | 'docs'>('handoffs');
   const [adminSearch, setAdminSearch] = useState('');
+  const [showStickyNote, setShowStickyNote] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -765,7 +768,16 @@ export default function AdminCommandPage() {
         <div className="min-h-[75vh] flex items-center justify-center">
           <div className="w-6 h-6 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin" />
         </div>
-      </WorkspaceShell>
+        <FloatingStickyNote
+        userId={user?.id || 'superadmin'}
+        isOpen={showStickyNote}
+        onClose={() => setShowStickyNote(false)}
+        defaultTodos={[
+          { id: 'sa1', text: 'Review Hot Handoffs & WhatsApp mockups', done: false },
+          { id: 'sa2', text: 'Run 2-lead random Spot-Check Audit', done: false },
+        ]}
+      />
+    </WorkspaceShell>
     );
   }
 
@@ -774,6 +786,49 @@ export default function AdminCommandPage() {
       user={user}
       title={isSuperadmin ? 'Superadmin Command Center' : 'Operations Admin View'}
       subtitle="DocuReady Dev CRM • Global Lead Controls, 8:30 AM Drip Engine & Payout Ledger"
+      bottomBar={
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5C6773]">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setShowStickyNote((v) => !v)}
+              className={`inline-flex items-center gap-1.5 font-medium px-2 py-0.5 rounded transition-colors ${
+                showStickyNote
+                  ? 'bg-[#FEF08A] text-[#854D0E] border border-[#EAB308]/50'
+                  : 'hover:text-[#0176D3]'
+              }`}
+            >
+              <StickyNote className="w-3 h-3" />
+              <span>To Do &amp; Quick Notes</span>
+            </button>
+            <span>•</span>
+            <button
+              type="button"
+              onClick={() => setTab('handoffs')}
+              className="hover:text-[#0176D3] font-medium"
+            >
+              Hot Handoffs
+            </button>
+            <span>•</span>
+            <button
+              type="button"
+              onClick={() => setTab('pool')}
+              className="hover:text-[#0176D3] font-medium"
+            >
+              Lead Pool
+            </button>
+            <span>•</span>
+            <button
+              type="button"
+              onClick={() => setTab('docs')}
+              className="hover:text-[#0176D3] font-medium"
+            >
+              Documents
+            </button>
+          </div>
+          <span className="text-[11px] text-[#706E6B]">Superadmin Private Console</span>
+        </div>
+      }
       searchValue={adminSearch}
       onSearchChange={setAdminSearch}
       searchPlaceholder="Search DR-1020, 1020, name, or phone..."
@@ -2788,6 +2843,15 @@ export default function AdminCommandPage() {
           </div>
         </div>
       )}
+      <FloatingStickyNote
+        userId={user?.id || 'superadmin'}
+        isOpen={showStickyNote}
+        onClose={() => setShowStickyNote(false)}
+        defaultTodos={[
+          { id: 'sa1', text: 'Review Hot Handoffs & WhatsApp mockups', done: false },
+          { id: 'sa2', text: 'Run 2-lead random Spot-Check Audit', done: false },
+        ]}
+      />
     </WorkspaceShell>
   );
 }
