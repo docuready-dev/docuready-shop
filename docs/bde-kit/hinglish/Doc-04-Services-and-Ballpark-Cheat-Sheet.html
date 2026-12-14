@@ -176,6 +176,95 @@
       color: #52525B;
       margin-top: 2px;
     }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-lbl {
+      display: block;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #71717A;
+    }
+    .meta-val {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #18181B;
+    }
+    .pillar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 16px 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #E4E4E7;
+      page-break-after: avoid;
+    }
+    .pillar-head h2 {
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+    .pillar-code {
+      font-family: 'Consolas', monospace;
+      font-size: 7.6pt;
+      color: #52525B;
+      background: #F4F4F5;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .variant-name {
+      display: block;
+      font-weight: 600;
+      color: #18181B;
+      font-size: 9pt;
+    }
+    .variant-code {
+      display: inline-block;
+      margin-top: 2px;
+      font-family: 'Consolas', monospace;
+      font-size: 7.1pt;
+      color: #52525B;
+      background: #F4F4F5;
+      padding: 1px 4px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .anchor-price {
+      font-weight: 600;
+      color: #18181B;
+      white-space: nowrap;
+    }
+    .route-pill {
+      display: inline-block;
+      font-family: 'Consolas', monospace;
+      font-size: 7.1pt;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .route-std {
+      background: #F4F4F5;
+      color: #27272A;
+      border: 1px solid #D4D4D8;
+    }
+    .route-ht {
+      background: #18181B;
+      color: #FFFFFF;
+    }
+    .route-cond {
+      background: #FAFAFA;
+      color: #18181B;
+      border: 1px dashed #71717A;
+    }
     .doc-footer {
       margin-top: 24px;
       padding-top: 9px;
@@ -211,31 +300,137 @@
     <div class="doc-tag">DocuReady Dev • Document 4 of 6 (Hinglish)</div>
     <h1>Service &amp; Anchor Cheat Sheet (3 Pillars / 10 Variants — Hinglish)</h1>
     <p class="subtitle">Official DocuReady Dev Service Taxonomy, Pricing Anchors aur Routing Triggers</p>
-    
-    <p><code>/workspace/dialer</code> mein pitch ya route ki gayi har lead DocuReady Dev ke 3 core pillars aur 10 exact service variants mein se kisi ek par map honi chahiye. Minimum commissionable deal floor: <strong>₹3,000</strong>.</p>
-    <h2>Pillar 1: Brand &amp; Industrial Identity (BRAND_IDENTITY)</h2>
-    <table>
-      <tr><th>Variant Code &amp; Name</th><th>Kisko Pitch Karein</th><th>Deliverables &amp; Scope</th><th>Ballpark Anchor</th><th>Routing</th></tr>
-      <tr><td>VECTORIAL_MARK<br/>Vectorial Mark</td><td>Naye startups, cafes, clinics, solo founders</td><td>Primary logo system, monogram, font pairing, color codes aur print/social files</td><td>₹6,000 – ₹12,000</td><td>INTERESTED_WA</td></tr>
-      <tr><td>SYSTEM_IDENTITY_MATRIX<br/>System Identity Matrix</td><td>Growing retail brands, D2C labels, agencies</td><td>Complete visual identity manual, packaging labels, stationery, social templates aur brand guidelines</td><td>₹15,000 – ₹30,000</td><td>INTERESTED_WA</td></tr>
-      <tr><td>INDUSTRIAL_LIVERY_MATRIX<br/>Industrial Livery Matrix</td><td>Logistics fleets, factories, hardware &amp; B2B plants</td><td>Vehicle wraps, industrial signage, safety/wayfinding specs, uniform aur equipment branding</td><td>₹25,000 – ₹55,000+</td><td>HIGH_TICKET if ₹40k+</td></tr>
-    </table>
-    <h2>Pillar 2: Web Infrastructure &amp; Engineering (WEB_INFRASTRUCTURE)</h2>
-    <table>
-      <tr><th>Variant Code &amp; Name</th><th>Kisko Pitch Karein</th><th>Deliverables &amp; Scope</th><th>Ballpark Anchor</th><th>Routing</th></tr>
-      <tr><td>DIGITAL_NEXUS_CORE<br/>Digital Nexus Core</td><td>Local businesses, consultants, clinics, restaurants</td><td>Fast responsive 5–7 page site, WhatsApp conversion funnel, local SEO aur SSL setup</td><td>₹18,000 – ₹35,000</td><td>INTERESTED_WA</td></tr>
-      <tr><td>ENTERPRISE_GRID<br/>Enterprise Grid</td><td>Multi-branch firms, real estate, e-commerce catalogs</td><td>Custom CMS/product catalog, dynamic filtering, booking/lead CRM integration aur analytics</td><td>₹45,000 – ₹80,000</td><td>HIGH_TICKET_GROUP</td></tr>
-      <tr><td>SYNAPSE_B2B_SUITE<br/>Synapse B2B Suite</td><td>B2B distributors, SaaS portals, enterprise workflows</td><td>Custom client/vendor portals, role-based dashboards, API integrations aur automated workflows</td><td>₹85,000 – ₹1,60,000+</td><td>HIGH_TICKET_GROUP</td></tr>
-    </table>
-    <h2>Pillar 3: Software &amp; Application Builds (SOFTWARE_APPS)</h2>
-    <table>
-      <tr><th>Variant Code &amp; Name</th><th>Kisko Pitch Karein</th><th>Deliverables &amp; Scope</th><th>Ballpark Anchor</th><th>Routing</th></tr>
-      <tr><td>MOBILE_UTILITY<br/>Mobile Utility</td><td>Internal field teams, niche calculators/trackers</td><td>Focused single-workflow Android utility app, offline-first local storage aur clean UI</td><td>₹25,000 – ₹45,000</td><td>HIGH_TICKET if ₹40k+</td></tr>
-      <tr><td>CORE_ANDROID_RUNTIME<br/>Core Android Runtime</td><td>Consumer startups, coaching institutes, service apps</td><td>Native Kotlin/Compose Android app, Play Store release prep, push notifications aur backend sync</td><td>₹50,000 – ₹95,000</td><td>HIGH_TICKET_GROUP</td></tr>
-      <tr><td>PROGRESSIVE_EDGE_PWA<br/>Progressive Edge PWA</td><td>Retail chains, restaurants, cross-device booking apps</td><td>Installable iOS/Android/Desktop Progressive Web App, offline caching aur instant updates</td><td>₹35,000 – ₹65,000</td><td>HIGH_TICKET if ₹40k+</td></tr>
-      <tr><td>FULL_STACK_APPLICATION<br/>Full-Stack Application</td><td>Funded startups, marketplaces, custom SaaS products</td><td>End-to-end web + mobile ecosystem, admin command center, payment gateway aur cloud database</td><td>₹90,000 – ₹2,00,000+</td><td>HIGH_TICKET_GROUP</td></tr>
-    </table>
-  
+    <p><code>/workspace/dialer</code> mein pitch ya route ki gayi har lead DocuReady Dev ke 3 core pillars aur 10 exact service variants mein se kisi ek par map honi chahiye.</p>
+    <div class="meta-grid">
+      <div><span class="meta-lbl">Service Taxonomy</span><span class="meta-val">3 Pillars &bull; 10 Variants</span></div>
+      <div><span class="meta-lbl">Commission Floor</span><span class="meta-val">&#8377;3,000+ (20% Cut)</span></div>
+      <div><span class="meta-lbl">Standard Route</span><span class="meta-val">INTERESTED_WA</span></div>
+      <div><span class="meta-lbl">High-Ticket Trigger</span><span class="meta-val">&#8377;40,000+ &rarr; 3-Way Group</span></div>
+    </div>
+      <div class="pillar-head">
+        <h2>Pillar 1: Brand &amp; Industrial Identity</h2>
+        <span class="pillar-code">BRAND_IDENTITY</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:23%;">Variant & Code</th>
+            <th style="width:20%;">Kisko Pitch Karein</th>
+            <th style="width:31%;">Deliverables & Scope</th>
+            <th style="width:14%;">Ballpark Anchor</th>
+            <th style="width:12%;">Routing</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><span class="variant-name">Vectorial Mark</span><span class="variant-code">VECTORIAL_MARK</span></td>
+              <td>Naye startups, cafes, clinics, solo founders</td>
+              <td>Primary logo system, monogram, font pairing, color codes aur print/social files</td>
+              <td class="anchor-price">₹6,000 – ₹12,000</td>
+              <td><span class="route-pill route-std">INTERESTED_WA</span></td>
+            </tr>
+            <tr>
+              <td><span class="variant-name">System Identity Matrix</span><span class="variant-code">SYSTEM_IDENTITY_MATRIX</span></td>
+              <td>Growing retail brands, D2C labels, agencies</td>
+              <td>Complete visual identity manual, packaging labels, stationery, social templates aur brand guidelines</td>
+              <td class="anchor-price">₹15,000 – ₹30,000</td>
+              <td><span class="route-pill route-std">INTERESTED_WA</span></td>
+            </tr>
+            <tr>
+              <td><span class="variant-name">Industrial Livery Matrix</span><span class="variant-code">INDUSTRIAL_LIVERY_MATRIX</span></td>
+              <td>Logistics fleets, factories, hardware &amp; B2B plants</td>
+              <td>Vehicle wraps, industrial signage, safety/wayfinding specs, uniform aur equipment branding</td>
+              <td class="anchor-price">₹25,000 – ₹55,000+</td>
+              <td><span class="route-pill route-cond">HIGH_TICKET (₹40k+)</span></td>
+            </tr>
+        </tbody>
+      </table>
+      <div class="pillar-head">
+        <h2>Pillar 2: Web Infrastructure &amp; Engineering</h2>
+        <span class="pillar-code">WEB_INFRASTRUCTURE</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:23%;">Variant & Code</th>
+            <th style="width:20%;">Kisko Pitch Karein</th>
+            <th style="width:31%;">Deliverables & Scope</th>
+            <th style="width:14%;">Ballpark Anchor</th>
+            <th style="width:12%;">Routing</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><span class="variant-name">Digital Nexus Core</span><span class="variant-code">DIGITAL_NEXUS_CORE</span></td>
+              <td>Local businesses, consultants, clinics, restaurants</td>
+              <td>Fast responsive 5–7 page site, WhatsApp conversion funnel, local SEO aur SSL setup</td>
+              <td class="anchor-price">₹18,000 – ₹35,000</td>
+              <td><span class="route-pill route-std">INTERESTED_WA</span></td>
+            </tr>
+            <tr>
+              <td><span class="variant-name">Enterprise Grid</span><span class="variant-code">ENTERPRISE_GRID</span></td>
+              <td>Multi-branch firms, real estate, e-commerce catalogs</td>
+              <td>Custom CMS/product catalog, dynamic filtering, booking/lead CRM integration aur analytics</td>
+              <td class="anchor-price">₹45,000 – ₹80,000</td>
+              <td><span class="route-pill route-ht">HIGH_TICKET_GROUP</span></td>
+            </tr>
+            <tr>
+              <td><span class="variant-name">Synapse B2B Suite</span><span class="variant-code">SYNAPSE_B2B_SUITE</span></td>
+              <td>B2B distributors, SaaS portals, enterprise workflows</td>
+              <td>Custom client/vendor portals, role-based dashboards, API integrations aur automated workflows</td>
+              <td class="anchor-price">₹85,000 – ₹1,60,000+</td>
+              <td><span class="route-pill route-ht">HIGH_TICKET_GROUP</span></td>
+            </tr>
+        </tbody>
+      </table>
+      <div class="pillar-head">
+        <h2>Pillar 3: Software &amp; Application Builds</h2>
+        <span class="pillar-code">SOFTWARE_APPS</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:23%;">Variant & Code</th>
+            <th style="width:20%;">Kisko Pitch Karein</th>
+            <th style="width:31%;">Deliverables & Scope</th>
+            <th style="width:14%;">Ballpark Anchor</th>
+            <th style="width:12%;">Routing</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><span class="variant-name">Mobile Utility</span><span class="variant-code">MOBILE_UTILITY</span></td>
+              <td>Internal field teams, niche calculators/trackers</td>
+              <td>Focused single-workflow Android utility app, offline-first local storage aur clean UI</td>
+              <td class="anchor-price">₹25,000 – ₹45,000</td>
+              <td><span class="route-pill route-cond">HIGH_TICKET (₹40k+)</span></td>
+            </tr>
+            <tr>
+              <td><span class="variant-name">Core Android Runtime</span><span class="variant-code">CORE_ANDROID_RUNTIME</span></td>
+              <td>Consumer startups, coaching institutes, service apps</td>
+              <td>Native Kotlin/Compose Android app, Play Store release prep, push notifications aur backend sync</td>
+              <td class="anchor-price">₹50,000 – ₹95,000</td>
+              <td><span class="route-pill route-ht">HIGH_TICKET_GROUP</span></td>
+            </tr>
+            <tr>
+              <td><span class="variant-name">Progressive Edge PWA</span><span class="variant-code">PROGRESSIVE_EDGE_PWA</span></td>
+              <td>Retail chains, restaurants, cross-device booking apps</td>
+              <td>Installable iOS/Android/Desktop Progressive Web App, offline caching aur instant updates</td>
+              <td class="anchor-price">₹35,000 – ₹65,000</td>
+              <td><span class="route-pill route-cond">HIGH_TICKET (₹40k+)</span></td>
+            </tr>
+            <tr>
+              <td><span class="variant-name">Full-Stack Application</span><span class="variant-code">FULL_STACK_APPLICATION</span></td>
+              <td>Funded startups, marketplaces, custom SaaS products</td>
+              <td>End-to-end web + mobile ecosystem, admin command center, payment gateway aur cloud database</td>
+              <td class="anchor-price">₹90,000 – ₹2,00,000+</td>
+              <td><span class="route-pill route-ht">HIGH_TICKET_GROUP</span></td>
+            </tr>
+        </tbody>
+      </table><div class="box"><strong>Pricing &amp; Routing Guardrails:</strong><br/>&bull; Cold call par fixed final quote mat dein &mdash; sirf <strong>Ballpark Anchor</strong> batayein aur pehle <strong>Mockup-First</strong> review confirm karein.<br/>&bull; Agar project scope <strong>&#8377;40,000+</strong> ho ya <code>ENTERPRISE_GRID</code>, <code>SYNAPSE_B2B_SUITE</code>, <code>CORE_ANDROID_RUNTIME</code>, ya <code>FULL_STACK_APPLICATION</code> ho, toh hamesha <strong>HIGH_TICKET_GROUP</strong> par route karein.</div>
     <footer class="doc-footer">
       <div class="ft-row">
         <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Mumbai, India</span>
