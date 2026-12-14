@@ -17,7 +17,7 @@ import {
 import { toast } from 'sonner';
 import WorkspaceShell from '../components/WorkspaceShell';
 import BdeDashboardWidgets from '../components/BdeDashboardWidgets';
-import BdePlaybookPanel, {
+import {
   MOCKUP_DIRECTION_PRESETS,
   NOTES_PRESETS,
   PlaybookLang,
@@ -98,7 +98,7 @@ export default function CallerDialerPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [leads, setLeads] = useState<WorkspaceLead[]>([]);
   const [scope, setScope] = useState<'today' | 'all'>('today');
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'dialer' | 'revealed' | 'earnings' | 'playbook'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'dialer' | 'revealed' | 'earnings'>('dashboard');
   const [quickFillLang, setQuickFillLang] = useState<PlaybookLang>('en');
 
   useEffect(() => {
@@ -426,14 +426,13 @@ export default function CallerDialerPage() {
             { id: 'dialer', label: `Leads & Dialer (${leads.length})` },
             { id: 'revealed', label: `Revealed Contacts (${revealedContacts.length})` },
             { id: 'earnings', label: 'Earnings & Reports' },
-            { id: 'playbook', label: 'Training & Playbook' },
           ].map((tab) => {
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id as 'dashboard' | 'dialer' | 'revealed' | 'earnings' | 'playbook')}
+                onClick={() => setActiveTab(tab.id as 'dashboard' | 'dialer' | 'revealed' | 'earnings')}
                 className={`px-3.5 py-2.5 border-b-2 transition-colors whitespace-nowrap ${
                   active
                     ? 'border-[#0176D3] text-[#0176D3] font-semibold bg-[#EEF4FF]/40'
@@ -471,14 +470,6 @@ export default function CallerDialerPage() {
               className="hover:text-[#0176D3] font-medium"
             >
               Earnings Calculator
-            </button>
-            <span>•</span>
-            <button
-              type="button"
-              onClick={() => setActiveTab('playbook')}
-              className="hover:text-[#0176D3] font-medium"
-            >
-              Scripts &amp; Field Guide
             </button>
           </div>
           <button
@@ -825,8 +816,6 @@ export default function CallerDialerPage() {
               </div>
             </div>
           )}
-
-          {activeTab === 'playbook' && <BdePlaybookPanel />}
 
           {activeTab === 'revealed' && (
             <div className="space-y-4">

@@ -26,9 +26,11 @@ import {
   Calendar,
   Download,
   Plus,
+  FileText,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import WorkspaceShell from '../components/WorkspaceShell';
+import BdePlaybookPanel from '../components/BdePlaybookPanel';
 import { ApiError, workspaceFetch } from '../api';
 import {
   LeadStatus,
@@ -133,7 +135,7 @@ export default function AdminCommandPage() {
   const [handoffs, setHandoffs] = useState<WorkspaceLead[]>([]);
   const [allLeads, setAllLeads] = useState<WorkspaceLead[]>([]);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<'handoffs' | 'pool' | 'ledger' | 'team' | 'audit'>('handoffs');
+  const [tab, setTab] = useState<'handoffs' | 'pool' | 'ledger' | 'team' | 'audit' | 'docs'>('handoffs');
   const [adminSearch, setAdminSearch] = useState('');
 
   useEffect(() => {
@@ -769,6 +771,7 @@ export default function AdminCommandPage() {
             { id: 'ledger', label: 'Ledger, Attendance & Doc 6', icon: FileSpreadsheet, show: isSuperadmin },
             { id: 'team', label: isSuperadmin ? 'Employees, Quotas & PINs' : 'Team Directory', icon: Users, show: true },
             { id: 'audit', label: 'Searchable Audit Trail', icon: Activity, show: isSuperadmin },
+            { id: 'docs', label: 'Documents', icon: FileText, show: isSuperadmin },
           ]
             .filter((t) => t.show)
             .map((t) => {
@@ -2097,6 +2100,92 @@ export default function AdminCommandPage() {
                 ))
               )}
             </div>
+          </div>
+        )}
+
+        {/* ================================================================= */}
+        {/* TAB 6: SUPERADMIN DOCUMENTS & BILINGUAL PLAYBOOK                  */}
+        {/* ================================================================= */}
+        {tab === 'docs' && isSuperadmin && (
+          <div className="space-y-6">
+            <div className="bg-white border border-[#D8DDE6] rounded overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#E5E7EB] bg-[#F9FAFB] flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-semibold text-[#181818]">
+                    DocuReady Dev Onboarding &amp; Operations Kit (Letterhead PDFs)
+                  </h3>
+                  <p className="text-[11px] text-[#5C6773]">
+                    6 separate documents in English and everyday Hinglish (with DocuReady letterhead, zero page numbers).
+                  </p>
+                </div>
+              </div>
+              <div className="divide-y divide-[#E5E7EB]">
+                {[
+                  {
+                    slug: 'Doc-01-Offer-and-Commission-Agreement',
+                    title: 'Doc 01 — Offer of Engagement & Commission Agreement',
+                    desc: 'Schedule, Tier 1–4 base slabs (₹5k–₹10k), 20% commission, ₹3,000 floor, Weekly/Monthly payout & non-poaching rules.',
+                  },
+                  {
+                    slug: 'Doc-02-Day1-Welcome-and-Workspace-Guide',
+                    title: 'Doc 02 — Day-1 Welcome & Private Workspace Access Sheet',
+                    desc: 'Unlisted URL access, PIN setup, 8:30 AM drip, calling blocks, 5:00 PM self-sourcing & reveal guardrails.',
+                  },
+                  {
+                    slug: 'Doc-03-One-Page-Calling-Script-and-Playbook',
+                    title: 'Doc 03 — 1-Page Calling Script & Field Playbook',
+                    desc: '3 Golden Rules, openers, compliment-first hooks, and two-line objection pivots.',
+                  },
+                  {
+                    slug: 'Doc-04-Services-and-Ballpark-Cheat-Sheet',
+                    title: 'Doc 04 — What We Build & Ballpark Anchor Cheat Sheet',
+                    desc: '3 Pillars, 10 service variants, price ranges, deliverables, and high-ticket triggers.',
+                  },
+                  {
+                    slug: 'Doc-05-Mockup-First-Funnel-Playbook',
+                    title: 'Doc 05 — Mockup-First Pitch & Funnel Playbook',
+                    desc: 'Why we pitch tailored mockups, 3 real-world client scenarios, and DR-XXXX WhatsApp follow-up text.',
+                  },
+                  {
+                    slug: 'Doc-06-Payout-and-Commission-Statement',
+                    title: 'Doc 06 — Payout & Commission Statement Template',
+                    desc: 'Monthly base evaluation, 20% collected-cash ledger, net payout formula, and ₹10,000/day run-rate math.',
+                  },
+                ].map((docItem) => (
+                  <div
+                    key={docItem.slug}
+                    className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F9FAFB]"
+                  >
+                    <div>
+                      <p className="text-xs font-semibold text-[#181818]">{docItem.title}</p>
+                      <p className="text-[11px] text-[#5C6773] mt-0.5">{docItem.desc}</p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <a
+                        href={`/bde-kit/english/${docItem.slug}.pdf`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0176D3] hover:bg-[#014486] text-white text-xs font-medium"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>English PDF</span>
+                      </a>
+                      <a
+                        href={`/bde-kit/hinglish/${docItem.slug}.pdf`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-[#F3F6FA] border border-[#C9C7C5] text-[#181818] text-xs font-medium"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Hinglish PDF</span>
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <BdePlaybookPanel />
           </div>
         )}
       </div>
