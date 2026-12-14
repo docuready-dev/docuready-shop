@@ -17,6 +17,7 @@ import {
 import { toast } from 'sonner';
 import WorkspaceShell from '../components/WorkspaceShell';
 import BdeDashboardWidgets from '../components/BdeDashboardWidgets';
+import DailyTargetTracker from '../components/DailyTargetTracker';
 import {
   MOCKUP_DIRECTION_PRESETS,
   NOTES_PRESETS,
@@ -51,6 +52,10 @@ interface DashboardMetrics {
   unpaid_cleared_commission?: number;
   pending_pipeline_commission: number;
   total_collected?: number;
+  today_revenue_cleared?: number;
+  today_commission_cleared?: number;
+  today_deals_cleared?: number;
+  daily_revenue_target?: number;
   monthly_attendance?: {
     month_ist: string;
     present_days: number;
@@ -508,7 +513,19 @@ export default function CallerDialerPage() {
       ) : (
         <div className="space-y-5">
           {activeTab === 'dashboard' && user && (
-            <BdeDashboardWidgets
+            <div className="space-y-6">
+              {metrics && (
+                <DailyTargetTracker
+                  userId={user.id}
+                  userName={user.name}
+                  dateIst={metrics.date_ist}
+                  defaultTarget={metrics.daily_revenue_target ?? 10000}
+                  firestoreRevenueToday={metrics.today_revenue_cleared || 0}
+                  firestoreCommissionToday={metrics.today_commission_cleared || 0}
+                  firestoreDealsToday={metrics.today_deals_cleared || 0}
+                />
+              )}
+              <BdeDashboardWidgets
               userId={user.id}
               leads={leads}
               metrics={metrics}
@@ -528,6 +545,7 @@ export default function CallerDialerPage() {
               }}
               onOpenSelfSource={() => setShowSelfSource(true)}
             />
+            </div>
           )}
 
           {activeTab === 'earnings' && metrics && (

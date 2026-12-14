@@ -61,6 +61,20 @@ interface OverviewData {
   total_commission_accrued: number;
   unpaid_commission: number;
   min_deal_floor: number;
+  daily_floor?: {
+    per_bde_target: number;
+    active_bdes: number;
+    total_company_target: number;
+    total_revenue_today: number;
+    per_bde: {
+      id: string;
+      name: string;
+      target: number;
+      revenue_today: number;
+      commission_today: number;
+      deals_today: number;
+    }[];
+  };
   pool_runway?: PoolRunwayForecast | null;
 }
 
@@ -876,6 +890,77 @@ export default function AdminCommandPage() {
             </button>
           </div>
         )}
+
+        {/* Company Daily Floor Target (N BDEs × ₹10,000) */}
+        {overview?.daily_floor && (() => {
+          const df = overview.daily_floor;
+          const pct = df.total_company_target > 0 ? Math.round((df.total_revenue_today / df.total_company_target) * 100) : 0;
+          const clamped = Math.min(100, Math.max(0, pct));
+          const overdrive = Math.max(0, df.total_revenue_today - df.total_company_target);
+          return (
+            <div className="bg-white border border-[#D8DDE6] rounded p-4 space-y-3 print:hidden">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-semibold text-[#181818]">
+                      Company Daily Sales Target ({df.active_bdes} Active BDE{df.active_bdes === 1 ? '' : 's'} &times; ₹10,000)
+                    </h3>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#EEF4FF] text-[#0176D3] border border-[#B0C4DF]">
+                      {pct}% TODAY
+                    </span>
+                    {overdrive > 0 && (
+                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        OVERDRIVE +₹{overdrive.toLocaleString('en-IN')}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-[#5C6773] mt-0.5 tabular-nums">
+                    Total Cleared Today: <strong className="text-[#181818]">₹{df.total_revenue_today.toLocaleString('en-IN')}</strong> /{' '}
+                    <strong>₹{df.total_company_target.toLocaleString('en-IN')}</strong> company target
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => isSuperadmin && setTab('ledger')}
+                  className="px-3 py-1.5 rounded bg-white hover:bg-[#F3F6FA] border border-[#C9C7C5] text-xs font-medium text-[#0176D3]"
+                >
+                  Record Client Milestone
+                </button>
+              </div>
+
+              <div className="h-2.5 w-full rounded-full bg-[#EEF1F6] overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${pct >= 100 ? 'bg-emerald-600' : 'bg-[#0176D3]'}`}
+                  style={{ width: `${clamped}%` }}
+                />
+              </div>
+
+              {df.per_bde.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+                  {df.per_bde.map((b) => {
+                    const bPct = Math.round((b.revenue_today / b.target) * 100);
+                    return (
+                      <button
+                        key={b.id}
+                        type="button"
+                        onClick={() => setTab('team')}
+                        className="text-left p-2.5 bg-[#F9FAFB] hover:bg-[#EEF4FF] border border-[#E5E7EB] rounded transition-colors cursor-pointer"
+                      >
+                        <div className="flex items-center justify-between text-xs font-semibold text-[#181818]">
+                          <span>{b.name}</span>
+                          <span className="tabular-nums text-[#0176D3]">{bPct}%</span>
+                        </div>
+                        <div className="mt-1 text-[11px] text-[#5C6773] tabular-nums">
+                          ₹{b.revenue_today.toLocaleString('en-IN')} / ₹{b.target.toLocaleString('en-IN')} ({b.deals_today} deal{b.deals_today === 1 ? '' : 's'})
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })()}
 
         {/* Superadmin-Only Pool Runway & Google Calendar Refill Alert Card */}
         {isSuperadmin && overview?.pool_runway && (

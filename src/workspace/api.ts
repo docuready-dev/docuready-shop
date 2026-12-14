@@ -1051,6 +1051,13 @@ async function handleCaller(method: string, route: string, params: URLSearchPara
       .filter((m) => m.payout_status === 'UNPAID')
       .reduce((s, m) => s + m.commission_amount, 0);
     const totalCollected = leads.reduce((s, l) => s + (l.collected_amount || 0), 0);
+    const todayMilestones = milestones.filter((m) => {
+      const t = toMs(m.cleared_at);
+      return t >= startMs && t <= endMs;
+    });
+    const todayRevenueCleared = todayMilestones.reduce((s, m) => s + m.amount_cleared, 0);
+    const todayCommissionCleared = todayMilestones.reduce((s, m) => s + m.commission_amount, 0);
+    const todayDealsCleared = new Set(todayMilestones.filter((m) => m.amount_cleared > 0).map((m) => m.lead_id)).size;
 
     const monthAttRecords = monthAttSnaps
       .filter((s) => s.exists())
@@ -1098,6 +1105,10 @@ async function handleCaller(method: string, route: string, params: URLSearchPara
       unpaid_cleared_commission: unpaidClearedCommission,
       pending_pipeline_commission: pendingPipelineCommission,
       total_collected: totalCollected,
+      today_revenue_cleared: todayRevenueCleared,
+      today_commission_cleared: todayCommissionCleared,
+      today_deals_cleared: todayDealsCleared,
+      daily_revenue_target: 10000,
       monthly_attendance: {
         month_ist: currentMonthIst,
         present_days: presentDays,
@@ -1523,6 +1534,28 @@ async function handleAdmin(method: string, route: string, params: URLSearchParam
       .filter((m) => m.payout_status === 'UNPAID')
       .reduce((s, m) => s + m.commission_amount, 0);
 
+    const todayMilestones = milestones.filter((m) => {
+      const t = toMs(m.cleared_at);
+      return t >= startMs && t <= endMs;
+    });
+    const activeCallerList = callerUsers.filter((u) => u.is_active);
+    const totalCompanyDailyTarget = activeCallerList.length * 10000;
+    const totalRevenueToday = todayMilestones.reduce((s, m) => s + m.amount_cleared, 0);
+    const perBdeFloor = activeCallerList.map((u) => {
+      const uMs = todayMilestones.filter((m) => m.caller_id === u.id);
+      const revToday = uMs.reduce((s, m) => s + m.amount_cleared, 0);
+      const commToday = uMs.reduce((s, m) => s + m.commission_amount, 0);
+      const dealsToday = new Set(uMs.filter((m) => m.amount_cleared > 0).map((m) => m.lead_id)).size;
+      return {
+        id: u.id,
+        name: u.name,
+        target: 10000,
+        revenue_today: revToday,
+        commission_today: commToday,
+        deals_today: dealsToday,
+      };
+    });
+
     const dripLogToday = dripLogSnap.exists() ? dripLogSnap.data() : null;
     const poolRunway =
       user.role === 'SUPERADMIN'
@@ -1547,6 +1580,13 @@ async function handleAdmin(method: string, route: string, params: URLSearchParam
       total_commission_accrued: totalCommissionAccrued,
       unpaid_commission: unpaidCommission,
       min_deal_floor: MIN_DEAL_VALUE_FOR_COMMISSION,
+      daily_floor: {
+        per_bde_target: 10000,
+        active_bdes: activeCallerList.length,
+        total_company_target: totalCompanyDailyTarget,
+        total_revenue_today: totalRevenueToday,
+        per_bde: perBdeFloor,
+      },
       pool_runway: poolRunway,
     };
   }
