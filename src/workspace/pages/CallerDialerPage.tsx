@@ -17,6 +17,12 @@ import {
 import { toast } from 'sonner';
 import WorkspaceShell from '../components/WorkspaceShell';
 import BdeDashboardWidgets from '../components/BdeDashboardWidgets';
+import BdePlaybookPanel, {
+  MOCKUP_DIRECTION_PRESETS,
+  NOTES_PRESETS,
+  PlaybookLang,
+  REVIEW_WINDOW_PRESETS,
+} from '../components/BdePlaybookPanel';
 import { ApiError, workspaceFetch } from '../api';
 import {
   LeadStatus,
@@ -92,7 +98,8 @@ export default function CallerDialerPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [leads, setLeads] = useState<WorkspaceLead[]>([]);
   const [scope, setScope] = useState<'today' | 'all'>('today');
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'dialer' | 'revealed' | 'earnings'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'dialer' | 'revealed' | 'earnings' | 'playbook'>('dashboard');
+  const [quickFillLang, setQuickFillLang] = useState<PlaybookLang>('en');
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -419,13 +426,14 @@ export default function CallerDialerPage() {
             { id: 'dialer', label: `Leads & Dialer (${leads.length})` },
             { id: 'revealed', label: `Revealed Contacts (${revealedContacts.length})` },
             { id: 'earnings', label: 'Earnings & Reports' },
+            { id: 'playbook', label: 'Training & Playbook' },
           ].map((tab) => {
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id as 'dashboard' | 'dialer' | 'revealed' | 'earnings')}
+                onClick={() => setActiveTab(tab.id as 'dashboard' | 'dialer' | 'revealed' | 'earnings' | 'playbook')}
                 className={`px-3.5 py-2.5 border-b-2 transition-colors whitespace-nowrap ${
                   active
                     ? 'border-[#0176D3] text-[#0176D3] font-semibold bg-[#EEF4FF]/40'
@@ -463,6 +471,14 @@ export default function CallerDialerPage() {
               className="hover:text-[#0176D3] font-medium"
             >
               Earnings Calculator
+            </button>
+            <span>•</span>
+            <button
+              type="button"
+              onClick={() => setActiveTab('playbook')}
+              className="hover:text-[#0176D3] font-medium"
+            >
+              Scripts &amp; Field Guide
             </button>
           </div>
           <button
@@ -809,6 +825,8 @@ export default function CallerDialerPage() {
               </div>
             </div>
           )}
+
+          {activeTab === 'playbook' && <BdePlaybookPanel />}
 
           {activeTab === 'revealed' && (
             <div className="space-y-4">
@@ -1496,6 +1514,18 @@ export default function CallerDialerPage() {
                           placeholder="e.g. Modern industrial fleet page + RFQ drawer"
                           className="w-full bg-gray-50 border border-gray-200 focus:border-emerald-600 focus:bg-white rounded-xl px-3 py-2.5 text-xs text-gray-900 placeholder-slate-400 focus:outline-none"
                         />
+                        <div className="flex flex-wrap gap-1 mt-1.5">
+                          {MOCKUP_DIRECTION_PRESETS[(draft.service_pitched as ServicePillar) || 'ALL'].map((p) => (
+                            <button
+                              key={p.label}
+                              type="button"
+                              onClick={() => updateDraft(lead.id, { mockup_direction: p.value })}
+                              className="px-2 py-0.5 rounded bg-[#EEF4FF] hover:bg-[#D8E6FE] text-[#0176D3] text-[10px] font-medium"
+                            >
+                              + {p.label}
+                            </button>
+                          ))}
+                        </div>
                       </div>
 
                       <div>
@@ -1509,12 +1539,43 @@ export default function CallerDialerPage() {
                           placeholder="e.g. Today 6:00 PM IST"
                           className="w-full bg-gray-50 border border-gray-200 focus:border-emerald-600 focus:bg-white rounded-xl px-3 py-2.5 text-xs text-gray-900 placeholder-slate-400 focus:outline-none"
                         />
+                        <div className="flex flex-wrap gap-1 mt-1.5">
+                          {REVIEW_WINDOW_PRESETS.map((win) => (
+                            <button
+                              key={win}
+                              type="button"
+                              onClick={() => updateDraft(lead.id, { review_window: win })}
+                              className="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-[10px] font-medium"
+                            >
+                              + {win}
+                            </button>
+                          ))}
+                        </div>
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
-                          1-Line Pre-Call Observation
-                        </label>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <label className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                            1-Line Pre-Call Observation
+                          </label>
+                          <div className="inline-flex items-center gap-1 text-[10px]">
+                            <button
+                              type="button"
+                              onClick={() => setQuickFillLang('en')}
+                              className={quickFillLang === 'en' ? 'font-bold text-[#0176D3]' : 'text-gray-400'}
+                            >
+                              EN
+                            </button>
+                            <span className="text-gray-300">/</span>
+                            <button
+                              type="button"
+                              onClick={() => setQuickFillLang('hi')}
+                              className={quickFillLang === 'hi' ? 'font-bold text-[#0176D3]' : 'text-gray-400'}
+                            >
+                              Hinglish
+                            </button>
+                          </div>
+                        </div>
                         <input
                           type="text"
                           value={draft.notes || ''}
@@ -1522,6 +1583,19 @@ export default function CallerDialerPage() {
                           placeholder="Owner decision-maker confirmed on call"
                           className="w-full bg-gray-50 border border-gray-200 focus:border-emerald-600 focus:bg-white rounded-xl px-3 py-2.5 text-xs text-gray-900 placeholder-slate-400 focus:outline-none"
                         />
+                        <div className="flex flex-wrap gap-1 mt-1.5">
+                          {NOTES_PRESETS[quickFillLang].slice(0, 2).map((noteTxt, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => updateDraft(lead.id, { notes: noteTxt })}
+                              className="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-[10px] font-medium truncate max-w-[200px]"
+                              title={noteTxt}
+                            >
+                              + {noteTxt.slice(0, 32)}...
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </div>
 
