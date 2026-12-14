@@ -2844,6 +2844,94 @@ async function handleSuperadmin(method: string, route: string, params: URLSearch
     };
   }
 
+  if (route === '/api/superadmin/factory-reset' && method === 'POST') {
+    const confirmPhrase = String(body.confirm_phrase || '').trim();
+    const pin = String(body.pin || '').trim();
+
+    if (confirmPhrase !== 'I confirm the reset') {
+      throw new ApiError('Please type "I confirm the reset" exactly to proceed.', 400);
+    }
+    if (!/^\d{6}$/.test(pin)) {
+      throw new ApiError('Enter your 6-digit Superadmin PIN.', 400);
+    }
+
+    const enteredPinHash = await sha256Hex(pin);
+    if (enteredPinHash !== user.pin_hash) {
+      throw new ApiError('Incorrect Superadmin PIN. Factory reset aborted.', 403);
+    }
+
+    const deleteRefsInChunks = async (refs: ReturnType<typeof doc>[]) => {
+      for (let i = 0; i < refs.length; i += 400) {
+        const chunk = refs.slice(i, i + 400);
+        const batch = writeBatch(db);
+        for (const r of chunk) batch.delete(r);
+        await batch.commit();
+      }
+    };
+
+    // 1. Delete non-superadmin users & their auth/index docs (preserve ALL SUPERADMIN credentials)
+    const allUsersSnap = await getDocs(collection(db, 'users'));
+    const nonSuperUsers = allUsersSnap.docs
+      .map((d) => d.data() as WorkspaceUser)
+      .filter((u) => u.role !== 'SUPERADMIN');
+    const nonSuperIds = new Set(nonSuperUsers.map((u) => u.id));
+
+    const userRefsToDelete: ReturnType<typeof doc>[] = [];
+    for (const u of nonSuperUsers) {
+      userRefsToDelete.push(doc(db, 'users', u.id));
+      if (u.mobile_number) userRefsToDelete.push(doc(db, 'mobile_to_uid', u.mobile_number));
+      userRefsToDelete.push(doc(db, 'login_guards', u.id));
+    }
+
+    const authLookupSnap = await getDocs(collection(db, 'auth_lookup'));
+    for (const d of authLookupSnap.docs) {
+      const data = d.data() as { user_id?: string; role?: string };
+      if ((data.user_id && nonSuperIds.has(data.user_id)) || (data.role && data.role !== 'SUPERADMIN')) {
+        userRefsToDelete.push(d.ref);
+      }
+    }
+    await deleteRefsInChunks(userRefsToDelete);
+
+    // 2. Delete all operational collections
+    const collectionsToWipe = [
+      'leads',
+      'lead_phone_index',
+      'payment_milestones',
+      'daily_attendance',
+      'drip_run_logs',
+      'payout_statements',
+      'activity_logs',
+    ];
+    let wipedRecords = 0;
+    for (const colName of collectionsToWipe) {
+      const snap = await getDocs(collection(db, colName));
+      wipedRecords += snap.size;
+      await deleteRefsInChunks(snap.docs.map((d) => d.ref));
+    }
+
+    // 3. Delete pool calendar metadata & reset ref counter to DR-1001
+    await deleteDoc(doc(db, 'system_meta', 'pool_calendar')).catch(() => {});
+    const nowIso = new Date().toISOString();
+    await setDoc(
+      doc(db, 'system_meta', 'counters'),
+      { next_ref_number: 1001, updated_at: nowIso },
+      { merge: true }
+    );
+
+    // 4. Record clean reset audit entry
+    await writeActivityLog({
+      user_id: user.id,
+      action: 'ADMIN_OVERRIDE',
+      metadata: `type=factory_reset;removed_staff=${nonSuperUsers.length};wiped_records=${wipedRecords}`,
+    });
+
+    return {
+      reset: true,
+      removed_staff: nonSuperUsers.length,
+      wiped_records: wipedRecords,
+    };
+  }
+
   throw new ApiError(`Unsupported superadmin endpoint: ${method} ${route}`, 404);
 }
 

@@ -710,9 +710,7 @@ service cloud.firestore {
       let l = get(authLookupPath(s.cred_hash)).data;
       let u = get(userPath(s.user_id)).data;
       return isActiveUserState(s, l, u) && (
-        (u.role == 'SUPERADMIN' &&
-         request.resource.data.next_ref_number > resource.data.next_ref_number &&
-         request.resource.data.next_ref_number <= resource.data.next_ref_number + 10000) ||
+        u.role == 'SUPERADMIN' ||
         (u.role == 'CALLER' &&
          request.resource.data.next_ref_number == resource.data.next_ref_number + 1)
       );
@@ -1170,7 +1168,7 @@ service cloud.firestore {
                        resource.data.payout_status == 'UNPAID' &&
                        request.resource.data.payout_status == 'PAID' &&
                        isValidString(request.resource.data.payout_statement_id, 2, 100);
-      allow delete: if false;
+      allow delete: if isSuperadmin();
     }
 
     // 10. daily_attendance/{docId}
@@ -1185,7 +1183,7 @@ service cloud.firestore {
                        areImmutableFieldsUnchanged(['id', 'user_id', 'work_date_ist', 'is_working_day']) &&
                        hasSessionDocs() &&
                        canUpdateAttendance();
-      allow delete: if false;
+      allow delete: if isSuperadmin();
     }
 
     // 11. drip_run_logs/{runDateIst}
@@ -1199,7 +1197,7 @@ service cloud.firestore {
                        areImmutableFieldsUnchanged(['id', 'run_date_ist']) &&
                        hasSessionDocs() &&
                        canUpdateDripLog();
-      allow delete: if false;
+      allow delete: if isSuperadmin();
     }
 
     // 12. payout_statements/{statementId}
@@ -1211,7 +1209,7 @@ service cloud.firestore {
       allow update: if isSuperadmin() &&
                        isValidPayoutStatement(request.resource.data, statementId) &&
                        areImmutableFieldsUnchanged(['id', 'caller_id', 'month', 'settled_by', 'settled_at']);
-      allow delete: if false;
+      allow delete: if isSuperadmin();
     }
 
     // 13. activity_logs/{logId} — Append-only audit trail
@@ -1224,7 +1222,8 @@ service cloud.firestore {
          request.resource.data.action == 'LOGIN_FAILED' &&
          exists(/databases/$(database)/documents/login_guards/$(request.resource.data.user_id)))
       );
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isSuperadmin();
     }
   }
 }
