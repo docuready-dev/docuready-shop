@@ -1254,7 +1254,7 @@ async function handleCaller(method: string, route: string, params: URLSearchPara
     );
     const revealLogs = logsSnap.docs
       .map((d) => d.data() as InternalActivityLog)
-      .filter((l) => l.action === 'REVEAL_PHONE')
+      .filter((l) => l.action === 'REVEAL_PHONE' && !l.id.startsWith('log_diag_'))
       .sort((a, b) => toMs(b.timestamp) - toMs(a.timestamp));
 
     const revealsLastHour = revealLogs.filter((l) => toMs(l.timestamp) >= oneHourAgoMs).length;
