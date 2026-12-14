@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>One-Page Calling Script &amp; Field Playbook</title>
+  <title>1-Page Calling Script &amp; Field Playbook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
       font-family: 'Inter', Arial, sans-serif;
       color: #27272A;
       background: #FFFFFF;
-      font-size: 9.8pt;
+      font-size: 9.7pt;
       line-height: 1.56;
       margin: 0;
       padding: 0;
@@ -91,8 +91,16 @@
       border-bottom: 1px solid #E4E4E7;
       page-break-after: avoid;
     }
+    h3 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 13px 0 5px 0;
+      page-break-after: avoid;
+    }
     p { margin: 6px 0; color: #3F3F46; }
-    ul { margin: 5px 0 12px 0; padding-left: 18px; }
+    ul, ol { margin: 5px 0 11px 0; padding-left: 18px; }
     li { margin-bottom: 4.5px; color: #3F3F46; }
     strong { color: #18181B; font-weight: 600; }
     code {
@@ -107,24 +115,58 @@
       width: 100%;
       border-collapse: collapse;
       margin: 8px 0 14px 0;
-      font-size: 9pt;
-      page-break-inside: avoid;
+      font-size: 8.8pt;
     }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
     th {
       background: transparent;
       color: #18181B;
       text-align: left;
-      padding: 7px 9px;
+      padding: 7px 8px;
       font-weight: 600;
-      font-size: 8.4pt;
+      font-size: 8.3pt;
       border-bottom: 1.5pt solid #18181B;
+      vertical-align: bottom;
     }
     td {
-      padding: 6.5px 9px;
+      padding: 6.5px 8px;
       border-bottom: 1px solid #E4E4E7;
       text-align: left;
       vertical-align: top;
       color: #3F3F46;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-lbl {
+      display: block;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #71717A;
+    }
+    .meta-val {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #18181B;
     }
     .box {
       background: #FAFAFA;
@@ -134,15 +176,17 @@
       margin: 10px 0 12px 0;
       font-size: 9pt;
       color: #27272A;
-      white-space: pre-line;
       page-break-inside: avoid;
+    }
+    .box-line {
+      margin: 4px 0;
     }
     .sign-section {
       background: #FAFAFA;
       border-top: 1.5pt solid #18181B;
       border-bottom: 1px solid #D4D4D8;
       padding: 13px 16px;
-      margin-top: 10px;
+      margin-top: 12px;
       page-break-inside: avoid;
     }
     .payout-row {
@@ -176,95 +220,7 @@
       color: #52525B;
       margin-top: 2px;
     }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      background: #FAFAFA;
-      border: 1px solid #E4E4E7;
-      padding: 9px 12px;
-      margin: 10px 0 16px 0;
-      page-break-inside: avoid;
-    }
-    .meta-lbl {
-      display: block;
-      font-size: 7.2pt;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #71717A;
-    }
-    .meta-val {
-      font-size: 8.8pt;
-      font-weight: 600;
-      color: #18181B;
-    }
-    .pillar-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 16px 0 6px 0;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #E4E4E7;
-      page-break-after: avoid;
-    }
-    .pillar-head h2 {
-      margin: 0;
-      padding: 0;
-      border: none;
-    }
-    .pillar-code {
-      font-family: 'Consolas', monospace;
-      font-size: 7.6pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 6px;
-      border-radius: 3px;
-    }
-    .variant-name {
-      display: block;
-      font-weight: 600;
-      color: #18181B;
-      font-size: 9pt;
-    }
-    .variant-code {
-      display: inline-block;
-      margin-top: 2px;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 4px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .anchor-price {
-      font-weight: 600;
-      color: #18181B;
-      white-space: nowrap;
-    }
-    .route-pill {
-      display: inline-block;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      font-weight: 600;
-      padding: 2px 5px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .route-std {
-      background: #F4F4F5;
-      color: #27272A;
-      border: 1px solid #D4D4D8;
-    }
-    .route-ht {
-      background: #18181B;
-      color: #FFFFFF;
-    }
-    .route-cond {
-      background: #FAFAFA;
-      color: #18181B;
-      border: 1px dashed #71717A;
-    }
+    .num { font-weight: 600; color: #18181B; white-space: nowrap; }
     .doc-footer {
       margin-top: 24px;
       padding-top: 9px;
@@ -297,13 +253,48 @@
         <div>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</div>
       </div>
     </header>
-    <div class="doc-tag">DocuReady Dev • Document 3 of 6</div>
-    <h1>One-Page Calling Script &amp; Field Playbook</h1>
-    <p class="subtitle">High-Conversion Cold Call Opener, Discovery Questions, Objection Handlers &amp; Mockup Close</p>
-    <h2>1. The 15-Second Pattern-Interrupt Opener</h2><div class="box">English / Hinglish Opener (Speak Calmly, Not Like a Telemarketer) "Hi [Owner Name], this is [Your Name] calling from DocuReady Dev in Mumbai. I was just looking at [Business Name] on Google/Instagram—I noticed [specific gap: e.g., you don't have a direct booking website / your brand identity looks dated compared to your store]. I'm not calling to sell you anything today—I just wanted to ask if I can send over a quick custom mockup idea on WhatsApp showing how we can upgrade that for you?"</div><h2>2. 30-Second Pain Discovery (Pick 1–2 Questions)</h2><ul><li><strong>For Local Shops / Clinics / Salons:</strong> "Right now, when someone searches for [Category] in [Area], are they booking directly with you or losing out to competitors who have an instant website or WhatsApp catalog?"</li><li><strong>For Growing Brands / Manufacturers:</strong> "Are you currently relying only on referrals and Instagram DMs, or do you have a structured brand kit and B2B showcase site to convert larger inquiries?"</li><li><strong>For Operations / Coaching / Custom Workflows:</strong> "Are you still managing orders, bookings, or student/client tracking manually on WhatsApp and Excel, or looking for a lightweight mobile/web app?"</li></ul><h2>3. Rapid Objection Handlers</h2><table><tr><th>Prospect Objection</th><th>Calm, Peer-Level Response</th></tr><tr><td>"Send me your details / portfolio on WhatsApp."</td><td>"Sure, I'll message you right now—instead of sending generic links you won't have time to open, tell me one thing: would you prefer to see a clean website layout or a brand refresh mockup first?"</td></tr><tr><td>"We already have a website / designer."</td><td>"That's great—most of our best clients already had a basic site that wasn't bringing leads or mobile speed. Let me share a 1-screen redesign concept on WhatsApp; if you don't love it, zero obligation."</td></tr><tr><td>"What is the cost? / Too expensive."</td><td>"Our starter builds begin around ₹6,000 for brand identity and ₹18,000 for web infrastructure, depending on exact pages. Let's first show you a free visual direction on WhatsApp so you can see the quality before discussing numbers."</td></tr><tr><td>"Call me later / Busy right now."</td><td>"Completely understood, [Name]. Should I drop a quick 2-line WhatsApp note now and check in tomorrow at 11:30 AM or 4:00 PM?"</td></tr></table><h2>4. The Mockup-First Close (Mandatory Before Handoff)</h2><ul><li><strong>Confirm Acceptance:</strong> Get explicit agreement: "Great, I'll have our design/tech desk share a tailored mockup direction on WhatsApp."</li><li><strong>Capture Direction:</strong> Ask: "Any specific colors, reference style, or key feature you definitely want included in that preview?"</li><li><strong>Lock Review Window:</strong> Ask: "When is the best time today or tomorrow for you to glance at WhatsApp and share feedback?"</li></ul>
+    <div class="doc-tag">DocuReady Dev • Document 03 of 06</div>
+    <h1>1-Page Calling Script &amp; Field Playbook</h1>
+    <p class="subtitle">3 Golden Rules, English &amp; Hinglish Calling Scripts, Objection Pivots &amp; CRM Discipline</p>
+    
+    <h2>1. THE 3 GOLDEN RULES BEFORE EVERY DIAL</h2>
+    <ul>
+      <li><strong>Batch Your Pre-Call Checks:</strong> Before dialing, check 10 businesses at once on Google, Instagram, or their website. Spot one real observation (no website, slow mobile page, scattered branding, or manual WhatsApp booking) so you never sound like a blind spammer.</li>
+      <li><strong>Compliment First, Never Criticize:</strong> Never tell an owner "Your website looks old" or "Your logo is weak." Always praise what they have built first, then frame our work as the next step to match their reputation online.</li>
+      <li><strong>Keep It Conversational &amp; Focused:</strong> Do not rush or watch a clock if the prospect wants to talk. Your goal on the first call is to have a genuine, unhurried conversation, understand their need, and earn permission to share a tailored mockup direction on WhatsApp or schedule a discovery call with the founder.</li>
+    </ul>
+
+    <h2>2. CORE CALLING SCRIPT (ENGLISH)</h2>
+    <div class="box">
+      <div class="box-line"><strong>Opener:</strong> "Hi (Owner Name / Sir / Ma'am), good (morning / afternoon)! This is (Your Name) calling from DocuReady Dev. I hope I'm not catching you at a bad time, do you have a quick moment to chat?"</div>
+      <div class="box-line"><strong>Compliment + Specific Observation:</strong> "I was just looking at (Business Name) on (Google / Instagram), and your (reviews / product range / customer setup) look really strong. I noticed (specific gap: e.g., you don't have a dedicated website yet / your current site isn't mobile-friendly / your booking flow is still manual on WhatsApp)."</div>
+      <div class="box-line"><strong>Value Hook + Soft Ask:</strong> "We're a design and software studio helping growing businesses turn that online traffic into direct inquiries through clean brand design, fast websites, and custom apps. Would you be open to me having our team share a tailored mockup direction for your (website / brand / app) on WhatsApp so you can take a look whenever it suits you?"</div>
+    </div>
+
+    <h2>3. CORE CALLING SCRIPT (HINDI / HINGLISH)</h2>
+    <div class="box">
+      <div class="box-line"><strong>Opener:</strong> "Namaste (Owner Name / Sir / Ma'am), main (Your Name) bol raha/rahi hoon DocuReady Dev se. Umeed hai main aapko galat waqt par disturb nahi kar raha/rahi hoon, kya aapke paas abhi thoda samay hai baat karne ke liye?"</div>
+      <div class="box-line"><strong>Compliment + Specific Observation:</strong> "Abhi main (Business Name) ka (Google profile / Instagram / website) dekh raha/rahi tha, aapka kaam aur customer feedback kaafi impressive hai. Bas ek cheez notice ki ki (specific gap: abhi aapki dedicated website live nahi hai / mobile par site thodi slow khulti hai / branding aur visual look ko thoda aur premium banaya ja sakta hai)."</div>
+      <div class="box-line"><strong>Value Hook + Soft Ask:</strong> "Hum log graphic design, modern websites aur custom mobile apps banate hain jo businesses ko zyada direct inquiries laane mein help karte hain. Kya aap chahenge ki main aapka reference code note karoon aur humari team aapke (website / brand / app) ke liye ek chhota mockup direction WhatsApp par ready kare, taaki aap apne aaram ke hisaab se dekh sakein?"</div>
+    </div>
+
+    <h2>4. TWO-LINE OBJECTION PIVOTS (STAY CALM &amp; CONVERSATIONAL)</h2>
+    <ul>
+      <li><strong>"I'm busy right now."</strong> &rarr; "Totally understand, (Sir / Ma'am). Would (later this afternoon / tomorrow morning) work better for a quick chat, or should I just note your reference and share a quick mockup direction on WhatsApp so you have it handy?"</li>
+      <li><strong>"Just send the details on WhatsApp."</strong> &rarr; "Happy to! Just so we prepare the most relevant mockup direction instead of a generic brochure, are you mainly looking at upgrading your website, brand design, or a custom app right now?"</li>
+      <li><strong>"We already have a designer / developer."</strong> &rarr; "That's great to hear, it means you already value your digital presence. Many of our clients keep us as a reliable backup team for faster turnarounds or specialized web and app upgrades. Mind if we drop a quick intro on WhatsApp just so you have us handy for future projects?"</li>
+      <li><strong>"What are your charges / prices?"</strong> &rarr; "It depends completely on the exact features and pages you need, (Sir / Ma'am). Our founder works out custom quotes personally after understanding your goals. Let me note your reference code and share a tailored mockup direction on WhatsApp first so you can see our approach."</li>
+    </ul>
+
+    <h2>5. POST-CALL CRM &amp; HANDOFF DISCIPLINE</h2>
+    <ul>
+      <li><strong>Mandatory 1-Line Note Rule:</strong> Immediately after wrapping up the call, update the lead status in <code>docuready.space/workspace</code> and write one concrete line (e.g., "Spoke to owner Rajesh; wants e-commerce site in 2 weeks; agreed to WA mockup").</li>
+      <li><strong>Anti-Spoofing Reminder:</strong> Whenever routing an interested lead, share their <code>DR-XXXX</code> reference code and remind them: "Please reply only to DocuReady Dev's official verified WhatsApp thread."</li>
+    </ul>
+  
     <footer class="doc-footer">
       <div class="ft-row">
-        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Mumbai, India</span>
+        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Graphic Design | Web Design | Mobile App Development</span>
         <span>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</span>
       </div>
       <div class="ft-notice">

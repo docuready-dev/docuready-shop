@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Mockup-First Pitch Funnel &amp; Handoff Protocol (Hinglish)</title>
+  <title>Mockup-First Pitch &amp; Funnel Playbook (Hinglish)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
       font-family: 'Inter', Arial, sans-serif;
       color: #27272A;
       background: #FFFFFF;
-      font-size: 9.8pt;
+      font-size: 9.7pt;
       line-height: 1.56;
       margin: 0;
       padding: 0;
@@ -91,8 +91,16 @@
       border-bottom: 1px solid #E4E4E7;
       page-break-after: avoid;
     }
+    h3 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 13px 0 5px 0;
+      page-break-after: avoid;
+    }
     p { margin: 6px 0; color: #3F3F46; }
-    ul { margin: 5px 0 12px 0; padding-left: 18px; }
+    ul, ol { margin: 5px 0 11px 0; padding-left: 18px; }
     li { margin-bottom: 4.5px; color: #3F3F46; }
     strong { color: #18181B; font-weight: 600; }
     code {
@@ -107,24 +115,58 @@
       width: 100%;
       border-collapse: collapse;
       margin: 8px 0 14px 0;
-      font-size: 9pt;
-      page-break-inside: avoid;
+      font-size: 8.8pt;
     }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
     th {
       background: transparent;
       color: #18181B;
       text-align: left;
-      padding: 7px 9px;
+      padding: 7px 8px;
       font-weight: 600;
-      font-size: 8.4pt;
+      font-size: 8.3pt;
       border-bottom: 1.5pt solid #18181B;
+      vertical-align: bottom;
     }
     td {
-      padding: 6.5px 9px;
+      padding: 6.5px 8px;
       border-bottom: 1px solid #E4E4E7;
       text-align: left;
       vertical-align: top;
       color: #3F3F46;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-lbl {
+      display: block;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #71717A;
+    }
+    .meta-val {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #18181B;
     }
     .box {
       background: #FAFAFA;
@@ -134,15 +176,17 @@
       margin: 10px 0 12px 0;
       font-size: 9pt;
       color: #27272A;
-      white-space: pre-line;
       page-break-inside: avoid;
+    }
+    .box-line {
+      margin: 4px 0;
     }
     .sign-section {
       background: #FAFAFA;
       border-top: 1.5pt solid #18181B;
       border-bottom: 1px solid #D4D4D8;
       padding: 13px 16px;
-      margin-top: 10px;
+      margin-top: 12px;
       page-break-inside: avoid;
     }
     .payout-row {
@@ -176,95 +220,7 @@
       color: #52525B;
       margin-top: 2px;
     }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      background: #FAFAFA;
-      border: 1px solid #E4E4E7;
-      padding: 9px 12px;
-      margin: 10px 0 16px 0;
-      page-break-inside: avoid;
-    }
-    .meta-lbl {
-      display: block;
-      font-size: 7.2pt;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #71717A;
-    }
-    .meta-val {
-      font-size: 8.8pt;
-      font-weight: 600;
-      color: #18181B;
-    }
-    .pillar-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 16px 0 6px 0;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #E4E4E7;
-      page-break-after: avoid;
-    }
-    .pillar-head h2 {
-      margin: 0;
-      padding: 0;
-      border: none;
-    }
-    .pillar-code {
-      font-family: 'Consolas', monospace;
-      font-size: 7.6pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 6px;
-      border-radius: 3px;
-    }
-    .variant-name {
-      display: block;
-      font-weight: 600;
-      color: #18181B;
-      font-size: 9pt;
-    }
-    .variant-code {
-      display: inline-block;
-      margin-top: 2px;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 4px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .anchor-price {
-      font-weight: 600;
-      color: #18181B;
-      white-space: nowrap;
-    }
-    .route-pill {
-      display: inline-block;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      font-weight: 600;
-      padding: 2px 5px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .route-std {
-      background: #F4F4F5;
-      color: #27272A;
-      border: 1px solid #D4D4D8;
-    }
-    .route-ht {
-      background: #18181B;
-      color: #FFFFFF;
-    }
-    .route-cond {
-      background: #FAFAFA;
-      color: #18181B;
-      border: 1px dashed #71717A;
-    }
+    .num { font-weight: 600; color: #18181B; white-space: nowrap; }
     .doc-footer {
       margin-top: 24px;
       padding-top: 9px;
@@ -297,36 +253,54 @@
         <div>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</div>
       </div>
     </header>
-    <div class="doc-tag">DocuReady Dev • Document 5 of 6 (Hinglish)</div>
-    <h1>Mockup-First Pitch Funnel &amp; Handoff Protocol (Hinglish)</h1>
-    <p class="subtitle">DR-XXXX Tagging, Mandatory Handoff Fields, WhatsApp Templates aur 3-Way Escalation</p>
+    <div class="doc-tag">DocuReady Dev • Document 05 of 06 (Hinglish)</div>
+    <h1>Mockup-First Pitch &amp; Funnel Playbook (Hinglish)</h1>
+    <p class="subtitle">Mockup-First Kyun, 4-Step Scenario Funnel aur WhatsApp Follow-Up Templates</p>
     
-    <h2>1. Mockup-First Kyun? (Zero-Portfolio-Link Policy)</h2>
+    <h2>1. HUM CASE STUDY DUMPS KI JAGAH MOCKUPS KYUN USE KARTE HAIN</h2>
     <ul>
-      <li><strong>Unsolicited Portfolio Links Mana Hain:</strong> BDEs ko cold outreach ke time kabhi bhi external portfolio links (jaise drdypfolio.online) paste nahi karne hain jab tak founder khud na bole.</li>
-      <li><strong>Pehle Tailored Value Dikhayein:</strong> Jab client ko unke khud ke business naam aur industry ke hisaab se ek custom visual ya screen direction dikhti hai, toh woh fast respond karte hain.</li>
+      <li>Prospects aksar purane kaam ko compare karne, purane designs par doubt karne, ya apna khud ka upgrade imagine karne ke bajay unrelated projects par sawal poochne mein atak jate hain.</li>
+      <li><strong>Humara approach baat ko palat deta hai:</strong> study, judge, ya breakdown karne ke liye purani case studies ya portfolio links mat bhejein.</li>
+      <li>Iske bajay, prospect kya chahta hai yeh qualify karein aur unhe pitch ki gayi exact service (brand identity, website/portal, ya app/tool) ke liye ek focused mockup direction accept karne ke liye guide karein.</li>
+      <li>Founder ka personal portfolio aur studio showcase strictly private/internal rakhein jab tak founder khud explicitly na bolein. Mockup pitch ko derail karne ke liye kabhi bhi external portfolio links share na karein.</li>
     </ul>
-    <h2>2. /workspace/dialer Mein Mandatory 4-Point Handoff Checklist</h2>
-    <p>'Route to Founder' click karne se pehle workspace yeh 4 cheezein check karta hai:</p>
+
+    <h2>2. THE 4-STEP MOCKUP FUNNEL (SCENARIO GUIDE)</h2>
+
+    <h3>Scenario A: Local Retail / Clinic Jinki Website Nahi Hai Ya Presence Outdated Hai</h3>
     <ul>
-      <li><strong>1. Pillar &amp; Exact Variant:</strong> Primary pillar aur 10 mein se 1 exact variant select karein (jaise WEB_INFRASTRUCTURE -&gt; DIGITAL_NEXUS_CORE).</li>
-      <li><strong>2. Mockup Agreement Confirmed:</strong> 'Prospect agreed to review mockup on WhatsApp' checkbox tick karein (mockup_agreed = true).</li>
-      <li><strong>3. Visual / Functional Direction:</strong> 1–2 lines mein likhein ki client ko kaunsi style, colors, ya main screens chahiye.</li>
-      <li><strong>4. Agreed Review Window:</strong> Likhein ki client WhatsApp kab check karega (jaise 'Today 6:00 PM' ya 'Tomorrow 11:00 AM').</li>
+      <li><strong>Step 1 (Ek Real Gap Spot Karein):</strong> Dial karne se pehle aap ek aas-paas ke clinic ya retail shop ko check karte hain aur dekhte hain ki unke paas sirf ek basic listing ya outdated page hai jahan visitors ke liye offerings dekhna ya contact karna aasaan nahi hai.</li>
+      <li><strong>Step 2 (Purani History Nahi, Fit Pitch Karein):</strong> Purane projects dikhane ke bajay, aap ek clean web build ko is tarah frame karte hain ki local buyers ya patients ko saaf jaankari mile aur woh aasaani se action le sakein.</li>
+      <li><strong>Step 3 (Mockup Acceptance Poochein):</strong> Aap WhatsApp par unke khud ke business layout ke liye ek tailored mockup direction propose karte hain taaki woh dekh sakein ki unka brand practice mein kaisa dikhta hai.</li>
+      <li><strong>Step 4 (Workspace Mein Cleanly Log &amp; Route Karein):</strong> Aap <code>docuready.space/workspace</code> mein <code>DR-XXXX</code> code, service pitched, observed gap, aur mockup consent record karte hain, lead ko sahi se route karte hain, aur unhe yaad dilate hain ki sirf DocuReady Dev ke official verified WhatsApp thread par hi reply karein.</li>
     </ul>
-    <h2>3. Standard vs. High-Ticket Routing Rules</h2>
-    <table>
-      <tr><th>Route Status</th><th>Kab Use Karein</th><th>Kya Hota Hai</th></tr>
-      <tr><td>INTERESTED_WA</td><td>₹40,000 se kam ke standard builds (Vectorial Mark, System Identity Matrix, Digital Nexus Core, standard Mobile Utility).</td><td>DR-XXXX code generate hota hai aur 1-click Founder Brief + WhatsApp confirmation message milta hai.</td></tr>
-      <tr><td>HIGH_TICKET_GROUP</td><td>Enterprise Grid (₹45k–80k), Synapse B2B Suite (₹85k–1.6L+), Core Android Runtime, Full-Stack App, ya koi bhi ₹40,000+ scope.</td><td>Founder ko priority alert jata hai aur 3-way WhatsApp group intro script milti hai jisse founder seedhe chat mein aa sakein.</td></tr>
-    </table>
-    <h2>4. Official WhatsApp Handoff Templates (Dialer Se Copy Karein)</h2>
-    <div class="box"><strong>Template A: Standard Mockup-First WhatsApp Follow-Up (INTERESTED_WA)</strong><br/>"Hi [Contact Person], aapse baat karke accha laga! Jaisa baat hui, maine humare design &amp; tech desk par aapki request log kar di hai (Ref: *[DR-XXXX]*) taaki *[Business Name]* ke liye ek tailored *[Service Variant]* mockup direction ready ho sake. Please note: Humari official team sirf verified DocuReady Dev desk thread se hi *[DR-XXXX]* reference ke saath *[Review Window]* se pehle reach out karegi. Speak soon!"</div>
-    <div class="box"><strong>Template B: High-Ticket 3-Way Group Intro (HIGH_TICKET_GROUP)</strong><br/>"Hi [Contact Person], Ashley (Founder &amp; Lead Architect, DocuReady Dev) ke saath yeh dedicated project thread bana raha hoon Ref: *[DR-XXXX]* ke under. *[Business Name]* ke liye short summary: • Scope: *[Service Variant]* • Direction: *[Mockup Direction]* • Review Window: *[Review Window]*. Ashley yahin initial architecture aur mockup roadmap share karenge."</div>
+
+    <h3>Scenario B: Growing Business Ya Supplier Jiska Brand Look Bikhra Hua Hai</h3>
+    <ul>
+      <li><strong>Step 1 (Ek Real Gap Spot Karein):</strong> Kisi growing supplier ya local brand par pre-call check ke dauran, aap dekhte hain ki unke profiles, social posts, ya business paperwork par mismatched visuals hain.</li>
+      <li><strong>Step 2 (Purani History Nahi, Fit Pitch Karein):</strong> Purane work samples ke bajay unke business par focus rakhte hue, aap ek unified brand identity ya matching collateral system ko is baat se jodte hain ki serious buyers credibility kaise judge karte hain.</li>
+      <li><strong>Step 3 (Mockup Acceptance Poochein):</strong> Aap poochte hain ki kya woh WhatsApp par ek focused mockup direction dekhna chahenge jo dikhaye ki unke naam aur offerings par ek cohesive visual look kaisa lagega.</li>
+      <li><strong>Step 4 (Workspace Mein Cleanly Log &amp; Route Karein):</strong> Aap <code>docuready.space/workspace</code> mein <code>DR-XXXX</code> code aur mockup approval ke saath lead log karte hain, use sahi queue mein route karte hain, aur verified WhatsApp reply reminder share karte hain.</li>
+    </ul>
+
+    <h3>Scenario C: Operations-Heavy Business Jo Workflows Manually Handle Kar Raha Hai</h3>
+    <ul>
+      <li><strong>Step 1 (Ek Real Gap Spot Karein):</strong> Aap ek aisa business dekhte hain jo orders, bookings, inquiries, ya field updates ko bikhre hue manual steps ya spreadsheets se manage kar raha hai.</li>
+      <li><strong>Step 2 (Purani History Nahi, Fit Pitch Karein):</strong> Unrelated purane builds mein bhatke bina, aap is par focus karte hain ki kaise ek dedicated app ya web tool daily tracking ko aasaan bana sakta hai aur time bacha sakta hai.</li>
+      <li><strong>Step 3 (Mockup Acceptance Poochein):</strong> Aap unhe WhatsApp par unke operation ki main screens ya flow ka ek tailored mockup direction dekhne ke liye haan bolne ko kehte hain.</li>
+      <li><strong>Step 4 (Workspace Mein Cleanly Log &amp; Route Karein):</strong> Aap <code>docuready.space/workspace</code> mein <code>DR-XXXX</code> code, scope notes, aur mockup consent enter karte hain, lead ko sahi workflow (zaroorat padne par high-ticket routing samet) mein route karte hain, aur official WhatsApp reply reminder dete hain.</li>
+    </ul>
+
+    <h2>3. MOCKUP BRIEF CAPTURE CHECKLIST AUR WHATSAPP FOLLOW-UP TEMPLATES</h2>
+    <ul>
+      <li><strong>Route Karne Se Pehle Capture Karein:</strong> (1) Service &amp; Variant pitched, (2) Visual / Functional Direction (style, vibe, ya sabse zaroori key screen/section), aur (3) Next Step Timing (woh WhatsApp par mockup kab review kar sakte hain).</li>
+      <li><strong>English Follow-Up:</strong> "Hi (Name), great speaking with you! Your reference code is (DR-XXXX). We have noted your interest in a (service / variant) mockup for (Business Name). Please reply only to DocuReady Dev's official verified WhatsApp thread so we can share your next steps smoothly."</li>
+      <li><strong>Hinglish Follow-Up:</strong> "Namaste (Name), aapse baat karke accha laga! Aapka reference code (DR-XXXX) hai. Humne (Business Name) ke (service / variant) mockup ke liye aapki preference note kar li hai. Kripya sirf DocuReady Dev ke official verified WhatsApp thread par hi reply karein taaki aage ka process smooth rahe."</li>
+    </ul>
   
     <footer class="doc-footer">
       <div class="ft-row">
-        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Mumbai, India</span>
+        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Graphic Design | Web Design | Mobile App Development</span>
         <span>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</span>
       </div>
       <div class="ft-notice">

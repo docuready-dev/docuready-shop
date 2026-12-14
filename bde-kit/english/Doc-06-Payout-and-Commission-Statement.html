@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Monthly Payout &amp; Commission Statement Template</title>
+  <title>Payout &amp; Commission Statement Template (Sample View)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
       font-family: 'Inter', Arial, sans-serif;
       color: #27272A;
       background: #FFFFFF;
-      font-size: 9.8pt;
+      font-size: 9.7pt;
       line-height: 1.56;
       margin: 0;
       padding: 0;
@@ -91,8 +91,16 @@
       border-bottom: 1px solid #E4E4E7;
       page-break-after: avoid;
     }
+    h3 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 13px 0 5px 0;
+      page-break-after: avoid;
+    }
     p { margin: 6px 0; color: #3F3F46; }
-    ul { margin: 5px 0 12px 0; padding-left: 18px; }
+    ul, ol { margin: 5px 0 11px 0; padding-left: 18px; }
     li { margin-bottom: 4.5px; color: #3F3F46; }
     strong { color: #18181B; font-weight: 600; }
     code {
@@ -107,24 +115,58 @@
       width: 100%;
       border-collapse: collapse;
       margin: 8px 0 14px 0;
-      font-size: 9pt;
-      page-break-inside: avoid;
+      font-size: 8.8pt;
     }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
     th {
       background: transparent;
       color: #18181B;
       text-align: left;
-      padding: 7px 9px;
+      padding: 7px 8px;
       font-weight: 600;
-      font-size: 8.4pt;
+      font-size: 8.3pt;
       border-bottom: 1.5pt solid #18181B;
+      vertical-align: bottom;
     }
     td {
-      padding: 6.5px 9px;
+      padding: 6.5px 8px;
       border-bottom: 1px solid #E4E4E7;
       text-align: left;
       vertical-align: top;
       color: #3F3F46;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      padding: 9px 12px;
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    .meta-lbl {
+      display: block;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #71717A;
+    }
+    .meta-val {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #18181B;
     }
     .box {
       background: #FAFAFA;
@@ -134,15 +176,17 @@
       margin: 10px 0 12px 0;
       font-size: 9pt;
       color: #27272A;
-      white-space: pre-line;
       page-break-inside: avoid;
+    }
+    .box-line {
+      margin: 4px 0;
     }
     .sign-section {
       background: #FAFAFA;
       border-top: 1.5pt solid #18181B;
       border-bottom: 1px solid #D4D4D8;
       padding: 13px 16px;
-      margin-top: 10px;
+      margin-top: 12px;
       page-break-inside: avoid;
     }
     .payout-row {
@@ -176,95 +220,7 @@
       color: #52525B;
       margin-top: 2px;
     }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      background: #FAFAFA;
-      border: 1px solid #E4E4E7;
-      padding: 9px 12px;
-      margin: 10px 0 16px 0;
-      page-break-inside: avoid;
-    }
-    .meta-lbl {
-      display: block;
-      font-size: 7.2pt;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #71717A;
-    }
-    .meta-val {
-      font-size: 8.8pt;
-      font-weight: 600;
-      color: #18181B;
-    }
-    .pillar-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 16px 0 6px 0;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #E4E4E7;
-      page-break-after: avoid;
-    }
-    .pillar-head h2 {
-      margin: 0;
-      padding: 0;
-      border: none;
-    }
-    .pillar-code {
-      font-family: 'Consolas', monospace;
-      font-size: 7.6pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 6px;
-      border-radius: 3px;
-    }
-    .variant-name {
-      display: block;
-      font-weight: 600;
-      color: #18181B;
-      font-size: 9pt;
-    }
-    .variant-code {
-      display: inline-block;
-      margin-top: 2px;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      color: #52525B;
-      background: #F4F4F5;
-      padding: 1px 4px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .anchor-price {
-      font-weight: 600;
-      color: #18181B;
-      white-space: nowrap;
-    }
-    .route-pill {
-      display: inline-block;
-      font-family: 'Consolas', monospace;
-      font-size: 7.1pt;
-      font-weight: 600;
-      padding: 2px 5px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-    .route-std {
-      background: #F4F4F5;
-      color: #27272A;
-      border: 1px solid #D4D4D8;
-    }
-    .route-ht {
-      background: #18181B;
-      color: #FFFFFF;
-    }
-    .route-cond {
-      background: #FAFAFA;
-      color: #18181B;
-      border: 1px dashed #71717A;
-    }
+    .num { font-weight: 600; color: #18181B; white-space: nowrap; }
     .doc-footer {
       margin-top: 24px;
       padding-top: 9px;
@@ -297,13 +253,186 @@
         <div>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</div>
       </div>
     </header>
-    <div class="doc-tag">DocuReady Dev • Document 6 of 6</div>
-    <h1>Monthly Payout &amp; Commission Statement Template</h1>
-    <p class="subtitle">Automated Attendance, Dial Average, Base Salary Slab &amp; Milestone Commission Ledger</p>
-    <h2>1. BDE &amp; Statement Metadata</h2><table><tr><th>Field</th><th>Record Value</th><th>Field</th><th>Record Value</th></tr><tr><td>BDE Name</td><td>[Full Name]</td><td>Statement Period</td><td>[Month Year, e.g., Dec 2026]</td></tr><tr><td>Registered Mobile</td><td>+91 [10-Digit Number]</td><td>Payout Cycle</td><td>[WEEKLY (Sat) / MONTHLY (5th)]</td></tr><tr><td>Working Days in Month</td><td>[e.g., 24 Days]</td><td>Payout Destination</td><td>[Masked UPI / Bank A/C]</td></tr><tr><td>Spot-Check Audit Status</td><td>[PASSED / ADJUSTED]</td><td>Statement ID</td><td>STMT-[YYYYMM]-[BDE_ID]</td></tr></table><h2>2. Activity &amp; Base Salary Qualification Summary</h2><table><tr><th>Performance Metric</th><th>Actual Recorded</th><th>Target Benchmark</th><th>Qualification Status</th></tr><tr><td>Working-Day Attendance</td><td>[e.g., 23 / 24 Days (95.8%)]</td><td>85% / 90% / 92% / 95%</td><td>[Tier Qualified]</td></tr><tr><td>Average Daily Dials</td><td>[e.g., 42.5 dials / day]</td><td>30 / 35 / 40 dials / day</td><td>[Benchmark Met]</td></tr><tr><td>Verified Handoffs (Net of Audit)</td><td>[e.g., 36 verified handoffs]</td><td>15 / 25 / 30 / 35 handoffs</td><td>[Tier Qualified]</td></tr><tr><td>Earned Monthly Base Salary</td><td>₹[5,000 / 6,500 / 8,000 / 10,000]</td><td>Slab-Based Base Pay</td><td>APPROVED</td></tr></table><h2>3. Cleared Milestone Commission Ledger (20% on Deals &gt;= ₹3,000)</h2><table><tr><th>Ref Code</th><th>Client / Business</th><th>Deal Value</th><th>Milestone Stage</th><th>Cleared Amt</th><th>20% Comm.</th><th>Status</th></tr><tr><td>DR-1012</td><td>Apex Dental Clinic</td><td>₹22,000</td><td>KICKOFF_50</td><td>₹11,000</td><td>₹2,200</td><td>CLEARED</td></tr><tr><td>DR-1018</td><td>Vanguard Logistics</td><td>₹48,000</td><td>KICKOFF_50</td><td>₹24,000</td><td>₹4,800</td><td>CLEARED</td></tr><tr><td>DR-1024</td><td>Studio K Interiors</td><td>₹12,000</td><td>FULL_100</td><td>₹12,000</td><td>₹2,400</td><td>CLEARED</td></tr><tr><td>DR-1029</td><td>Quick Logo Fix</td><td>₹2,500</td><td>FULL_100 (&lt;₹3k Floor)</td><td>₹2,500</td><td>₹0</td><td>INELIGIBLE</td></tr><tr><td>TOTAL</td><td>Gross Cleared Commission</td><td>—</td><td>—</td><td>₹49,500</td><td>₹9,400</td><td>—</td></tr></table><h2>4. Pending Pipeline Commissions (Uncollected Delivery Balances)</h2><table><tr><th>Ref Code</th><th>Client / Business</th><th>Total Deal</th><th>Pending Milestone</th><th>Balance Due</th><th>Est. 20% Comm.</th></tr><tr><td>DR-1012</td><td>Apex Dental Clinic</td><td>₹22,000</td><td>DELIVERY_50 (Upon Handover)</td><td>₹11,000</td><td>₹2,200 (Pending)</td></tr><tr><td>DR-1018</td><td>Vanguard Logistics</td><td>₹48,000</td><td>DELIVERY_50 (Upon Handover)</td><td>₹24,000</td><td>₹4,800 (Pending)</td></tr></table><h2>5. Final Net Settlement Calculation</h2><table><tr><th>Settlement Component</th><th>Amount (INR)</th><th>Notes</th></tr><tr><td>A. Earned Monthly Base Salary</td><td>₹[10,000]</td><td>Based on verified attendance, dial average &amp; handoff tier</td></tr><tr><td>B. Gross Cleared Commissions (20%)</td><td>₹[9,400]</td><td>Sum of all cleared milestones on deals &gt;= ₹3,000</td></tr><tr><td>C. Less: Refund / Cancellation Clawbacks</td><td>- ₹[0]</td><td>Adjustments for any refunded kickoff milestones</td></tr><tr><td>D. Less: Weekly Saturday Payouts Already Settled</td><td>- ₹[4,800]</td><td>Applicable if BDE is on the Weekly Saturday payout cycle</td></tr><tr><td>NET PAYABLE AMOUNT (A + B - C - D)</td><td>₹[14,600]</td><td>Disbursed via NEFT / UPI on the 5th of the month</td></tr></table><div class="box">Verification &amp; Sign-Off Generated by DocuReady Dev Internal Workspace (/workspace/admin)  •  UTR Ref: ____________________ Approved by Founder (Ashley Ajoy Ghose): ________________________   Date: ___________________</div>
+    <div class="doc-tag">DocuReady Dev • Document 06 of 06</div>
+    <h1>Payout &amp; Commission Statement Template (Sample View)</h1>
+    <p class="subtitle">Statement Header, Base Salary Evaluation, 20% Ledger, Pipeline Tracker &amp; Rs. 10k/Day Showcase</p>
+    
+    <h2>1. STATEMENT HEADER &amp; PAYOUT CYCLE DETAILS</h2>
+    <div class="meta-grid">
+      <div><span class="meta-lbl">Statement ID</span><span class="meta-val">PAY-YYYY-MM-001</span></div>
+      <div><span class="meta-lbl">Issue Date</span><span class="meta-val">DD / MM / YYYY</span></div>
+      <div><span class="meta-lbl">Executive Name</span><span class="meta-val">__________________</span></div>
+      <div><span class="meta-lbl">Workspace ID</span><span class="meta-val">+91 ______________</span></div>
+    </div>
+    <div class="meta-grid">
+      <div><span class="meta-lbl">Commission Cycle</span><span class="meta-val">Weekly (Saturday) / Monthly (5th)</span></div>
+      <div><span class="meta-lbl">Settlement Period</span><span class="meta-val">DD/MM/YYYY to DD/MM/YYYY</span></div>
+      <div><span class="meta-lbl">Bank / UPI Ref</span><span class="meta-val">__________________</span></div>
+      <div><span class="meta-lbl">Transfer UTR No.</span><span class="meta-val">__________________</span></div>
+    </div>
+
+    <h2>2. MONTHLY BASE SALARY EVALUATION (APPLICABLE ON MONTHLY CYCLE / 5TH OF MONTH)</h2>
+    <p><em>Note: For Weekly Commission Statements issued on Saturdays, Section 2 displays "Settled on Monthly Cycle (5th)" and Rs. 0 so base pay is never double-counted.</em></p>
+    <ul>
+      <li><strong>Scheduled Working Days:</strong> 24 Days &nbsp;|&nbsp; <strong>Days Active:</strong> 23 Days (95.8% Attendance) &nbsp;|&nbsp; <strong>Avg Daily Dials:</strong> 40 Dials/Day</li>
+      <li><strong>Verified Qualified Handoffs:</strong> 27 Leads (Confirmed genuine interest; invalid/unresponsive numbers excluded) &nbsp;|&nbsp; <strong>Spot-Check Status:</strong> Passed / Zero Flags</li>
+      <li><strong>Slabs:</strong> Tier 1 (Rs. 5,000: 85%+ att., &lt;15 handoffs) &bull; Tier 2 (Rs. 6,500: 90%+ att., 15 to 24) &bull; Tier 3 (Rs. 8,000: 95%+ att., 40 dials/day, 25 to 34) &bull; Tier 4 (Rs. 10,000: 95%+ att., 40 dials/day, 35+ or 2+ closed deals)</li>
+      <li><strong>Qualified Base Pay for Period:</strong> Rs. 8,000</li>
+    </ul>
+
+    <h2>3. COLLECTED-CASH COMMISSION LEDGER (20% ON CLEARED PAYMENTS)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Lead Ref</th>
+          <th>Client Name</th>
+          <th>Service Variant</th>
+          <th>Deal Value</th>
+          <th>Payment Stage</th>
+          <th>Cleared Cash</th>
+          <th>Cleared Date</th>
+          <th>20% Comm.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>DR-1014</strong></td>
+          <td>Apex Logistics</td>
+          <td>Digital Nexus Core</td>
+          <td class="num">Rs. 22,000</td>
+          <td>50% Kickoff Advance</td>
+          <td class="num">Rs. 11,000</td>
+          <td>04/12/2026</td>
+          <td class="num">Rs. 2,200</td>
+        </tr>
+        <tr>
+          <td><strong>DR-1029</strong></td>
+          <td>Metro Care Clinic</td>
+          <td>System Identity Matrix</td>
+          <td class="num">Rs. 5,499</td>
+          <td>100% Full Payment</td>
+          <td class="num">Rs. 5,499</td>
+          <td>11/12/2026</td>
+          <td class="num">Rs. 1,100</td>
+        </tr>
+        <tr>
+          <td><strong>DR-1041</strong></td>
+          <td>SwiftFleet Ops</td>
+          <td>Core Android Runtime</td>
+          <td class="num">Rs. 9,999</td>
+          <td>50% Kickoff Advance</td>
+          <td class="num">Rs. 5,000</td>
+          <td>18/12/2026</td>
+          <td class="num">Rs. 1,000</td>
+        </tr>
+        <tr>
+          <td colspan="5"><strong>Total Cleared Client Cash &amp; Gross 20% Commission Earned in Period</strong></td>
+          <td class="num">Rs. 21,499</td>
+          <td></td>
+          <td class="num">Rs. 4,300</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. PENDING PIPELINE TRACKER (NOT YET DUE)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Lead Ref</th>
+          <th>Client / Business Name</th>
+          <th>Total Deal Value</th>
+          <th>Already Paid</th>
+          <th>Balance Due on Delivery</th>
+          <th>Expected 20% Comm.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>DR-1014</strong></td>
+          <td>Apex Logistics</td>
+          <td class="num">Rs. 22,000</td>
+          <td class="num">Rs. 11,000</td>
+          <td class="num">Rs. 11,000</td>
+          <td class="num">Rs. 2,200</td>
+        </tr>
+        <tr>
+          <td><strong>DR-1041</strong></td>
+          <td>SwiftFleet Ops</td>
+          <td class="num">Rs. 9,999</td>
+          <td class="num">Rs. 5,000</td>
+          <td class="num">Rs. 4,999</td>
+          <td class="num">Rs. 1,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. ADJUSTMENTS &amp; NET PAYOUT SUMMARY</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:76%;">Payout Component</th>
+          <th style="width:24%;">Amount (Rs.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>A. Qualified Base Salary (Monthly Cycle Only)</td><td class="num">Rs. 8,000</td></tr>
+        <tr><td>B. Gross 20% Commission Earned (Section 3)</td><td class="num">Rs. 4,300</td></tr>
+        <tr><td>C. Less: Weekly Commissions Already Paid Out Earlier in Month (if applicable)</td><td class="num">Rs. 0</td></tr>
+        <tr><td>D. Less: Refund / Cancellation Clawback Adjustments (if any)</td><td class="num">Rs. 0</td></tr>
+        <tr><td>E. Add: Approved Reimbursements / Special Bonus (if any)</td><td class="num">Rs. 0</td></tr>
+        <tr><td><strong>NET AMOUNT TRANSFERRED TO BANK / UPI (A + B - C - D + E)</strong></td><td class="num">Rs. 12,300</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. EARNING POTENTIAL SHOWCASE: WHAT HAPPENS AT RS. 10,000 DAILY TARGET?</h2>
+    <div class="box">
+      <div class="box-line"><strong>THE RS. 10,000 / DAY RUN-RATE BREAKDOWN (24 WORKING DAYS / MONTH &bull; 20% COMMISSION)</strong></div>
+      <div class="box-line">To help you visualize your upside, here is the exact math when you consistently close <strong>Rs. 10,000 in billed business per working day</strong> (for example: one Core Android Runtime or Full-Stack App at Rs. 9,999, or two System Identity Matrix kits at Rs. 5,499 each):</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Performance Horizon</th>
+          <th>Billed Business</th>
+          <th>20% Commission (Full Collection)</th>
+          <th>50% Kickoff Cash (Immediate)</th>
+          <th>50% Delivery Cash (On Handover)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1 Working Day (Daily Target)</strong></td>
+          <td class="num">Rs. 10,000</td>
+          <td class="num">Rs. 2,000</td>
+          <td class="num">Rs. 1,000</td>
+          <td class="num">Rs. 1,000</td>
+        </tr>
+        <tr>
+          <td><strong>1 Working Week (6 Days)</strong></td>
+          <td class="num">Rs. 60,000</td>
+          <td class="num">Rs. 12,000</td>
+          <td class="num">Rs. 6,000</td>
+          <td class="num">Rs. 6,000</td>
+        </tr>
+        <tr>
+          <td><strong>1 Full Month (24 Working Days)</strong></td>
+          <td class="num">Rs. 2,40,000</td>
+          <td class="num">Rs. 48,000</td>
+          <td class="num">Rs. 24,000</td>
+          <td class="num">Rs. 24,000</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="box">
+      <strong>Total Monthly Take-Home Equation:</strong> Tier 4 Base Salary (<strong>Rs. 10,000</strong>, unlocked automatically with 2+ closed deals &amp; 95%+ attendance) + Monthly 20% Commission at 100% collection (<strong>Rs. 48,000</strong>) = <strong>Rs. 58,000 / Month Total Potential</strong>. Even in Month 1 on a 50/50 split before delivery balances clear, you collect Rs. 10,000 Base + Rs. 24,000 Kickoff Commission = <strong>Rs. 34,000</strong>, while the remaining Rs. 24,000 in pending delivery commissions stays visibly logged in your Pending Pipeline Tracker (Section 4) and live workspace ledger, automatically clearing into your Month 2 payout or, as each project delivers.
+    </div>
+    <div class="box">
+      <strong>Verification &amp; Acknowledgment:</strong> All figures above mirror your live ledger inside <code>https://docuready.space/workspace</code>. Blurred bank credit confirmations for every cleared client payment are shared within 1 hour of receipt. Report any discrepancy within 48 hours to <code>desk@docuready.space</code>.
+    </div>
+  
     <footer class="doc-footer">
       <div class="ft-row">
-        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Mumbai, India</span>
+        <span><strong style="color:#18181B;">DocuReady Dev</strong> &bull; Graphic Design | Web Design | Mobile App Development</span>
         <span>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</span>
       </div>
       <div class="ft-notice">
