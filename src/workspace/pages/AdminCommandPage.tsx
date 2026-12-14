@@ -847,6 +847,7 @@ export default function AdminCommandPage() {
       }
       searchValue={adminSearch}
       onSearchChange={setAdminSearch}
+      popOutSearch={true}
       searchPlaceholder="Search DR-1020, 1020, name, or phone..."
       searchResults={(() => {
         const raw = adminSearch.trim();
@@ -879,7 +880,7 @@ export default function AdminCommandPage() {
           .slice(0, 4);
 
         return (
-          <div className="absolute left-0 right-0 top-9 z-50 bg-white border border-[#D8DDE6] rounded shadow-lg max-h-80 overflow-y-auto divide-y divide-[#E5E7EB]">
+          <div className="bg-white max-h-[60vh] overflow-y-auto divide-y divide-[#E5E7EB]">
             {matchedLeads.length === 0 && matchedTeam.length === 0 ? (
               <div className="p-3 text-xs text-[#5C6773]">No matching leads or employees for "{raw}".</div>
             ) : (

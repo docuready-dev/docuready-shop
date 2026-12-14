@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { LogOut, Search, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { workspaceFetch } from '../api';
@@ -17,6 +17,7 @@ interface WorkspaceShellProps {
   onSearchChange?: (value: string) => void;
   searchPlaceholder?: string;
   searchResults?: ReactNode;
+  popOutSearch?: boolean;
 }
 
 export default function WorkspaceShell({
@@ -31,8 +32,19 @@ export default function WorkspaceShell({
   onSearchChange,
   searchPlaceholder = 'Search leads, ref codes, notes...',
   searchResults,
+  popOutSearch = false,
 }: WorkspaceShellProps) {
   const navigate = useNavigate();
+  const [searchPoppedOut, setSearchPoppedOut] = useState(false);
+
+  useEffect(() => {
+    if (!searchPoppedOut) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSearchPoppedOut(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [searchPoppedOut]);
 
   // Inject Inter font + strict noindex, nofollow crawler exclusion strictly on /workspace/*
   useEffect(() => {
@@ -131,14 +143,31 @@ export default function WorkspaceShell({
                   <input
                     type="text"
                     value={searchValue || ''}
-                    onChange={(e) => onSearchChange(e.target.value)}
+                    readOnly={popOutSearch}
+                    onFocus={(e) => {
+                      if (popOutSearch) {
+                        e.currentTarget.blur();
+                        setSearchPoppedOut(true);
+                      }
+                    }}
+                    onClick={() => {
+                      if (popOutSearch) setSearchPoppedOut(true);
+                    }}
+                    onChange={(e) => {
+                      if (!popOutSearch) onSearchChange(e.target.value);
+                    }}
                     placeholder={searchPlaceholder}
-                    className="w-full h-8 pl-8 pr-7 bg-white border border-[#C9C7C5] focus:border-[#0176D3] rounded text-xs text-[#181818] placeholder-[#706E6B] focus:outline-none focus:ring-1 focus:ring-[#0176D3]"
+                    className={`w-full h-8 pl-8 pr-7 bg-white border border-[#C9C7C5] focus:border-[#0176D3] rounded text-xs text-[#181818] placeholder-[#706E6B] focus:outline-none focus:ring-1 focus:ring-[#0176D3] ${
+                      popOutSearch ? 'cursor-pointer' : ''
+                    }`}
                   />
                   {searchValue && (
                     <button
                       type="button"
-                      onClick={() => onSearchChange('')}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSearchChange('');
+                      }}
                       aria-label="Clear search"
                       className="absolute right-2 top-1/2 -translate-y-1/2 text-[#706E6B] hover:text-[#181818]"
                     >
@@ -146,7 +175,7 @@ export default function WorkspaceShell({
                     </button>
                   )}
                 </div>
-                {searchResults}
+                {!popOutSearch && searchResults}
               </div>
             )}
 
@@ -182,6 +211,64 @@ export default function WorkspaceShell({
       )}
 
       <main className="max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-5 flex-1">{children}</main>
+
+      {popOutSearch && searchPoppedOut && onSearchChange && (
+        <div
+          onClick={() => setSearchPoppedOut(false)}
+          className="fixed inset-0 z-[70] bg-black/45 backdrop-blur-xs flex items-start justify-center pt-[10vh] px-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl bg-white border border-[#D8DDE6] rounded-xl shadow-2xl overflow-hidden"
+          >
+            <div className="flex items-center gap-2.5 px-4 py-3 border-b border-[#E5E7EB] bg-[#F9FAFB]">
+              <Search className="w-4 h-4 text-[#0176D3] shrink-0" />
+              <input
+                type="text"
+                autoFocus
+                value={searchValue || ''}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder={searchPlaceholder}
+                className="flex-1 bg-transparent text-sm text-[#181818] placeholder-[#706E6B] focus:outline-none"
+              />
+              {searchValue && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange('')}
+                  className="px-2 py-1 text-[11px] font-medium text-[#5C6773] hover:text-[#181818] rounded hover:bg-gray-200/60"
+                >
+                  Clear
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setSearchPoppedOut(false)}
+                aria-label="Close search"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#D8DDE6] bg-white text-[11px] font-medium text-[#5C6773] hover:text-[#181818]"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Esc</span>
+              </button>
+            </div>
+
+            {searchResults ? (
+              <div
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).closest('button, a')) {
+                    setSearchPoppedOut(false);
+                  }
+                }}
+              >
+                {searchResults}
+              </div>
+            ) : (
+              <div className="px-4 py-6 text-center text-xs text-[#5C6773]">
+                Type a reference code (e.g. <code>DR-1020</code> or <code>1020</code>), business name, phone number, or employee name.
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {bottomBar && (
         <div className="sticky bottom-0 z-30 border-t border-[#D8DDE6] bg-white px-4 sm:px-6 py-2 print:hidden">
