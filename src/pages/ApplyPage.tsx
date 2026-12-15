@@ -819,12 +819,12 @@ export default function ApplyPage() {
                 )}
 
                 {step < 3 ? (
-                  <Button type="button" size="lg" onClick={handleNext}>
+                  <Button key="btn-next" type="button" size="lg" onClick={handleNext}>
                     Continue
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 ) : (
-                  <Button type="submit" size="lg" disabled={submitting}>
+                  <Button key="btn-submit" type="submit" size="lg" disabled={submitting}>
                     {submitting ? 'Submitting...' : 'Submit Application'}
                     <Send className="w-4 h-4 ml-2" />
                   </Button>
