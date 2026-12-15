@@ -148,7 +148,6 @@ export async function submitBdeApplication(
   let emailSent = false;
   const emailPayload = {
     _subject: `New BDE Application: ${input.full_name} (${fit_flag === 'STRONG_FIT' ? 'Strong Fit' : 'Flagged'})`,
-    _cc: 'desk@docuready.space',
     _template: 'table',
     _captcha: 'false',
     Fit_Assessment: fit_flag === 'STRONG_FIT' ? 'STRONG FIT' : `FLAGGED: ${fit_reasons.join('; ')}`,
@@ -175,7 +174,7 @@ export async function submitBdeApplication(
 
   try {
     const webhookUrl = (import.meta.env.VITE_ALERT_WEBHOOK_URL || '').trim();
-    const targetUrl = webhookUrl || 'https://formsubmit.co/ajax/ashleyghose64@gmail.com';
+    const targetUrl = webhookUrl || 'https://formsubmit.co/ajax/desk@docuready.space';
     const resp = await fetch(targetUrl, {
       method: 'POST',
       headers: {
