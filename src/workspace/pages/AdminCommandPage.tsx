@@ -29,10 +29,12 @@ import {
   FileText,
   StickyNote,
   RotateCcw,
+  UserCheck,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import WorkspaceShell from '../components/WorkspaceShell';
 import BdePlaybookPanel from '../components/BdePlaybookPanel';
+import BdeApplicationsPanel from '../components/BdeApplicationsPanel';
 import FloatingStickyNote from '../components/FloatingStickyNote';
 import { Doc6StatementType, printDoc6Statement } from '../utils/printDoc6Statement';
 import { ApiError, workspaceFetch } from '../api';
@@ -154,7 +156,7 @@ export default function AdminCommandPage() {
   const [handoffs, setHandoffs] = useState<WorkspaceLead[]>([]);
   const [allLeads, setAllLeads] = useState<WorkspaceLead[]>([]);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<'handoffs' | 'pool' | 'ledger' | 'team' | 'audit' | 'docs'>('handoffs');
+  const [tab, setTab] = useState<'handoffs' | 'pool' | 'ledger' | 'team' | 'audit' | 'applications' | 'docs'>('handoffs');
   const [adminSearch, setAdminSearch] = useState('');
   const [showStickyNote, setShowStickyNote] = useState(false);
   const [showFactoryResetModal, setShowFactoryResetModal] = useState(false);
@@ -954,6 +956,7 @@ export default function AdminCommandPage() {
             { id: 'ledger', label: 'Ledger, Attendance & Doc 6', icon: FileSpreadsheet, show: isSuperadmin },
             { id: 'team', label: isSuperadmin ? 'Employees, Quotas & PINs' : 'Team Directory', icon: Users, show: true },
             { id: 'audit', label: 'Searchable Audit Trail', icon: Activity, show: isSuperadmin },
+            { id: 'applications', label: 'Applications', icon: UserCheck, show: isSuperadmin },
             { id: 'docs', label: 'Documents', icon: FileText, show: isSuperadmin },
           ]
             .filter((t) => t.show)
@@ -2441,7 +2444,12 @@ export default function AdminCommandPage() {
         )}
 
         {/* ================================================================= */}
-        {/* TAB 6: SUPERADMIN DOCUMENTS & BILINGUAL PLAYBOOK                  */}
+        {/* TAB 6: BDE APPLICATIONS (/apply)                                  */}
+        {/* ================================================================= */}
+        {tab === 'applications' && isSuperadmin && <BdeApplicationsPanel />}
+
+        {/* ================================================================= */}
+        {/* TAB 7: SUPERADMIN DOCUMENTS & BILINGUAL PLAYBOOK                  */}
         {/* ================================================================= */}
         {tab === 'docs' && isSuperadmin && (
           <div className="space-y-6">

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About DocuReady — BDE Company Profile &amp; Onboarding Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4; margin: 9mm 13mm 9mm 13mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      color: #27272A;
+      background: #FFFFFF;
+      font-size: 8.2pt;
+      line-height: 1.36;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    p { margin: 3px 0 5px 0; }
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-32deg);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 38pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(24, 24, 27, 0.035);
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .doc-wrap { position: relative; z-index: 1; }
+
+    /* Letterhead with primary dark-ink logo */
+    .letterhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 7px;
+      border-bottom: 2pt solid #18181B;
+      margin-bottom: 10px;
+    }
+    .lh-left img { height: 30px; width: auto; display: block; }
+    .lh-right {
+      text-align: right;
+      font-size: 7.8pt;
+      line-height: 1.35;
+      color: #52525B;
+    }
+    .lh-name {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: #18181B;
+    }
+
+    /* Hero Banner with light logo on dark slate/purple gradient */
+    .hero-banner {
+      background: linear-gradient(135deg, #18181B 0%, #2E1065 65%, #4C1D95 100%);
+      color: #FFFFFF;
+      border-radius: 7px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      page-break-inside: avoid;
+    }
+    .hero-text { flex: 1; }
+    .hero-tag {
+      font-size: 6.8pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #C4B5FD;
+      margin-bottom: 3px;
+    }
+    .hero-banner h1 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 14pt;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      font-size: 8.3pt;
+      color: #E4E4E7;
+      margin: 0;
+      line-height: 1.38;
+    }
+    .hero-logo-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 7px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-logo-box img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    h2 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 7px 0 4px 0;
+      padding-bottom: 2px;
+      border-bottom: 1px solid #E4E4E7;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin: 6px 0 8px 0;
+      page-break-inside: avoid;
+    }
+    .card {
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      border-top: 2.5pt solid #4C1D95;
+      border-radius: 5px;
+      padding: 7px 9px;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 8.6pt;
+      color: #18181B;
+      margin-bottom: 3px;
+    }
+    .card p, .card ul {
+      margin: 0;
+      font-size: 7.9pt;
+      color: #3F3F46;
+      line-height: 1.38;
+    }
+    .card ul { padding-left: 14px; margin-top: 3px; }
+    .card li { margin-bottom: 1px; }
+
+    .callout {
+      background: #F5F3FF;
+      border: 1px solid #DDD6FE;
+      border-left: 3pt solid #4C1D95;
+      border-radius: 4px;
+      padding: 6px 9px;
+      margin: 0;
+      font-size: 8pt;
+      color: #27272A;
+      line-height: 1.38;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0 8px 0;
+      font-size: 8pt;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #18181B;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 4.5px 7px;
+      font-weight: 600;
+      font-size: 7.8pt;
+      letter-spacing: 0.03em;
+    }
+    td {
+      padding: 4.5px 7px;
+      border-bottom: 1px solid #E4E4E7;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #FAFAFA; }
+
+    .badge {
+      display: inline-block;
+      background: #EDE9FE;
+      color: #4C1D95;
+      font-weight: 600;
+      font-size: 7.5pt;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .page-break { page-break-before: always; }
+
+    .doc-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1.5pt solid #18181B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.8pt;
+      color: #52525B;
+      page-break-inside: avoid;
+    }
+    .ft-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: #18181B;
+    }
+    .ft-brand img { height: 16px; width: 16px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="watermark">DOCUREADY &bull; BDE BRIEF</div>
+  <div class="doc-wrap">
+
+    <!-- Top Letterhead: Dark-ink logo -->
+    <header class="letterhead">
+      <div class="lh-left">
+        <img src="../public/logo-black.png" alt="DocuReady Logo" />
+      </div>
+      <div class="lh-right">
+        <div class="lh-name">Ashley Ajoy Ghose</div>
+        <div>Founder, DocuReady Dev &amp; DocuReady Shop</div>
+        <div>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</div>
+      </div>
+    </header>
+
+    <!-- Hero Banner: Light logo on dark gradient -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <div class="hero-tag">Company Profile &amp; BDE Onboarding Brief</div>
+        <h1>About DocuReady</h1>
+        <p class="hero-sub">A direct, builder-led digital studio helping businesses look big from day one—through branding, high-converting websites, and mobile/web apps with zero agency markups.</p>
+      </div>
+      <div class="hero-logo-box">
+        <img src="../public/logo.png" alt="DocuReady Light Logo" />
+      </div>
+    </section>
+
+    <h2>1. Who We Are</h2>
+    <p><strong>DocuReady</strong> (operating via <strong>DocuReady Shop</strong> at <code>docuready.space</code>) is a modern digital product and branding studio founded by <strong>Ashley Ajoy Ghose</strong>. We are currently scaling from a solo founder-led studio into a structured, high-trust team—and our Business Development Executives (BDEs) are at the front line of that growth.</p>
+    <p>Unlike traditional agencies that inflate prices with account-management layers or lock clients into proprietary platforms, DocuReady builds <strong>100% portable, transparent, fixed-price digital assets</strong>—delivered fast and backed by direct builder support.</p>
+
+    <h2>2. Our 3 Core Service Pillars</h2>
+    <div class="three-col">
+      <div class="card">
+        <div class="card-title">1. Graphic Design &amp; Branding</div>
+        <p>Helping new and growing businesses look established from day one.</p>
+        <ul>
+          <li>Complete Logo Suites</li>
+          <li>Social Creative Packs</li>
+          <li>Brand Identity Kits</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Web Design &amp; Development</div>
+        <p>Fast, modern, mobile-first web experiences built for conversion.</p>
+        <ul>
+          <li>Business Landing Pages</li>
+          <li>Multi-Page Portals</li>
+          <li>Online Storefronts &amp; Catalogs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">3. App Development</div>
+        <p>Accessible mobile &amp; web apps for businesses ready to scale.</p>
+        <ul>
+          <li>Android Mobile Apps (APK / Play Store)</li>
+          <li>Universal Web Apps (PWA)</li>
+          <li>Auth, Live DB &amp; Razorpay</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>3. App Tiers &amp; Transparent Pricing (Quick Reference)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">Product</th>
+          <th style="width:16%;">Tier</th>
+          <th style="width:14%;">Price</th>
+          <th style="width:46%;">What the Client Gets</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Android Mobile App</strong></td>
+          <td><span class="badge">Standard</span></td>
+          <td><strong>&#8377;3,599</strong></td>
+          <td>Signed APK with 4 core screens—ideal for businesses launching a clean mobile presence.</td>
+        </tr>
+        <tr>
+          <td><strong>Android Mobile App</strong></td>
+          <td><span class="badge">Premium</span></td>
+          <td><strong>&#8377;8,999</strong></td>
+          <td>Play Store-ready bundle with live database, user authentication &amp; Razorpay integration.</td>
+        </tr>
+        <tr>
+          <td><strong>Universal Web App (PWA)</strong></td>
+          <td><span class="badge">Standard</span></td>
+          <td><strong>&#8377;3,599</strong></td>
+          <td>Instant shareable link, home-screen installable PWA across Android, iOS &amp; Desktop.</td>
+        </tr>
+        <tr>
+          <td><strong>Universal Web App (PWA)</strong></td>
+          <td><span class="badge">Premium</span></td>
+          <td><strong>&#8377;8,999</strong></td>
+          <td>Full-stack cloud web app with live database, authentication &amp; payment integration.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Why Clients Choose DocuReady (BDE Talking Points)</h2>
+    <div class="two-col">
+      <div class="callout">
+        <strong>No Agency Markups &amp; Zero Lock-In:</strong> Clients pay direct-builder rates and own 100% of their code and assets—portable to any host.
+      </div>
+      <div class="callout">
+        <strong>Mockup-First Funnel:</strong> We lead with visual clarity so prospects can <em>see</em> what they are buying before committing.
+      </div>
+      <div class="callout">
+        <strong>Streamlined Order &amp; Tracking:</strong> Instant WhatsApp checkout with unique Order IDs (<code>#DR-XXXX</code>) and live status tracking at <code>/dashboard</code>.
+      </div>
+      <div class="callout">
+        <strong>Built for Indian SMBs &amp; Founders:</strong> Practical pricing, Razorpay-ready workflows, and fast turnaround tailored to local businesses.
+      </div>
+    </div>
+
+    <h2>5. How BDEs Work at DocuReady</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%;">Area</th>
+          <th style="width:74%;">Key Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Private Workspace</strong></td>
+          <td><code>https://docuready.space/workspace</code> (bookmark-only; no public login button).</td>
+        </tr>
+        <tr>
+          <td><strong>Working Hours</strong></td>
+          <td><strong>10:00 AM – 6:30 PM IST</strong> (Monday–Saturday, excluding Sundays &amp; 2nd/4th Saturdays).</td>
+        </tr>
+        <tr>
+          <td><strong>Daily Lead Drip</strong></td>
+          <td>Up to 40 leads released automatically at <strong>8:30 AM IST</strong>; morning kickoff check-in at <strong>10:00 AM IST</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Support &amp; Escalation</strong></td>
+          <td>Email <code>desk@docuready.space</code> or message <code>+91 90048 04043</code> for PIN resets, deal support, or custom quotes.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Footer with Icon Badge -->
+    <footer class="doc-footer">
+      <div class="ft-brand">
+        <img src="../public/icon.png" alt="DocuReady Icon" />
+        <span>DocuReady Dev &bull; DocuReady Shop</span>
+      </div>
+      <div>docuready.space &bull; desk@docuready.space &bull; +91 90048 04043</div>
+    </footer>
+
+  </div>
+</body>
+</html>
