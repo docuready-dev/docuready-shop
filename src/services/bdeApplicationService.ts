@@ -129,6 +129,7 @@ export async function submitBdeApplication(
 ): Promise<{
   application: BdeApplication;
   savedTo: 'firestore' | 'local_fallback';
+  emailSent: boolean;
   mailtoUrl: string;
 }> {
   const now = new Date().toISOString();
@@ -142,6 +143,53 @@ export async function submitBdeApplication(
     fit_flag,
     fit_reasons,
   };
+
+  // Fire email notification via FormSubmit (and optional VITE_ALERT_WEBHOOK_URL)
+  let emailSent = false;
+  const emailPayload = {
+    _subject: `New BDE Application: ${input.full_name} (${fit_flag === 'STRONG_FIT' ? 'Strong Fit' : 'Flagged'})`,
+    _cc: 'desk@docuready.space',
+    _template: 'table',
+    _captcha: 'false',
+    Fit_Assessment: fit_flag === 'STRONG_FIT' ? 'STRONG FIT' : `FLAGGED: ${fit_reasons.join('; ')}`,
+    Q1_Full_Name: input.full_name,
+    Q2_Age_And_City: input.age_and_city,
+    Q3_WhatsApp: `+91 ${input.whatsapp}`,
+    Q4_Languages_And_Setup: input.languages_and_setup.join(' | '),
+    Q5_Founder_Stage_Alignment: input.q5_founder_stage_alignment,
+    Q6_Schedule_And_Meets_Fit: input.q6_schedule_and_meets_fit,
+    Q7_Compensation_Fit: input.q7_compensation_fit,
+    Q8_Graphic_Design_Pitch: input.q8_graphic_design_pitch,
+    Q9_Website_Vs_Instagram: input.q9_website_vs_instagram,
+    Q10_Mobile_App_Example: input.q10_mobile_app_example,
+    Q11_Wholesale_Portal_Match: input.q11_wholesale_portal_match,
+    Q12_Cold_Call_Opener: input.q12_outdated_site_opener,
+    Q13_Why_DocuReady_Now: input.q13_why_docuready_now,
+    Q14_Global_Growth_Vision: input.q14_global_growth_vision,
+    Q15_Discipline_And_Drive: input.q15_discipline_and_drive,
+    Q16_Rejection_Reset: input.q16_rejection_reset,
+    Q17_Direct_Feedback_Style: input.q17_direct_feedback_style,
+    Q18_Income_And_Call_Goal: input.q18_income_and_call_goal,
+    Q19_Candidate_Questions: input.q19_candidate_questions || 'None',
+  };
+
+  try {
+    const webhookUrl = (import.meta.env.VITE_ALERT_WEBHOOK_URL || '').trim();
+    const targetUrl = webhookUrl || 'https://formsubmit.co/ajax/ashleyghose64@gmail.com';
+    const resp = await fetch(targetUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(emailPayload),
+    });
+    if (resp.ok) {
+      emailSent = true;
+    }
+  } catch {
+    // Non-fatal: Firestore + localStorage fallback still proceed
+  }
 
   if (isFirebaseConfigured()) {
     try {
@@ -157,7 +205,7 @@ export async function submitBdeApplication(
         id: docRef.id,
         source: 'firestore',
       };
-      return { application: saved, savedTo: 'firestore', mailtoUrl };
+      return { application: saved, savedTo: 'firestore', emailSent, mailtoUrl };
     } catch {
       // Graceful fallback to localStorage if Firebase fails or is blocked
     }
@@ -172,7 +220,7 @@ export async function submitBdeApplication(
   const existing = readLocalApplications();
   writeLocalApplications([localApp, ...existing]);
 
-  return { application: localApp, savedTo: 'local_fallback', mailtoUrl };
+  return { application: localApp, savedTo: 'local_fallback', emailSent, mailtoUrl };
 }
 
 export async function fetchBdeApplications(): Promise<BdeApplication[]> {

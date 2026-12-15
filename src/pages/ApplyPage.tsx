@@ -90,6 +90,7 @@ export default function ApplyPage() {
   const [submittedResult, setSubmittedResult] = useState<{
     firstName: string;
     savedTo: 'firestore' | 'local_fallback';
+    emailSent: boolean;
     mailtoUrl: string;
   } | null>(null);
 
@@ -214,6 +215,7 @@ export default function ApplyPage() {
       setSubmittedResult({
         firstName,
         savedTo: res.savedTo,
+        emailSent: res.emailSent,
         mailtoUrl: res.mailtoUrl,
       });
       toast.success('Application submitted successfully!');
@@ -253,7 +255,7 @@ export default function ApplyPage() {
               shortlisted for a quick intro call.
             </p>
 
-            {submittedResult.savedTo === 'local_fallback' && (
+            {!submittedResult.emailSent && submittedResult.savedTo === 'local_fallback' && (
               <div className="max-w-lg mx-auto mb-8 p-4 rounded-2xl bg-neutral-100 border border-neutral-200 text-left text-xs text-neutral-700 space-y-3">
                 <p>
                   <strong>Note:</strong> Your application has been saved locally in this browser.
