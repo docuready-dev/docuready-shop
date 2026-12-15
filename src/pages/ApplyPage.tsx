@@ -82,6 +82,8 @@ const STEPS = [
 
 export default function ApplyPage() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [dailyTargetSale, setDailyTargetSale] = useState<number>(10000);
+  const [workingDaysPerMonth, setWorkingDaysPerMonth] = useState<number>(22);
   const [form, setForm] = useState<BdeApplicationInput>(INITIAL_FORM);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -427,6 +429,111 @@ export default function ApplyPage() {
                       Getting to Know You &amp; Basic Alignment
                     </h2>
                   </div>
+
+                  {/* Interactive Real-Time Earning Calculator */}
+                  {(() => {
+                    const monthlySales = dailyTargetSale * workingDaysPerMonth;
+                    const commission = Math.round(monthlySales * 0.2);
+                    const totalMin = commission + 5000;
+                    const totalMax = commission + 10000;
+                    const fmt = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+                    return (
+                      <div className="rounded-2xl bg-neutral-950 text-white p-5 sm:p-6 border border-neutral-800 shadow-lg space-y-5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <div className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+                              Interactive Estimator
+                            </div>
+                            <h3 className="text-lg font-delight-bold text-white">
+                              Your Potential Earning
+                            </h3>
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-medium text-neutral-200">
+                            Flat 20% Commission + ₹5k–₹10k Base
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between text-xs">
+                              <label htmlFor="daily_target_slider" className="text-neutral-300 font-medium">
+                                Single Day&apos;s Target Sale
+                              </label>
+                              <span className="font-mono font-bold text-white">
+                                {fmt(dailyTargetSale)} / day
+                              </span>
+                            </div>
+                            <input
+                              id="daily_target_slider"
+                              type="range"
+                              min={10000}
+                              max={50000}
+                              step={1000}
+                              value={dailyTargetSale}
+                              onChange={(e) => setDailyTargetSale(Number(e.target.value))}
+                              className="w-full accent-white cursor-pointer"
+                            />
+                            <div className="flex justify-between text-[10px] font-mono text-neutral-400">
+                              <span>Min ₹10,000</span>
+                              <span>₹50,000</span>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between text-xs">
+                              <label htmlFor="working_days_slider" className="text-neutral-300 font-medium">
+                                Working Days / Month
+                              </label>
+                              <span className="font-mono font-bold text-white">
+                                {workingDaysPerMonth} days
+                              </span>
+                            </div>
+                            <input
+                              id="working_days_slider"
+                              type="range"
+                              min={20}
+                              max={26}
+                              step={1}
+                              value={workingDaysPerMonth}
+                              onChange={(e) => setWorkingDaysPerMonth(Number(e.target.value))}
+                              className="w-full accent-white cursor-pointer"
+                            />
+                            <div className="flex justify-between text-[10px] font-mono text-neutral-400">
+                              <span>Min 20 days</span>
+                              <span>26 days</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10">
+                          <div className="rounded-xl bg-white/5 p-3">
+                            <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+                              Monthly Sales
+                            </div>
+                            <div className="text-base font-bold text-white mt-0.5">
+                              {fmt(monthlySales)}
+                            </div>
+                          </div>
+                          <div className="rounded-xl bg-white/5 p-3">
+                            <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+                              20% Commission
+                            </div>
+                            <div className="text-base font-bold text-emerald-400 mt-0.5">
+                              {fmt(commission)}
+                            </div>
+                          </div>
+                          <div className="rounded-xl bg-white/10 border border-white/15 p-3">
+                            <div className="text-[10px] font-mono uppercase tracking-wider text-neutral-300">
+                              Total Monthly Earning
+                            </div>
+                            <div className="text-base font-bold text-white mt-0.5">
+                              {fmt(totalMin)} – {fmt(totalMax)}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {/* Q1 */}
                   <div className="space-y-2">
