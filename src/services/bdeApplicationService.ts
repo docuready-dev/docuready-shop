@@ -144,12 +144,10 @@ export async function submitBdeApplication(
     fit_reasons,
   };
 
-  // Fire email notification via FormSubmit (and optional VITE_ALERT_WEBHOOK_URL)
+  // Fire email notification via Formspree (VITE_FORMSPREE_URL or VITE_ALERT_WEBHOOK_URL)
   let emailSent = false;
   const emailPayload = {
     _subject: `New BDE Application: ${input.full_name} (${fit_flag === 'STRONG_FIT' ? 'Strong Fit' : 'Flagged'})`,
-    _template: 'table',
-    _captcha: 'false',
     Fit_Assessment: fit_flag === 'STRONG_FIT' ? 'STRONG FIT' : `FLAGGED: ${fit_reasons.join('; ')}`,
     Q1_Full_Name: input.full_name,
     Q2_Age_And_City: input.age_and_city,
@@ -172,22 +170,28 @@ export async function submitBdeApplication(
     Q19_Candidate_Questions: input.q19_candidate_questions || 'None',
   };
 
-  try {
-    const webhookUrl = (import.meta.env.VITE_ALERT_WEBHOOK_URL || '').trim();
-    const targetUrl = webhookUrl || 'https://formsubmit.co/ajax/desk@docuready.space';
-    const resp = await fetch(targetUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(emailPayload),
-    });
-    if (resp.ok) {
-      emailSent = true;
+  const targetUrl = (
+    import.meta.env.VITE_FORMSPREE_URL ||
+    import.meta.env.VITE_ALERT_WEBHOOK_URL ||
+    ''
+  ).trim();
+
+  if (targetUrl) {
+    try {
+      const resp = await fetch(targetUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(emailPayload),
+      });
+      if (resp.ok) {
+        emailSent = true;
+      }
+    } catch {
+      // Non-fatal: Firestore + localStorage fallback still proceed
     }
-  } catch {
-    // Non-fatal: Firestore + localStorage fallback still proceed
   }
 
   if (isFirebaseConfigured()) {
