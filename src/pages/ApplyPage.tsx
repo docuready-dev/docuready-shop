@@ -1094,7 +1094,7 @@ export default function ApplyPage() {
                 {step > 1 ? (
                   <Button type="button" variant="outline" onClick={handleBack} disabled={submitting}>
                     <ArrowLeft className="w-4 h-4 mr-2" />
-                    {isHi ? 'Peeche' : 'Back'}
+                    Back
                   </Button>
                 ) : (
                   <div className="text-xs text-neutral-400">
@@ -1104,7 +1104,7 @@ export default function ApplyPage() {
 
                 {step < 3 ? (
                   <Button key="btn-next" type="button" size="lg" onClick={handleNext}>
-                    {isHi ? 'Aage Badhein' : 'Continue'}
+                    Continue
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 ) : (
