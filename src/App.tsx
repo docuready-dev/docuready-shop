@@ -24,6 +24,7 @@ const TermsPage = lazy(() => import('@/pages/TermsPage'));
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'));
 const RefundPage = lazy(() => import('@/pages/RefundPage'));
 const ApplyPage = lazy(() => import('@/pages/ApplyPage'));
+const BdeTestPage = lazy(() => import('@/pages/BdeTestPage'));
 
 // Lazy-loaded unlisted internal workspace routes (/workspace/*)
 const WorkspaceGatePage = lazy(() => import('@/workspace/pages/WorkspaceGatePage'));
@@ -63,6 +64,7 @@ function AppShell() {
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/refund" element={<RefundPage />} />
             <Route path="/apply" element={<ApplyPage />} />
+            <Route path="/test" element={<BdeTestPage />} />
 
             {/* Unlisted internal staff workspace (never linked in public UI) */}
             <Route path="/workspace" element={<WorkspaceGatePage />} />
