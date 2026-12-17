@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Founder's BDE Interview Script &amp; Candidate Q&amp;A Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      color: #27272A;
+      background: #FFFFFF;
+      font-size: 9pt;
+      line-height: 1.48;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-32deg);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 34pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(24, 24, 27, 0.035);
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .doc-wrap { position: relative; z-index: 1; }
+
+    .letterhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 9px;
+      border-bottom: 2pt solid #18181B;
+      margin-bottom: 14px;
+    }
+    .lh-left img { height: 32px; width: auto; display: block; }
+    .lh-right {
+      text-align: right;
+      font-size: 8pt;
+      line-height: 1.38;
+      color: #52525B;
+    }
+    .lh-name {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: #18181B;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #18181B 0%, #2E1065 65%, #4C1D95 100%);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      page-break-inside: avoid;
+    }
+    .hero-text { flex: 1; }
+    .hero-tag {
+      font-size: 7pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #C4B5FD;
+      margin-bottom: 4px;
+    }
+    .hero-banner h1 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 14.5pt;
+      font-weight: 700;
+      margin: 0 0 5px 0;
+      color: #FFFFFF;
+      line-height: 1.22;
+    }
+    .hero-sub {
+      font-size: 8.6pt;
+      color: #E4E4E7;
+      margin: 0;
+      line-height: 1.42;
+    }
+    .hero-logo-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-logo-box img { height: 32px; width: auto; display: block; }
+
+    h2 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 14px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1.5pt solid #18181B;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 10px 0 4px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 4px 0 7px 0; }
+    ul { margin: 4px 0 8px 0; padding-left: 17px; }
+    li { margin-bottom: 3px; }
+
+    .script-box {
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      border-left: 3pt solid #18181B;
+      border-radius: 5px;
+      padding: 7px 10px;
+      margin: 5px 0 7px 0;
+      page-break-inside: avoid;
+    }
+    .script-label {
+      font-size: 7.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4C1D95;
+      margin-bottom: 3px;
+    }
+    .script-quote {
+      font-style: italic;
+      color: #18181B;
+      margin: 0;
+      font-size: 8.8pt;
+      line-height: 1.46;
+    }
+
+    .qa-card {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-top: 2.5pt solid #4C1D95;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      page-break-inside: avoid;
+    }
+    .qa-q {
+      font-weight: 700;
+      color: #18181B;
+      font-size: 9.2pt;
+      margin-bottom: 4px;
+    }
+    .qa-why {
+      font-size: 8pt;
+      color: #52525B;
+      margin-bottom: 5px;
+    }
+    .qa-say {
+      background: #F5F3FF;
+      border-left: 2.5pt solid #4C1D95;
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 8.6pt;
+      color: #18181B;
+      line-height: 1.45;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 12px 0;
+      font-size: 8.3pt;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #18181B;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 600;
+      font-size: 8pt;
+    }
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #E4E4E7;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #FAFAFA; }
+
+    .green { color: #047857; font-weight: 600; }
+    .red { color: #BE123C; font-weight: 600; }
+
+    .page-break { page-break-before: always; }
+
+    .doc-footer {
+      margin-top: 16px;
+      padding-top: 7px;
+      border-top: 1.5pt solid #18181B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.8pt;
+      color: #52525B;
+      page-break-inside: avoid;
+    }
+    .ft-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: #18181B;
+    }
+    .ft-brand img { height: 15px; width: 15px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="watermark">FOUNDER INTERNAL &bull; DOCUREADY DEV</div>
+  <div class="doc-wrap">
+
+    <header class="letterhead">
+      <div class="lh-left"><img src="../public/logo-black.png" alt="DocuReady Logo" /></div>
+      <div class="lh-right">
+        <div class="lh-name">Ashley Ajoy Ghose</div>
+        <div>Founder, DocuReady Dev &amp; DocuReady Shop</div>
+        <div>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</div>
+      </div>
+    </header>
+
+    <section class="hero-banner">
+      <div class="hero-text">
+        <div class="hero-tag">Founder Hiring &amp; Screening Playbook</div>
+        <h1>BDE Interview Script &amp; Candidate Q&amp;A Guide</h1>
+        <p class="hero-sub">A practical 15-minute call script, /apply answer rubric, and word-for-word responses for handling candidate questions about company status, leads, base pay, commissions, and growth.</p>
+      </div>
+      <div class="hero-logo-box">
+        <img src="../public/logo.png" alt="DocuReady Light Logo" />
+      </div>
+    </section>
+
+    <h2>1. Evaluating /apply Submissions (Fast 60-Second Filter)</h2>
+    <p>Before calling a shortlisted candidate, scan their <strong>/apply</strong> submission in <code>/workspace/admin &rarr; Applications</code> using this quick rubric:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">Section</th>
+          <th style="width:39%;">Green Flags (Shortlist &amp; Call)</th>
+          <th style="width:39%;">Red Flags (Skip / Reject)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Alignment (Q5–Q7)</strong></td>
+          <td><span class="green">STRONG_FIT:</span> Excited about founder-led growth, commits to Mon–Sat + Mumbai meets, likes 20% performance upside.</td>
+          <td><span class="red">FLAGGED_MISMATCH:</span> Wants big corporate structure, refuses 6-day week/meets, or demands high fixed salary regardless of sales.</td>
+        </tr>
+        <tr>
+          <td><strong>Service Intuition (Q8–Q12)</strong></td>
+          <td>Uses plain, everyday business language (trust, Google search, repeat orders). Picks <em>Web Design / Custom Web App</em> for Q11.</td>
+          <td>Uses robotic buzzwords, sounds pushy/telemarketer-like in Q12, or picks Visiting Cards/Not Sure for Q11.</td>
+        </tr>
+        <tr>
+          <td><strong>Mindset &amp; Grit (Q13–Q18)</strong></td>
+          <td>Specific rejection reset routine (Q16), welcomes direct feedback (Q17), realistic call volume tied to income goal (Q18).</td>
+          <td>Vague 3-word answers (&ldquo;I work hard&rdquo;), defensive about feedback, or expects &#8377;80k/month with 5 calls/day.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. The 15-Minute Founder Screening Call Script</h2>
+
+    <div class="script-box">
+      <div class="script-label">Step 1 &bull; Warm Opening &amp; Tone-Setting (Minutes 0–2)</div>
+      <p class="script-quote">&ldquo;Hi [Name], Ashley here from DocuReady Dev. Thanks for taking the time to fill out the /apply form properly—I read through your answers myself. This isn&rsquo;t a formal HR interrogation; I just want a candid 15-minute chat to see if our working style clicks, test a quick 60-second pitch, and answer any questions you have about the company, leads, or payouts.&rdquo;</p>
+    </div>
+
+    <div class="script-box">
+      <div class="script-label">Step 2 &bull; Reality Check on Solo-Founder Stage &amp; Pay (Minutes 2–5)</div>
+      <p class="script-quote">&ldquo;Just to be 100% transparent upfront: right now I run DocuReady Dev solo on the build and delivery side, and you&rsquo;d be joining as one of the founding BDEs helping us scale into a structured agency. That means no corporate bureaucracy—you talk to me directly every day—but it also means we only win when clients pay and ship. Are you genuinely comfortable building in an early-stage setup like this?&rdquo;</p>
+    </div>
+
+    <div class="script-box">
+      <div class="script-label">Step 3 &bull; Live 60-Second Cold-Call Roleplay (Minutes 5–10)</div>
+      <p class="script-quote">&ldquo;Let&rsquo;s do a quick, zero-pressure test. Pretend I&rsquo;m the owner of a local bakery or clinic in Bandra. I just picked up the phone and said, &lsquo;Hello, kaun bol raha hai?&rsquo; You saw my Instagram is active, but I have no website. Pitch me in 30–45 seconds—just talk like a normal human.&rdquo;</p>
+    </div>
+    <p><strong>What to listen for:</strong> Calm pace, no &ldquo;Sir/Ma&rsquo;am I am calling from...&rdquo; telemarketer script, listens when you push back (&ldquo;Instagram is enough for me&rdquo;), and pivots naturally to offering a <em>free mockup/preview</em> rather than begging for money on call #1.</p>
+
+    <div class="script-box">
+      <div class="script-label">Step 4 &bull; Open Q&amp;A + Next Steps (Minutes 10–15)</div>
+      <p class="script-quote">&ldquo;In your form you asked [reference Q19 if filled]—let me answer that clearly. What else is on your mind about the leads, targets, or payouts?&rdquo;<br /><strong>If shortlisted:</strong> &ldquo;I like your energy. I&rsquo;ll send you Doc 01 (Offer &amp; Commission Agreement) and our Day-1 Workspace link on WhatsApp today. Take tonight to read it, and we&rsquo;ll kick off tomorrow at 10:00 AM.&rdquo;</p>
+    </div>
+
+    <h2>3. Anticipated Candidate Questions &amp; Exact Founder Scripts</h2>
+    <p>Candidates who are sharp and serious will ask tough questions about company legitimacy, lead quality, and money. Use these direct, honest responses:</p>
+
+    <div class="qa-card">
+      <div class="qa-q">Q1. &ldquo;Is DocuReady Dev a registered Pvt Ltd company? Why is it solo-run right now?&rdquo;</div>
+      <div class="qa-why"><strong>What they&rsquo;re really asking:</strong> &ldquo;Is this legit, or will you disappear without paying my commission?&rdquo;</div>
+      <div class="qa-say"><strong>Say this:</strong> &ldquo;We operate as an independent, founder-led digital studio at <code>docuready.space</code>—not a bloated Pvt Ltd with 50 middle managers. I handle all design, web, and app engineering directly, which is why our prices (&#8377;3,599–&#8377;8,999+) beat big agencies by 70%. Every BDE gets a written Offer &amp; Commission Agreement (Doc 01), a private CRM workspace, and transparent milestone tracking (Doc 06) so every rupee of your 20% commission is logged and paid on time.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q2. &ldquo;Where do the leads come from? Are they warm or cold? What if numbers are dead?&rdquo;</div>
+      <div class="qa-why"><strong>What they&rsquo;re really asking:</strong> &ldquo;Will I have to scrape Google Maps myself all day, or do you give me a real pipeline?&rdquo;</div>
+      <div class="qa-say"><strong>Say this:</strong> &ldquo;You never have to hunt for phone numbers yourself. Every working morning at 8:30 AM IST, our system automatically drips up to 40 curated B2B/SMB leads directly into your private workspace dialer. They are outbound cold/warm-prospect leads—local businesses, clinics, cafes, and wholesalers who either have no website or an outdated one. Some numbers won&rsquo;t pick up, which is normal in cold calling—that&rsquo;s why we give you 40 fresh leads a day and a Mockup-First pitch so you can hook interested owners fast.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q3. &ldquo;Why is the base pay &#8377;5,000–&#8377;10,000? How do I actually make good money here?&rdquo;</div>
+      <div class="qa-why"><strong>What they&rsquo;re really asking:</strong> &ldquo;Can I realistically earn &#8377;25k–&#8377;50k+, or is the base too low?&rdquo;</div>
+      <div class="qa-say"><strong>Say this:</strong> &ldquo;The &#8377;5k–&#8377;10k base covers your basic discipline and daily calling consistency—it&rsquo;s not meant to be your ceiling. Your real income is the flat 20% commission on every paid client conversion (minimum &#8377;3,000 project floor). If you close just ₹10,000 in sales a day across 20–24 working days, that&rsquo;s ₹2,00,000+ in monthly sales—which puts ₹40,000+ in commission in your pocket on top of your base. Big agencies pay ₹15k fixed and 2% commission; we flip that so closers actually keep 20%.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q4. &ldquo;When is my 20% commission paid? What if a client pays 50% advance first?&rdquo;</div>
+      <div class="qa-why"><strong>What they&rsquo;re really asking:</strong> &ldquo;Do I have to wait 45 days after project delivery to get paid?&rdquo;</div>
+      <div class="qa-say"><strong>Say this:</strong> &ldquo;You get paid 20% on every cleared payment milestone as it lands—if a client pays a 50% kickoff advance today, your 20% on that advance is logged immediately in your workspace ledger and paid out on your Weekly or Monthly payout cycle with a proper Doc 06 statement.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q5. &ldquo;Do I have to build the website/app or handle tech support after selling?&rdquo;</div>
+      <div class="qa-why"><strong>What they&rsquo;re really asking:</strong> &ldquo;Will I get stuck doing delivery work instead of selling?&rdquo;</div>
+      <div class="qa-say"><strong>Say this:</strong> &ldquo;Zero coding or design work on your plate. Your only job is prospecting, qualifying, pitching our 3 pillars (Graphic Design, Web, Apps), and handing off warm/hot leads or closed deals. Once a lead is hot or paid, I step in directly to close/deliver.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q6. &ldquo;How do the 2–4 Mumbai meets work, and who pays for WeWork/venue?&rdquo;</div>
+      <div class="qa-why"><strong>What they&rsquo;re really asking:</strong> &ldquo;Are you going to deduct WeWork charges from my pay?&rdquo;</div>
+      <div class="qa-say"><strong>Say this:</strong> &ldquo;Day-to-day calling is Work From Home (10:00 AM–6:30 PM IST, Mon–Sat, with Sundays and 2nd &amp; 4th Saturdays off). 2 to 4 times a month we meet in person in Mumbai—at WeWork or a central cafe/venue—for live pitch reviews, objection coaching, and pipeline planning. Company covers the venue/booking; you just show up ready to level up.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q7. &ldquo;What does my growth look like in 6–12 months as DocuReady scales?&rdquo;</div>
+      <div class="qa-why"><strong>What they&rsquo;re really asking:</strong> &ldquo;Am I stuck cold calling forever, or is there a leadership path?&rdquo;</div>
+      <div class="qa-say"><strong>Say this:</strong> &ldquo;Because we&rsquo;re moving from a solo studio to a structured global agency, the BDEs who prove they can consistently close Indian and international clients become our first Team Leads and Account Managers—managing newer callers and earning overrides as the team grows.&rdquo;</div>
+    </div>
+
+    <footer class="doc-footer">
+      <div class="ft-brand">
+        <img src="../public/icon.png" alt="DocuReady Icon" />
+        <span>DocuReady Dev &bull; Founder Internal Playbook</span>
+      </div>
+      <div>docuready.space &bull; desk@docuready.space &bull; +91 90048 04043</div>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Founder's BDE Interview Script &amp; Candidate Q&amp;A Guide (Casual Hinglish)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      color: #27272A;
+      background: #FFFFFF;
+      font-size: 9pt;
+      line-height: 1.48;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-32deg);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 32pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(24, 24, 27, 0.035);
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .doc-wrap { position: relative; z-index: 1; }
+
+    .letterhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 9px;
+      border-bottom: 2pt solid #18181B;
+      margin-bottom: 14px;
+    }
+    .lh-left img { height: 32px; width: auto; display: block; }
+    .lh-right {
+      text-align: right;
+      font-size: 8pt;
+      line-height: 1.38;
+      color: #52525B;
+    }
+    .lh-name {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: #18181B;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #18181B 0%, #2E1065 65%, #4C1D95 100%);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      page-break-inside: avoid;
+    }
+    .hero-text { flex: 1; }
+    .hero-tag {
+      font-size: 7pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #C4B5FD;
+      margin-bottom: 4px;
+    }
+    .hero-banner h1 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 14.5pt;
+      font-weight: 700;
+      margin: 0 0 5px 0;
+      color: #FFFFFF;
+      line-height: 1.22;
+    }
+    .hero-sub {
+      font-size: 8.6pt;
+      color: #E4E4E7;
+      margin: 0;
+      line-height: 1.42;
+    }
+    .hero-logo-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-logo-box img { height: 32px; width: auto; display: block; }
+
+    h2 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #18181B;
+      margin: 14px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 1.5pt solid #18181B;
+      page-break-after: avoid;
+    }
+    p { margin: 4px 0 7px 0; }
+
+    .script-box {
+      background: #FAFAFA;
+      border: 1px solid #E4E4E7;
+      border-left: 3pt solid #18181B;
+      border-radius: 5px;
+      padding: 7px 10px;
+      margin: 5px 0 7px 0;
+      page-break-inside: avoid;
+    }
+    .script-label {
+      font-size: 7.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4C1D95;
+      margin-bottom: 3px;
+    }
+    .script-quote {
+      font-style: italic;
+      color: #18181B;
+      margin: 0;
+      font-size: 8.8pt;
+      line-height: 1.46;
+    }
+
+    .qa-card {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-top: 2.5pt solid #4C1D95;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      page-break-inside: avoid;
+    }
+    .qa-q {
+      font-weight: 700;
+      color: #18181B;
+      font-size: 9.2pt;
+      margin-bottom: 4px;
+    }
+    .qa-why {
+      font-size: 8pt;
+      color: #52525B;
+      margin-bottom: 5px;
+    }
+    .qa-say {
+      background: #F5F3FF;
+      border-left: 2.5pt solid #4C1D95;
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 8.6pt;
+      color: #18181B;
+      line-height: 1.45;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 12px 0;
+      font-size: 8.3pt;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #18181B;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 600;
+      font-size: 8pt;
+    }
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #E4E4E7;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #FAFAFA; }
+
+    .green { color: #047857; font-weight: 600; }
+    .red { color: #BE123C; font-weight: 600; }
+
+    .doc-footer {
+      margin-top: 16px;
+      padding-top: 7px;
+      border-top: 1.5pt solid #18181B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.8pt;
+      color: #52525B;
+      page-break-inside: avoid;
+    }
+    .ft-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: #18181B;
+    }
+    .ft-brand img { height: 15px; width: 15px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="watermark">FOUNDER INTERNAL &bull; HINGLISH</div>
+  <div class="doc-wrap">
+
+    <header class="letterhead">
+      <div class="lh-left"><img src="../public/logo-black.png" alt="DocuReady Logo" /></div>
+      <div class="lh-right">
+        <div class="lh-name">Ashley Ajoy Ghose</div>
+        <div>Founder, DocuReady Dev &amp; DocuReady Shop</div>
+        <div>+91 90048 04043 &bull; desk@docuready.space &bull; docuready.space</div>
+      </div>
+    </header>
+
+    <section class="hero-banner">
+      <div class="hero-text">
+        <div class="hero-tag">Founder Hiring Playbook &bull; Casual Hinglish</div>
+        <h1>BDE Interview Script &amp; Candidate Q&amp;A Guide</h1>
+        <p class="hero-sub">15-minute natural Hinglish call script, /apply answers check karne ka fast filter, aur company status, leads, base pay, commission &amp; growth ke sawaalon ke seedhe jawaab.</p>
+      </div>
+      <div class="hero-logo-box">
+        <img src="../public/logo.png" alt="DocuReady Light Logo" />
+      </div>
+    </section>
+
+    <h2>1. /apply Form Check Karne Ka Fast Filter (60 Seconds)</h2>
+    <p>Call karne se pehle <code>/workspace/admin &rarr; Applications</code> mein candidate ke answers pe ek nazar daal lo:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">Section</th>
+          <th style="width:39%;">Green Flags (Call Karo)</th>
+          <th style="width:39%;">Red Flags (Skip / Reject)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Alignment (Q5–Q7)</strong></td>
+          <td><span class="green">STRONG_FIT:</span> Founder-led studio ke saath grow karne ke liye excited hai, Mon–Sat + Mumbai meets aur 20% commission se comfortable hai.</td>
+          <td><span class="red">FLAGGED_MISMATCH:</span> Sirf badi corporate company chahiye, 6-day week/meets nahi kar sakta, ya sirf fixed salary chahiye.</td>
+        </tr>
+        <tr>
+          <td><strong>Service Samajh (Q8–Q12)</strong></td>
+          <td>Simple roz-marra ki bhasha mein samjhata hai (trust, Google pe dikhna, repeat orders). Q11 mein <em>Web Design / Custom Web App</em> select kiya hai.</td>
+          <td>Heavy jargon bolta hai, Q12 mein pushy telemarketer jaisa sound karta hai, ya Q11 mein Visiting Card / Not Sure pick kiya hai.</td>
+        </tr>
+        <tr>
+          <td><strong>Mindset &amp; Grit (Q13–Q18)</strong></td>
+          <td>Q16 mein apna reset tarika likha hai, direct feedback positively leta hai (Q17), aur income goal ke hisaab se realistic calls/hours likhe hain (Q18).</td>
+          <td>Sirf 2–3 words likh ke chhod diya (&ldquo;I work hard&rdquo;), feedback se defensive hota hai, ya 5 calls mein &#8377;80k maang raha hai.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. 15-Minute Founder Call Script (Natural Hinglish)</h2>
+
+    <div class="script-box">
+      <div class="script-label">Step 1 &bull; Casual Opening (Minutes 0–2)</div>
+      <p class="script-quote">&ldquo;Hey [Name], Ashley bol raha hoon DocuReady Dev se. Sabse pehle thank you itne dhyaan se /apply form bharne ke liye—maine khud saare answers padhe. Dekho, ye koi boring HR interview nahi hai; bas 15 minute ki ek casual baat hai taaki samajh aaye humari vibe match hoti hai ya nahi, ek chhota sa 60-second pitch test karenge, aur tumhare jo bhi doubts hain company, leads ya payouts ko leke, wo clear karunga.&rdquo;</p>
+    </div>
+
+    <div class="script-box">
+      <div class="script-label">Step 2 &bull; Solo-Founder Stage &amp; Reality Check (Minutes 2–5)</div>
+      <p class="script-quote">&ldquo;Ek cheez ekdum seedhe aur honest tareeke se bata deta hoon: abhi tech aur delivery side main akela handle karta hoon, aur tum ek founding BDE ke role mein join karoge jo humein ek structured agency banne mein help karega. Iska matlab beech mein koi managers ya politics nahi hai—tum roz directly mere saath kaam karoge—par saath hi hum tabhi jeetenge jab clients pay karenge. Kya tum genuinely is early-stage setup mein kaam karne ke liye ready ho?&rdquo;</p>
+    </div>
+
+    <div class="script-box">
+      <div class="script-label">Step 3 &bull; Live 60-Second Cold-Call Roleplay (Minutes 5–10)</div>
+      <p class="script-quote">&ldquo;Chalo ek chhota sa fun test karte hain, bilkul pressure mat lena. Maan lo main Bandra mein ek bakery ya clinic chalata hoon. Maine phone uthaya aur bola, &lsquo;Hello, kaun bol raha hai?&rsquo; Tumne dekha mera Instagram active hai par website nahi hai. Mujhe 30–45 seconds mein pitch karo—ekdum normal insaan ki tarah baat karna, ratta maara hua script nahi.&rdquo;</p>
+    </div>
+    <p><strong>Kya notice karna hai:</strong> Awaaz mein confidence aur smoothness ho, &ldquo;Sir/Ma&rsquo;am I am calling from...&rdquo; wala robotic tone na ho, aur jab tum bolo &ldquo;Instagram kaafi hai mere liye&rdquo;, toh wo argue na kare balki pyaar se <em>free mockup/preview</em> dikhane pe baat le aaye.</p>
+
+    <div class="script-box">
+      <div class="script-label">Step 4 &bull; Candidate Ke Sawaal + Closing (Minutes 10–15)</div>
+      <p class="script-quote">&ldquo;Form mein tumne likha tha [Q19 reference karo agar bhara ho]—uspe baat karte hain. Iske alawa leads, targets, ya payouts ke baare mein kuch bhi poochna hai toh khul ke poocho.&rdquo;<br /><strong>Agar pasand aaya:</strong> &ldquo;Mujhe tumhara approach achha laga. Main aaj WhatsApp pe Doc 01 (Offer &amp; Commission Agreement) aur Day-1 Workspace link bhej raha hoon. Aaj raat aaraam se padh lo, aur kal subah 10:00 AM se shuru karte hain.&rdquo;</p>
+    </div>
+
+    <h2>3. Candidate Ke Common Sawaal &amp; Unke Seedhe Jawaab</h2>
+    <p>Jo smart aur serious candidates honge, wo company, leads aur paise ko leke ye sawaal zaroor poochenge:</p>
+
+    <div class="qa-card">
+      <div class="qa-q">Q1. &ldquo;Kya DocuReady Dev Pvt Ltd registered hai? Abhi solo-run kyun hai?&rdquo;</div>
+      <div class="qa-why"><strong>Asli matlab:</strong> &ldquo;Company genuine hai na? Mera commission toh nahi atkegea?&rdquo;</div>
+      <div class="qa-say"><strong>Ye bolo:</strong> &ldquo;Hum ek independent, founder-led digital studio hain (<code>docuready.space</code>)—koi badi Pvt Ltd nahi jisme 50 managers baithe hon. Saara design, website aur app ka kaam main khud build karta hoon, isiliye humare rates (&#8377;3,599–&#8377;8,999+) badi agencies se 70% saste aur fast hote hain. Har BDE ko proper written Offer &amp; Commission Agreement (Doc 01), apna private CRM workspace, aur transparent payout statement (Doc 06) milta hai—toh tumhara ek-ek rupaya tracked rehta hai.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q2. &ldquo;Leads kahan se aayengi? Cold hain ya warm? Agar numbers band nikle toh?&rdquo;</div>
+      <div class="qa-why"><strong>Asli matlab:</strong> &ldquo;Kya mujhe khud Google Maps se numbers nikaalne padenge?&rdquo;</div>
+      <div class="qa-say"><strong>Ye bolo:</strong> &ldquo;Tumhein ek bhi number khud dhundhne ki zaroorat nahi hai. Har working day subah 8:30 AM IST ko humara system automatically 40 curated B2B/SMB leads tumhare workspace dialer mein daal deta hai. Ye outbound cold/warm leads hoti hain—local shops, clinics, cafes, wholesalers jinke paas ya toh website nahi hai ya purani hai. Cold calling mein kuch log phone nahi uthate, isiliye roz 40 fresh leads milti hain aur Mockup-First pitch milta hai taaki interested owners turant hook hon.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q3. &ldquo;Base pay &#8377;5,000–&#8377;10,000 kyun hai? Achhi kamai kaise hogi?&rdquo;</div>
+      <div class="qa-why"><strong>Asli matlab:</strong> &ldquo;Kya main mahine ka &#8377;25k–&#8377;50k+ kama sakta hoon?&rdquo;</div>
+      <div class="qa-say"><strong>Ye bolo:</strong> &ldquo;&#8377;5k–&#8377;10k base sirf tumhari daily consistency ke liye hai—wo tumhari income ki limit nahi hai. Asli paisa flat 20% commission mein hai (minimum &#8377;3,000 project floor). Agar tum roz sirf &#8377;10,000 ki sale close karte ho 20–24 din tak, toh mahine ki sale &#8377;2,00,000+ hoti hai—jiska seedha &#8377;40,000+ commission tumhara hota hai, base ke alawa. Badi companies &#8377;15k fixed deke 2% commission deti hain; humne ulta rakha hai taaki closer ko poora 20% mile.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q4. &ldquo;20% commission kab milta hai? Agar client pehle 50% advance de toh?&rdquo;</div>
+      <div class="qa-why"><strong>Asli matlab:</strong> &ldquo;Kya mujhe project khatam hone tak 1 mahina wait karna padega?&rdquo;</div>
+      <div class="qa-say"><strong>Ye bolo:</strong> &ldquo;Jaise hi client ka payment clear hota hai—chahe wo 50% kickoff advance hi kyun na ho—tumhara 20% ussi din tumhare workspace ledger mein add ho jaata hai aur tumhare Weekly ya Monthly payout cycle pe Doc 06 statement ke saath transfer hota hai.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q5. &ldquo;Kya mujhe website/app banana padega ya tech support dena hoga?&rdquo;</div>
+      <div class="qa-why"><strong>Asli matlab:</strong> &ldquo;Mera kaam sirf sales hai na?&rdquo;</div>
+      <div class="qa-say"><strong>Ye bolo:</strong> &ldquo;Bilkul nahi. Tumhein zero coding ya designing karni hai. Tumhara kaam sirf call karna, client ki need samajhna, humari 3 services (Graphic Design, Web, Apps) pitch karna aur warm/hot leads ya closed deals handoff karna hai. Tech aur delivery poori tarah main sambhalta hoon.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q6. &ldquo;Mumbai mein 2–4 meets kaise hongi, aur WeWork ka kharcha kaun dega?&rdquo;</div>
+      <div class="qa-why"><strong>Asli matlab:</strong> &ldquo;Meri salary se paise toh nahi katenge?&rdquo;</div>
+      <div class="qa-say"><strong>Ye bolo:</strong> &ldquo;Daily calling Work From Home hai (10:00 AM–6:30 PM IST, Mon–Sat; Sundays aur 2nd &amp; 4th Saturdays off). Mahine mein 2 se 4 baar hum Mumbai mein WeWork ya kisi central venue pe milte hain live pitch review aur coaching ke liye. Venue ka kharcha company cover karti hai—tumhein sirf aana hai.&rdquo;</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-q">Q7. &ldquo;6–12 mahine baad mera growth kya hoga?&rdquo;</div>
+      <div class="qa-why"><strong>Asli matlab:</strong> &ldquo;Kya main hamesha cold calling hi karta rahunga?&rdquo;</div>
+      <div class="qa-say"><strong>Ye bolo:</strong> &ldquo;Abhi hum solo studio se ek global agency ban rahe hain. Jo BDEs abhi join karke Indian aur international clients close karna seekh lenge, aage chal ke wahi humare pehle Team Leads aur Account Managers banenge—naye callers ko manage karenge aur team overrides bhi kamayenge.&rdquo;</div>
+    </div>
+
+    <footer class="doc-footer">
+      <div class="ft-brand">
+        <img src="../public/icon.png" alt="DocuReady Icon" />
+        <span>DocuReady Dev &bull; Founder Internal Playbook (Hinglish)</span>
+      </div>
+      <div>docuready.space &bull; desk@docuready.space &bull; +91 90048 04043</div>
+    </footer>
+
+  </div>
+</body>
+</html>
