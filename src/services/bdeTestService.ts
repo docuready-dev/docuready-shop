@@ -2,11 +2,12 @@ import { addDoc, collection } from 'firebase/firestore';
 import { ensureFirebaseAuth, getFirestoreDb, isFirebaseConfigured } from '@/workspace/firebase';
 
 export type TestLang = 'en' | 'hi';
+export type AssessmentOutcome = 'PASS' | 'HOLD' | 'FAIL';
 
 export interface McqOption {
   id: string;
   label: { en: string; hi: string };
-  closenessScore: number; // Lenient 5..10 scale
+  closenessScore: number; // Strict 0, 3, 7, 10 scale
 }
 
 export interface BdeTestMcqQuestion {
@@ -26,269 +27,252 @@ export interface BdeTestTextQuestion {
 
 export type BdeTestQuestion = BdeTestMcqQuestion | BdeTestTextQuestion;
 
+export const TEST_DURATION_SECONDS = 12 * 60; // 12-minute strict window
+
 export const BDE_TEST_QUESTIONS: BdeTestQuestion[] = [
   {
     id: 'q1_instagram_vs_website',
     type: 'mcq',
     scenario: {
-      en: '1. A Bandra cafe owner says on the call: "I already get orders from my Instagram page, why should I spend money on a website?" What is your most natural response?',
-      hi: '1. Bandra ke ek cafe owner ne call par bola: "Mujhe toh Instagram se hi orders mil jaate hain, main website par paise kyun kharch karoon?" Aapka sabse natural jawaab kya hoga?',
+      en: '1. A Bandra cafe owner says on the call: "I already get steady orders from my Instagram page, why should I spend money on a website right now?" Which reply is closest to DocuReady\'s approach?',
+      hi: '1. Bandra ke ek cafe owner call par bolte hain: "Mujhe toh Instagram se hi steady orders mil jaate hain, main abhi website par paise kyun kharch karoon?" DocuReady ke hisaab se sabse sahi reply kaunsa hai?',
     },
     options: [
       {
         id: 'a',
         closenessScore: 10,
         label: {
-          en: '"Totally fair, Instagram is great for discovery! A website just makes sure when someone searches your cafe on Google or wants your menu/order link without logging in, they trust you like an established brand, and we can show you a quick free mockup first."',
-          hi: '"Bilkul sahi, Instagram discovery ke liye badhiya hai! Website bas ye ensure karti hai ki jab koi Google par search kare ya bina login ke menu/order link chahe, toh aap ek established brand lago, aur hum pehle aapko ek free mockup dikha sakte hain."',
+          en: '"Instagram is great for discovery! A website just ensures that when someone Googles your cafe or wants your menu without logging in, you look like an established brand. Can I send a free 1-screen mockup so you can see the difference?"',
+          hi: '"Instagram discovery ke liye badhiya hai! Website bas ye ensure karti hai ki jab koi Google par search kare ya bina login ke menu chahe, toh aap ek established brand lago. Kya main aapko ek free 1-screen mockup bhejoon?"',
         },
       },
       {
         id: 'b',
-        closenessScore: 8,
-        label: {
-          en: '"Instagram algorithms change every month, so having your own website gives you full control and better Google visibility for local customers."',
-          hi: '"Instagram ka algorithm har mahine badalta hai, isliye apni website hone se aapko full control aur Google par better visibility milti hai."',
-        },
-      },
-      {
-        id: 'c',
-        closenessScore: 6,
-        label: {
-          en: '"Yes, but every serious business needs a website nowadays. Our starter landing page is very affordable, should I send pricing?"',
-          hi: '"Haan, par aajkal har serious business ko website chahiye hoti hai. Hamara starter plan kaafi affordable hai, kya main pricing bhej doon?"',
-        },
-      },
-      {
-        id: 'd',
-        closenessScore: 5,
-        label: {
-          en: '"Instagram is only for photos, you cannot run a real business without a website."',
-          hi: '"Instagram sirf photos ke liye hai, bina website ke aap real business nahi chala sakte."',
-        },
-      },
-    ],
-  },
-  {
-    id: 'q2_price_objection_cousin',
-    type: 'mcq',
-    scenario: {
-      en: '2. A clinic owner says: "₹8,999 for a full web/mobile app? My nephew or a local freelancer said he can make something for ₹2,000." How do you handle this?',
-      hi: '2. Ek clinic owner bolte hain: "Web/mobile app ke liye ₹8,999? Mera bhanja ya local freelancer toh ₹2,000 mein bana dega." Aap isko kaise handle karoge?',
-    },
-    options: [
-      {
-        id: 'a',
-        closenessScore: 10,
-        label: {
-          en: '"That makes sense if you just want a basic template. With DocuReady, ₹8,999 gives you a live database, login, Razorpay payments, and 100% portable code with zero agency lock-in, so you do not get stuck rebuilding it in 3 months."',
-          hi: '"Agar aapko sirf basic template chahiye toh wo theek hai. DocuReady mein ₹8,999 mein live database, login, Razorpay aur 100% portable code milta hai bina kisi lock-in ke, taaki aapko 3 mahine baad dubara kharcha na karna pade."',
-        },
-      },
-      {
-        id: 'b',
-        closenessScore: 8,
-        label: {
-          en: '"Freelancers at ₹2,000 often disappear when you need updates or payment integration. We give you a structured build and direct founder support."',
-          hi: '"₹2,000 wale freelancers aksar updates ya payment integration ke time gayab ho jaate hain. Hum aapko proper build aur direct founder support dete hain."',
-        },
-      },
-      {
-        id: 'c',
         closenessScore: 7,
         label: {
-          en: '"If ₹8,999 feels high right now, we also have our Standard ₹3,599 tier to get you started cleanly without compromising quality."',
-          hi: '"Agar abhi ₹8,999 zyada lag raha hai, toh humare paas ₹3,599 ka Standard plan bhi hai jisse aap cleanly start kar sakte ho."',
+          en: '"Social media algorithms keep changing every month, so having your own website gives you long-term control and better Google search ranking."',
+          hi: '"Social media algorithms har mahine badalte hain, isliye apni website hone se aapko long-term control aur Google par better ranking milti hai."',
+        },
+      },
+      {
+        id: 'c',
+        closenessScore: 3,
+        label: {
+          en: '"Every serious cafe has a website today, and our starter landing page is very affordable. Should I share our rate card on WhatsApp?"',
+          hi: '"Aajkal har serious cafe ke paas website hoti hai, aur hamara starter plan kaafi affordable hai. Kya main WhatsApp par rate card bhejoon?"',
         },
       },
       {
         id: 'd',
-        closenessScore: 5,
+        closenessScore: 0,
         label: {
-          en: '"Okay, let me ask my manager if we can match ₹2,000 for you."',
-          hi: '"Theek hai, main apne manager se poochta hoon ki kya hum ₹2,000 mein kar sakte hain."',
+          en: '"Instagram is fine for photos, but customers do not trust businesses that do not have a website."',
+          hi: '"Instagram sirf photos ke liye theek hai, par bina website ke customers business par trust nahi karte."',
         },
       },
     ],
   },
   {
-    id: 'q3_send_details_whatsapp',
+    id: 'q2_pay_after_delivery',
     type: 'mcq',
     scenario: {
-      en: '3. Ten seconds into your call, a busy shop owner says: "Send details on WhatsApp, I will check later" and is about to hang up. What do you say in the last 5 seconds?',
-      hi: '3. Call ke 10 second baad hi ek busy shop owner bolte hain: "Details WhatsApp par bhej do, baad mein dekhunga" aur phone rakhne wale hain. Aakhri 5 second mein aap kya bologe?',
+      en: '2. A clinic owner likes your pitch but asks: "Can I pay 100% only after the entire website or app is built and live?" How should you respond?',
+      hi: '2. Ek clinic owner ko pitch pasand aayi par wo poochte hain: "Kya main poora 100% payment tab kar sakta hoon jab website ya app poori tarah live ho jaaye?" Aapka response kya hona chahiye?',
     },
     options: [
       {
         id: 'a',
         closenessScore: 10,
         label: {
-          en: '"Sure, I will send it right away! Just one quick thing so I do not spam you, are you looking more for a website, a logo refresh, or an order app? I will send a custom 1-screen preview instead of a boring PDF."',
-          hi: '"Bilkul, main abhi bhejta hoon! Bas ek second taaki main aapko faltu spam na karoon, aapko website chahiye, logo refresh, ya order app? Main boring PDF ke bajay ek custom preview bhej dunga."',
+          en: '"To keep it fair for both sides, we first show you a visual mockup direction. Once you approve it, we start on a 50% kickoff milestone with live order tracking at /dashboard, and the final 50% is only after you review the build."',
+          hi: '"Dono sides ke liye fair rakhne ke liye, pehle hum aapko visual mockup direction dikhate hain. Approve karne par 50% kickoff milestone se kaam shuru hota hai /dashboard live tracking ke saath, aur baaki 50% review ke baad."',
         },
       },
       {
         id: 'b',
-        closenessScore: 8,
+        closenessScore: 7,
         label: {
-          en: '"Definitely! Should I message you on this same number, and is 5 PM a good time for a quick 2-minute follow-up?"',
-          hi: '"Zaroor! Kya main isi number par WhatsApp karoon, aur kya shaam 5 baje 2 minute follow-up call kar sakta hoon?"',
+          en: '"Because our team builds everything custom from scratch, we follow a 50% advance and 50% delivery milestone structure."',
+          hi: '"Kyunki hamari team sab kuch custom scratch se banati hai, hum 50% advance aur 50% delivery milestone par kaam karte hain."',
         },
       },
       {
         id: 'c',
-        closenessScore: 6,
+        closenessScore: 3,
         label: {
-          en: '"Okay sir, sending our full rate card and brochure on WhatsApp now. Please check and reply."',
-          hi: '"Okay sir, main abhi poora rate card aur brochure WhatsApp kar raha hoon. Please dekh kar reply kijiyega."',
+          en: '"Unfortunately company policy does not allow work to begin without an advance payment first."',
+          hi: '"Company policy ke hisaab se bina advance payment ke hum kaam shuru nahi kar sakte."',
         },
       },
       {
         id: 'd',
-        closenessScore: 5,
+        closenessScore: 0,
         label: {
-          en: '"Sir, nobody reads WhatsApp messages, please give me 2 minutes on the call right now."',
-          hi: '"Sir, WhatsApp par koi nahi padhta, please mujhe abhi call par 2 minute de dijiye."',
+          en: '"Sure, let me check with the founder if we can build the whole project first and collect payment later."',
+          hi: '"Theek hai, main founder se poochta hoon ki kya hum pehle poora project bana kar baad mein payment le sakte hain."',
         },
       },
     ],
   },
   {
-    id: 'q4_pay_after_delivery',
+    id: 'q3_wholesale_portal',
     type: 'mcq',
     scenario: {
-      en: '4. A prospect likes the idea but asks: "Can I pay 100% only after the entire app or website is live and delivered?" How do you respond?',
-      hi: '4. Ek prospect ko idea pasand aaya par wo poochte hain: "Kya main poora 100% payment tab kar sakta hoon jab website ya app live aur deliver ho jaaye?" Aap kya jawaab doge?',
+      en: '3. A wholesale distributor tells you their regular buyers call 20 times a day just to check today\'s stock rates and place repeat bulk orders. What is the sharpest pitch?',
+      hi: '3. Ek wholesale distributor batate hain ki unke regular buyers din mein 20 baar call karke aaj ke stock rates poochte hain aur repeat bulk orders dete hain. Sabse sharp pitch kaunsi hai?',
     },
     options: [
       {
         id: 'a',
         closenessScore: 10,
         label: {
-          en: '"We keep it super fair and transparent: we show you a visual mockup/direction first, then start build on a 50% kickoff milestone with live order tracking at /dashboard, and the remaining 50% only after you review the build."',
-          hi: '"Hum bilkul fair aur transparent rakhte hain: pehle aapko visual mockup dikhate hain, phir 50% kickoff milestone par kaam start hota hai jisme aapko /dashboard par live tracking milti hai, aur baaki 50% review ke baad."',
+          en: '"Pitch a Premium Web Portal or PWA (₹8,999) where buyers log in, check live daily rates, and place bulk orders in 30 seconds, saving them 2+ hours of daily phone calls."',
+          hi: '"Unhein Premium Web Portal ya PWA (₹8,999) pitch karein jahan buyers login karke live daily rates dekhein aur 30 second mein bulk order daalein, jisse unke roz ke 2+ ghante bachenge."',
         },
       },
       {
         id: 'b',
-        closenessScore: 8,
+        closenessScore: 7,
         label: {
-          en: '"Because our founder builds custom assets from day one, we work on a 50% advance and 50% on delivery milestone structure so both sides are protected."',
-          hi: '"Kyunki hamare founder day-one se custom build karte hain, hum 50% advance aur 50% delivery milestone par kaam karte hain taaki dono sides safe rahein."',
+          en: '"Pitch a standard online catalog website so buyers can browse their product list anytime without calling."',
+          hi: '"Unhein ek standard online catalog website pitch karein taaki buyers bina call kiye products dekh sakein."',
         },
       },
       {
         id: 'c',
-        closenessScore: 6,
+        closenessScore: 3,
         label: {
-          en: '"No, company policy requires advance payment before we start any work."',
-          hi: '"Nahi, company policy ke hisaab se kaam shuru karne se pehle advance payment zaroori hai."',
+          en: '"Pitch a Graphic Design & Social Creative Pack so their wholesale brand looks more professional to new buyers."',
+          hi: '"Unhein Graphic Design & Social Creative Pack pitch karein taaki naye buyers ke saamne unka brand professional lage."',
         },
       },
       {
         id: 'd',
-        closenessScore: 5,
+        closenessScore: 0,
         label: {
-          en: '"Sure, we can build the whole app first for free and you can pay later if you like it."',
-          hi: '"Bilkul, hum pehle poora app free mein bana denge, pasand aaye toh baad mein pay kar dena."',
+          en: '"Pitch a ₹3,599 static 4-screen APK without login or database so it fits a lower budget."',
+          hi: '"Unhein bina login ya database wala ₹3,599 ka static 4-screen APK pitch karein taaki budget kam rahe."',
         },
       },
     ],
   },
   {
-    id: 'q5_wholesale_portal',
+    id: 'q4_call_next_month',
     type: 'mcq',
     scenario: {
-      en: '5. A wholesale spice distributor tells you their regular buyers call 20 times a day just to ask today\'s rates and place repeat orders. Which solution + pitch fits best?',
-      hi: '5. Ek wholesale spice distributor bolte hain ki unke regular buyers din mein 20 baar call karke aaj ke rates poochte hain aur repeat orders dete hain. Kaunsa solution + pitch sabse best rahega?',
+      en: '4. A prospect says: "Sounds interesting, but I am swamped with inventory this week. Call me next month." What do you do?',
+      hi: '4. Ek prospect bolte hain: "Idea achha hai, par is hafte main inventory mein bahut busy hoon. Agle mahine call karna." Aap kya karoge?',
     },
     options: [
       {
         id: 'a',
         closenessScore: 10,
         label: {
-          en: '"Pitch a Premium Web Portal or PWA (₹8,999) where their buyers log in, see live daily rates, and place bulk orders in 30 seconds, saving 2+ hours of daily phone calls."',
-          hi: '"Unhein Premium Web Portal ya PWA (₹8,999) pitch karunga jahan buyers login karke live daily rates dekh sakein aur 30 second mein bulk order daal sakein, isse unke roz ke 2+ ghante bachenge."',
+          en: '"Totally understand! Let me schedule a quick follow-up for [exact date 10-14 days out], and I will drop a 1-image mockup idea on WhatsApp today so you can glance at it whenever you get 30 seconds."',
+          hi: '"Bilkul samajhta hoon! Main [10-14 din baad ki exact date] ka follow-up set kar leta hoon, aur tab tak WhatsApp par ek 1-image mockup idea bhej dunga taaki jab 30 second milein toh dekh lena."',
         },
       },
       {
         id: 'b',
-        closenessScore: 8,
+        closenessScore: 7,
         label: {
-          en: '"Pitch an Online Storefront / Catalog Website so buyers can browse products online instead of calling."',
-          hi: '"Unhein Online Storefront / Catalog Website pitch karunga taaki buyers call karne ke bajay online products dekh sakein."',
+          en: '"Sure, what exact date next month works best? I will mark it on my calendar and call you back then."',
+          hi: '"Zaroor, agle mahine kaunsi exact date best rahegi? Main calendar par mark karke us din call kar lunga."',
         },
       },
       {
         id: 'c',
-        closenessScore: 6,
+        closenessScore: 3,
         label: {
-          en: '"Pitch a Graphic Design Logo & Social Media Pack so their brand looks bigger to buyers."',
-          hi: '"Unhein Graphic Design Logo & Social Media Pack pitch karunga taaki unka brand bada lage."',
+          en: '"Okay sir, I will call you next month." (No mockup sent, no exact date set).',
+          hi: '"Okay sir, main agle mahine call karunga." (Na mockup bheja, na exact date fix ki).',
         },
       },
       {
         id: 'd',
-        closenessScore: 5,
+        closenessScore: 0,
         label: {
-          en: '"Tell them to hire a receptionist to answer the 20 phone calls."',
-          hi: '"Unhein bolunga ki 20 calls uthane ke liye ek receptionist rakh lein."',
+          en: '"Our pricing may increase next month, so it is better if you lock in your slot today."',
+          hi: '"Agle mahine hamare prices badh sakte hain, isliye aaj hi slot book kar lena better rahega."',
         },
       },
     ],
   },
   {
-    id: 'q6_call_next_month',
-    type: 'mcq',
+    id: 'q5_price_objection_typed',
+    type: 'text',
     scenario: {
-      en: '6. A prospect says: "Sounds good, but I\'m swamped with inventory this week. Call me next month." What is the smartest BDE move?',
-      hi: '6. Ek prospect bolte hain: "Idea achha hai, par is hafte main inventory mein bahut busy hoon. Agle mahine call karna." Sabse smart BDE move kya hoga?',
+      en: '5. Reality Response (Your Own Words): A prospect says "₹8,999 is too expensive, a local freelancer offered to build it for ₹2,000." Write the exact 2-3 natural sentences you would say on the phone.',
+      hi: '5. Reality Response (Apne Shabdon Mein): Ek prospect bolta hai "₹8,999 bahut mehnga hai, ek local freelancer ₹2,000 mein bana raha hai." Call par aap exact kya 2-3 natural sentences bologe?',
     },
-    options: [
-      {
-        id: 'a',
-        closenessScore: 10,
-        label: {
-          en: '"No problem at all! Let me mark a quick follow-up for [exact date 10–14 days out], and in the meantime, I\'ll drop a 1-image mockup idea on WhatsApp so you can glance at it whenever you have 30 seconds."',
-          hi: '"Bilkul koi baat nahi! Main [10–14 din baad ki exact date] ka follow-up mark kar leta hoon, aur tab tak WhatsApp par ek chhota sa mockup idea bhej dunga taaki jab 30 second milein toh dekh lena."',
-        },
-      },
-      {
-        id: 'b',
-        closenessScore: 8,
-        label: {
-          en: '"Sure, what date next month works best? I will put it on my calendar and give you a quick ring then."',
-          hi: '"Zaroor, agle mahine kaunsi date best rahegi? Main calendar mein note karke us din call kar lunga."',
-        },
-      },
-      {
-        id: 'c',
-        closenessScore: 6,
-        label: {
-          en: '"Okay, I will call you next month." (Marks lead as Not Interested / Closed).',
-          hi: '"Theek hai, agle mahine call karunga." (Aur lead ko close mark kar diya).',
-        },
-      },
-      {
-        id: 'd',
-        closenessScore: 5,
-        label: {
-          en: '"If you wait till next month our discount will expire, you should book today."',
-          hi: '"Agar aap agle mahine tak wait karoge toh discount khatam ho jayega, aaj hi book kar lo."',
-        },
-      },
+    placeholder: {
+      en: 'Type your own natural 2-3 sentence reply (copy-paste is blocked)...',
+      hi: 'Apna natural 2-3 sentence jawaab type karein (copy-paste blocked hai)...',
+    },
+    idealKeywords: [
+      'database',
+      'razorpay',
+      'payment',
+      'support',
+      'lock',
+      'portable',
+      'template',
+      'quality',
+      'disappear',
+      'rebuild',
+      'standard',
+      '3599',
+      '3,599',
+      'login',
+      'security',
+      'trust',
+      'mockup',
+      'bharosa',
+      'sasta',
+      'kaam',
+    ],
+  },
+  {
+    id: 'q6_whatsapp_hangup_typed',
+    type: 'text',
+    scenario: {
+      en: '6. Reality Response (Your Own Words): Ten seconds into the call, a busy owner says "Just send details on WhatsApp" and is about to hang up. What exact 1-2 lines do you say before they disconnect?',
+      hi: '6. Reality Response (Apne Shabdon Mein): Call ke 10 second baad hi ek busy owner bolta hai "Details WhatsApp par bhej do" aur phone rakhne wala hai. Disconnect hone se pehle aap exact kya 1-2 lines bologe?',
+    },
+    placeholder: {
+      en: 'Type your quick 1-2 line response...',
+      hi: 'Apni quick 1-2 lines type karein...',
+    },
+    idealKeywords: [
+      'website',
+      'logo',
+      'app',
+      'mockup',
+      'preview',
+      'spam',
+      'same',
+      'number',
+      'time',
+      'evening',
+      'kal',
+      'shaam',
+      'bhej',
+      'chahiye',
+      'quick',
+      'custom',
+      'follow',
     ],
   },
   {
     id: 'q7_outdated_site_voice',
     type: 'text',
     scenario: {
-      en: '7. Reality Check (Your Own Words): You open a local dental clinic\'s website on your phone, the text is tiny, half the buttons are broken, and it takes 8 seconds to load. Write the exact 2–3 friendly lines you would say when the doctor picks up.',
-      hi: '7. Reality Check (Apne Shabdon Mein): Aapne ek local dental clinic ki website phone par kholi, text bahut chhota hai, buttons toot rahe hain, aur load hone mein 8 second lagte hain. Doctor ke call uthane par aap exact kya 2–3 friendly lines bologe?',
+      en: '7. Reality Response (Your Own Words): You open a dental clinic\'s website on your phone: tiny text, broken buttons, 8-second load time. Write the exact 2-3 friendly lines you say when the doctor picks up.',
+      hi: '7. Reality Response (Apne Shabdon Mein): Aapne ek dental clinic ki website phone par kholi: text chhota hai, buttons toot rahe hain, 8 second mein load hoti hai. Doctor ke call uthane par aap exact kya 2-3 friendly lines bologe?',
     },
     placeholder: {
-      en: 'Write your natural 2–3 line opener here (avoid copy-pasting from AI)...',
-      hi: 'Apni natural 2–3 opening lines yahan likhein (AI se copy-paste na karein)...',
+      en: 'Write your natural 2-3 line cold-call opener...',
+      hi: 'Apni natural 2-3 opening lines type karein...',
     },
     idealKeywords: [
       'website',
@@ -316,12 +300,12 @@ export const BDE_TEST_QUESTIONS: BdeTestQuestion[] = [
     id: 'q8_ghosted_after_mockup',
     type: 'text',
     scenario: {
-      en: '8. Reality Check (Your Own Words): A prospect said "Yes, send me the free mockup!" Two days ago you sent it on WhatsApp, they saw the blue ticks and did not reply. Write the exact short, non-pushy follow-up message you would send today.',
-      hi: '8. Reality Check (Apne Shabdon Mein): Ek prospect ne bola tha "Haan, free mockup bhejo!" 2 din pehle aapne WhatsApp par bheja, blue tick ho gaya par reply nahi aaya. Aaj aap bina pushy lage kya short follow-up message bhejoge?',
+      en: '8. Reality Response (Your Own Words): A prospect asked for a free mockup 2 days ago. You sent it on WhatsApp, saw blue ticks, and got no reply. Write the exact short, non-pushy follow-up message you send today.',
+      hi: '8. Reality Response (Apne Shabdon Mein): Ek prospect ne 2 din pehle free mockup manga tha. Aapne WhatsApp par bheja, blue tick hua par reply nahi aaya. Aaj aap bina pushy lage kya short follow-up message bhejoge?',
     },
     placeholder: {
-      en: 'Write your short WhatsApp follow-up message here...',
-      hi: 'Apna short WhatsApp follow-up message yahan likhein...',
+      en: 'Write your short WhatsApp follow-up message...',
+      hi: 'Apna short WhatsApp follow-up message type karein...',
     },
     idealKeywords: [
       'hi',
@@ -346,126 +330,182 @@ export const BDE_TEST_QUESTIONS: BdeTestQuestion[] = [
 ];
 
 export interface AiCheckResult {
-  status: 'CLEAN' | 'WARNING';
+  status: 'CLEAN' | 'INTEGRITY_FAIL';
   reasons: string[];
+  tabSwitches: number;
+  pasteAttempts: number;
+  keystrokeRatio: number;
 }
 
 export interface BdeTestEvaluation {
+  outcome: AssessmentOutcome;
   score: number;
   maxScore: number;
   percentage: number;
   salaryBracket: string;
-  bracketTitle: { en: string; hi: string };
-  encouragement: { en: string; hi: string };
+  outcomeTitle: { en: string; hi: string };
+  outcomeMessage: { en: string; hi: string };
   aiCheck: AiCheckResult;
 }
 
-const AI_PHRASING_PATTERNS = [
+const STRICT_AI_PATTERNS = [
   /as an ai/i,
   /delve into/i,
   /leverage/i,
   /synergy/i,
-  /streamline your digital presence/i,
-  /in today's fast-paced digital/i,
+  /streamline/i,
+  /in today's fast-paced/i,
   /elevate your brand/i,
-  /cutting-edge solution/i,
-  /bespoke digital/i,
-  /unlock your business potential/i,
+  /cutting-edge/i,
+  /bespoke/i,
+  /unlock your/i,
+  /furthermore/i,
+  /moreover/i,
+  /in conclusion/i,
+  /certainly!/i,
+  /i understand your concern/i,
+  /value proposition/i,
+  /digital footprint/i,
+  /comprehensive solution/i,
+  /\*\*[^*]+\*\*/,
+  /(^|\n)\s*[-*]\s+/m,
 ];
 
-function scoreTextAnswer(text: string, idealKeywords: string[]): number {
+function scoreTypedAnswerStrict(text: string, idealKeywords: string[]): number {
   const clean = text.trim().toLowerCase();
-  if (!clean) return 5;
-  const wordCount = clean.split(/\s+/).filter(Boolean).length;
+  if (!clean) return 0;
+
+  const words = clean.split(/\s+/).filter(Boolean);
+  const wordCount = words.length;
   const matchedKeywords = idealKeywords.filter((kw) => clean.includes(kw)).length;
 
-  // Lenient human-centered scoring: 6 baseline for any genuine attempt, up to 10
-  let pts = 6;
-  if (wordCount >= 8) pts += 1;
-  if (wordCount >= 16) pts += 1;
-  if (matchedKeywords >= 2) pts += 1;
-  if (matchedKeywords >= 4) pts += 1;
+  // Strict scoring: too short (< 8 words) or essay-length (> 75 words) is penalized
+  if (wordCount < 6) return 2;
+
+  let pts = 3;
+  if (wordCount >= 10 && wordCount <= 65) pts += 2;
+  else if (wordCount > 65) pts += 0; // Robotic/essay-length penalty
+
+  if (matchedKeywords >= 1) pts += 1;
+  if (matchedKeywords >= 2) pts += 2;
+  if (matchedKeywords >= 4) pts += 2;
+
   return Math.min(10, pts);
 }
 
-export function evaluateBdeTest(
-  answers: Record<string, string>,
-  elapsedSeconds: number,
-  pasteEventsCount: number
-): BdeTestEvaluation {
+export function evaluateBdeTest(params: {
+  answers: Record<string, string>;
+  elapsedSeconds: number;
+  pasteAttempts: number;
+  tabSwitches: number;
+  totalKeystrokes: number;
+}): BdeTestEvaluation {
+  const { answers, elapsedSeconds, pasteAttempts, tabSwitches, totalKeystrokes } = params;
   let score = 0;
   const maxScore = BDE_TEST_QUESTIONS.length * 10;
+
+  let totalTypedChars = 0;
+  let combinedTypedText = '';
 
   for (const q of BDE_TEST_QUESTIONS) {
     const ans = answers[q.id] || '';
     if (q.type === 'mcq') {
       const opt = q.options.find((o) => o.id === ans);
-      score += opt ? opt.closenessScore : 5;
+      score += opt ? opt.closenessScore : 0;
     } else {
-      score += scoreTextAnswer(ans, q.idealKeywords);
+      totalTypedChars += ans.trim().length;
+      combinedTypedText += ` ${ans}`;
+      score += scoreTypedAnswerStrict(ans, q.idealKeywords);
     }
   }
 
   const percentage = Math.round((score / maxScore) * 100);
+  const keystrokeRatio =
+    totalTypedChars > 0 ? Number((totalKeystrokes / totalTypedChars).toFixed(2)) : 1;
 
-  // Lenient ₹5,000 - ₹10,000 bracket mapping (never demotivating)
-  let salaryBracket = '₹5,000 – ₹6,500 / month + 20% Commission';
-  let bracketTitle = {
-    en: 'Foundation & Onboarding Bracket',
-    hi: 'Foundation & Onboarding Bracket',
-  };
-  let encouragement = {
-    en: 'You have a solid starting foundation! With a few real-world pitch tweaks during your first week with the founder, you can easily move into higher brackets and earn strong 20% commissions.',
-    hi: 'Aapka starting base bilkul solid hai! Pehle hafte mein founder ke saath kuch real-world pitch tweaks seekh kar aap aasani se upar wale bracket aur badhiya 20% commission tak pahunch sakte ho.',
-  };
-
-  if (percentage >= 82) {
-    salaryBracket = '₹8,500 – ₹10,000 / month + 20% Commission';
-    bracketTitle = {
-      en: 'Top Closer Bracket',
-      hi: 'Top Closer Bracket',
-    };
-    encouragement = {
-      en: 'Outstanding instincts! You naturally handle price, trust, and follow-up objections like a consultative closer without sounding pushy.',
-      hi: 'Shandaar instincts! Aap price, trust aur follow-up objections ko bina pushy lage ek consultative closer ki tarah handle karte ho.',
-    };
-  } else if (percentage >= 62) {
-    salaryBracket = '₹6,500 – ₹8,500 / month + 20% Commission';
-    bracketTitle = {
-      en: 'Strong Growth Bracket',
-      hi: 'Strong Growth Bracket',
-    };
-    encouragement = {
-      en: 'Great potential! You already understand the customer mindset well, with a little Mockup-First practice, you are right on track for the top ₹10,000 slab.',
-      hi: 'Bahut badhiya potential hai! Aap customer ki soch achhe se samajhte ho, thodi Mockup-First practice ke saath aap aasani se ₹10,000 slab tak pahunch jaoge.',
-    };
-  }
-
-  // AI / Integrity Check (transparent warning on both ends)
+  // Ultra-strict AI & Integrity checks
   const aiReasons: string[] = [];
-  if (pasteEventsCount > 0) {
-    aiReasons.push(`Detected ${pasteEventsCount} paste action(s) in written responses`);
+  if (pasteAttempts > 0) {
+    aiReasons.push(`Blocked ${pasteAttempts} paste/drop attempt(s)`);
   }
-  if (elapsedSeconds < 25) {
-    aiReasons.push(`Completed unusually fast (${elapsedSeconds}s)`);
+  if (tabSwitches >= 2) {
+    aiReasons.push(`Switched tabs/windows ${tabSwitches} time(s) during test`);
   }
-  const combinedText = `${answers.q7_outdated_site_voice || ''} ${answers.q8_ghosted_after_mockup || ''}`;
-  const matchedAiPatterns = AI_PHRASING_PATTERNS.filter((rx) => rx.test(combinedText));
+  if (totalTypedChars >= 40 && keystrokeRatio < 0.45) {
+    aiReasons.push(`Low keystroke-to-text ratio (${keystrokeRatio}) indicating injected text`);
+  }
+  if (elapsedSeconds < 45) {
+    aiReasons.push(`Completed unrealistically fast (${elapsedSeconds}s)`);
+  }
+  const matchedAiPatterns = STRICT_AI_PATTERNS.filter((rx) => rx.test(combinedTypedText));
   if (matchedAiPatterns.length > 0) {
-    aiReasons.push('Text contains common AI-template phrasing patterns');
+    aiReasons.push(`Detected ${matchedAiPatterns.length} AI-style phrasing/formatting pattern(s)`);
+  }
+
+  const aiCheck: AiCheckResult = {
+    status: aiReasons.length > 0 ? 'INTEGRITY_FAIL' : 'CLEAN',
+    reasons: aiReasons,
+    tabSwitches,
+    pasteAttempts,
+    keystrokeRatio,
+  };
+
+  // Strict 3-way gate: PASS (>= 82% & CLEAN), HOLD (65-81% & CLEAN), FAIL (< 65% or INTEGRITY_FAIL)
+  let outcome: AssessmentOutcome = 'FAIL';
+  let salaryBracket = 'Not Qualified This Round';
+  let outcomeTitle = {
+    en: 'Not Shortlisted This Round',
+    hi: 'Is Round Mein Shortlist Nahi Hue',
+  };
+  let outcomeMessage = {
+    en: 'Thank you for taking the time to complete the scenario check. For this 3-seat batch, we are moving forward with candidates who matched our exact calling style.',
+    hi: 'Scenario check poora karne ke liye dhanyavaad. Is 3-seat batch ke liye hum un candidates ke saath aage badh rahe hain jinka calling style hamari requirement se exact match hua.',
+  };
+
+  if (aiCheck.status === 'INTEGRITY_FAIL') {
+    outcome = 'FAIL';
+    salaryBracket = 'Integrity Hold (Flagged)';
+    outcomeTitle = {
+      en: 'Flagged for Integrity Review',
+      hi: 'Integrity Review Ke Liye Flagged',
+    };
+    outcomeMessage = {
+      en: 'Our strict integrity check detected tab-switching, paste attempts, or AI-style phrasing. Because we only shortlist 3 candidates per batch, flagged attempts do not pass automatically.',
+      hi: 'Hamare strict integrity check ne tab-switching, paste attempt, ya AI-style phrasing detect ki hai. Kyunki hum har batch mein sirf 3 candidates shortlist karte hain, flagged attempts pass nahi hote.',
+    };
+  } else if (percentage >= 82) {
+    outcome = 'PASS';
+    salaryBracket = '₹8,500 - ₹10,000 / month + 20% Commission';
+    outcomeTitle = {
+      en: 'PASS: Shortlisted for Top 3 Pool',
+      hi: 'PASS: Top 3 Pool Ke Liye Shortlisted',
+    };
+    outcomeMessage = {
+      en: 'Strong instincts and zero integrity flags! You passed our strict screening gate. The founder will review the top scorers and reach out on WhatsApp for the final 3 spots.',
+      hi: 'Shandaar instincts aur zero integrity flags! Aapne hamara strict screening gate pass kar liya hai. Founder top scorers ko review karke final 3 spots ke liye WhatsApp karenge.',
+    };
+  } else if (percentage >= 65) {
+    outcome = 'HOLD';
+    salaryBracket = '₹6,500 - ₹8,500 / month + 20% Commission (Waitlist)';
+    outcomeTitle = {
+      en: 'HOLD: Under Review / Waitlist',
+      hi: 'HOLD: Review Pool / Waitlist',
+    };
+    outcomeMessage = {
+      en: 'Good effort and clean integrity check! You are in our review waitlist and may be contacted if any of the top 3 seats remain open.',
+      hi: 'Achha effort aur clean integrity check! Aap hamari review waitlist mein hain aur agar top 3 seats mein jagah bachti hai toh founder aapse connect karenge.',
+    };
   }
 
   return {
+    outcome,
     score,
     maxScore,
     percentage,
     salaryBracket,
-    bracketTitle,
-    encouragement,
-    aiCheck: {
-      status: aiReasons.length > 0 ? 'WARNING' : 'CLEAN',
-      reasons: aiReasons,
-    },
+    outcomeTitle,
+    outcomeMessage,
+    aiCheck,
   };
 }
 
@@ -481,15 +521,12 @@ export async function submitBdeTestResult(payload: {
 }): Promise<{ savedTo: 'firestore' | 'local_fallback'; emailSent: boolean }> {
   const { full_name, whatsapp, language, answers, evaluation, elapsedSeconds } = payload;
 
-  // Format readable answers for Formspree
   const readableAnswers: Record<string, string> = {};
   for (const q of BDE_TEST_QUESTIONS) {
     const raw = answers[q.id] || '';
     if (q.type === 'mcq') {
       const opt = q.options.find((o) => o.id === raw);
-      readableAnswers[q.id] = opt
-        ? `[${opt.closenessScore}/10] ${opt.label.en}`
-        : raw;
+      readableAnswers[q.id] = opt ? `[${opt.closenessScore}/10] ${opt.label.en}` : raw;
     } else {
       readableAnswers[q.id] = raw;
     }
@@ -511,16 +548,17 @@ export async function submitBdeTestResult(payload: {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `BDE Scenario Test: ${full_name} - ${evaluation.salaryBracket} (${evaluation.percentage}%)`,
+          _subject: `[${evaluation.outcome}] BDE Test: ${full_name} (${evaluation.percentage}% | ${evaluation.aiCheck.status})`,
+          Outcome_Gate: evaluation.outcome,
           Candidate_Name: full_name,
           WhatsApp: `+91 ${whatsapp}`,
           Language_Used: language === 'hi' ? 'Hinglish' : 'English',
-          Closeness_Score: `${evaluation.score} / ${evaluation.maxScore} (${evaluation.percentage}%)`,
-          Recommended_Salary_Bracket: evaluation.salaryBracket,
+          Score: `${evaluation.score} / ${evaluation.maxScore} (${evaluation.percentage}%)`,
+          Salary_Bracket: evaluation.salaryBracket,
           AI_Integrity_Check:
             evaluation.aiCheck.status === 'CLEAN'
-              ? 'CLEAN'
-              : `WARNING: ${evaluation.aiCheck.reasons.join('; ')}`,
+              ? `CLEAN (Tabs: ${evaluation.aiCheck.tabSwitches}, Paste: ${evaluation.aiCheck.pasteAttempts}, KeyRatio: ${evaluation.aiCheck.keystrokeRatio})`
+              : `INTEGRITY_FAIL: ${evaluation.aiCheck.reasons.join('; ')}`,
           Time_Taken_Seconds: `${elapsedSeconds}s`,
           ...readableAnswers,
         }),
@@ -535,6 +573,7 @@ export async function submitBdeTestResult(payload: {
     full_name,
     whatsapp,
     language,
+    outcome: evaluation.outcome,
     answers,
     readable_answers: readableAnswers,
     score: evaluation.score,
@@ -543,6 +582,9 @@ export async function submitBdeTestResult(payload: {
     salary_bracket: evaluation.salaryBracket,
     ai_check_status: evaluation.aiCheck.status,
     ai_check_reasons: evaluation.aiCheck.reasons,
+    tab_switches: evaluation.aiCheck.tabSwitches,
+    paste_attempts: evaluation.aiCheck.pasteAttempts,
+    keystroke_ratio: evaluation.aiCheck.keystrokeRatio,
     elapsed_seconds: elapsedSeconds,
     created_at: new Date().toISOString(),
   };
