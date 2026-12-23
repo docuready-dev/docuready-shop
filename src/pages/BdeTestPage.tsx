@@ -114,6 +114,10 @@ export default function BdeTestPage() {
     setTotalKeystrokes((k) => k + 1);
   }, []);
 
+  const answeredCount = BDE_TEST_QUESTIONS.filter(
+    (q) => (answers[q.id] || '').trim().length > 0
+  ).length;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: Record<string, string> = {};
@@ -128,20 +132,12 @@ export default function BdeTestPage() {
         : 'Please enter a valid 10-digit WhatsApp number.';
     }
 
-    for (const q of BDE_TEST_QUESTIONS) {
-      if (!(answers[q.id] || '').trim()) {
-        nextErrors[q.id] = isHi
-          ? 'Is scenario ka jawaab dein.'
-          : 'Please answer this scenario.';
-      }
-    }
-
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       toast.error(
         isHi
-          ? 'Kripya apni details aur saare 8 scenarios complete karein.'
-          : 'Please complete your details and all 8 scenarios.'
+          ? 'Kripya apna naam aur 10-digit WhatsApp number daalein.'
+          : 'Please enter your name and 10-digit WhatsApp number.'
       );
       return;
     }
@@ -292,6 +288,17 @@ export default function BdeTestPage() {
                 </div>
 
                 <div className="divide-y divide-neutral-200 text-xs">
+                  <div className="py-2.5 flex items-center justify-between">
+                    <span className="text-neutral-500">Questions Completed</span>
+                    <span
+                      className={`font-['JetBrains_Mono',monospace] font-semibold ${
+                        result.evaluation.isIncomplete ? 'text-amber-700' : 'text-neutral-900'
+                      }`}
+                    >
+                      {result.evaluation.answeredCount} / {result.evaluation.totalQuestions}
+                      {result.evaluation.isIncomplete ? ' (Incomplete)' : ''}
+                    </span>
+                  </div>
                   <div className="py-2.5 flex items-center justify-between">
                     <span className="text-neutral-500">Scenario Alignment</span>
                     <span className="font-['JetBrains_Mono',monospace] font-semibold text-neutral-900">
@@ -537,19 +544,19 @@ export default function BdeTestPage() {
                 <div className="inline-flex items-center gap-2 text-xs text-neutral-500">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>
-                    8 / 8 Scenarios &bull; Tab Switches: {tabSwitches} &bull; Paste Attempts:{' '}
-                    {pasteAttempts}
+                    {answeredCount} / {BDE_TEST_QUESTIONS.length} Answered &bull; Tab Switches:{' '}
+                    {tabSwitches} &bull; Paste Attempts: {pasteAttempts}
                   </span>
                 </div>
-                <Button type="submit" size="lg" disabled={submitting || timeExpired}>
-                  {timeExpired
-                    ? isHi
-                      ? 'Time Up'
-                      : 'Time Expired'
-                    : submitting
+                <Button type="submit" size="lg" disabled={submitting}>
+                  {submitting
                     ? isHi
                       ? 'Evaluating...'
                       : 'Evaluating...'
+                    : timeExpired
+                    ? isHi
+                      ? 'Submit Incomplete Test'
+                      : 'Submit Incomplete Test'
                     : isHi
                     ? 'Submit Assessment'
                     : 'Submit Assessment'}

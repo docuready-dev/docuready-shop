@@ -31,6 +31,9 @@ export interface BdeAssessmentRecord {
   tab_switches?: number;
   paste_attempts?: number;
   keystroke_ratio?: number;
+  answered_count?: number;
+  total_questions?: number;
+  is_incomplete?: boolean;
   elapsed_seconds: number;
   created_at: string;
   source: 'firestore' | 'local';
@@ -374,6 +377,9 @@ export interface BdeTestEvaluation {
   score: number;
   maxScore: number;
   percentage: number;
+  answeredCount: number;
+  totalQuestions: number;
+  isIncomplete: boolean;
   salaryBracket: string;
   outcomeTitle: { en: string; hi: string };
   outcomeMessage: { en: string; hi: string };
@@ -438,18 +444,23 @@ export function evaluateBdeTest(params: {
 
   let totalTypedChars = 0;
   let combinedTypedText = '';
+  let answeredCount = 0;
+  const totalQuestions = BDE_TEST_QUESTIONS.length;
 
   for (const q of BDE_TEST_QUESTIONS) {
-    const ans = answers[q.id] || '';
+    const ans = (answers[q.id] || '').trim();
+    if (ans) answeredCount += 1;
     if (q.type === 'mcq') {
       const opt = q.options.find((o) => o.id === ans);
       score += opt ? opt.closenessScore : 0;
     } else {
-      totalTypedChars += ans.trim().length;
+      totalTypedChars += ans.length;
       combinedTypedText += ` ${ans}`;
       score += scoreTypedAnswerStrict(ans, q.idealKeywords);
     }
   }
+
+  const isIncomplete = answeredCount < totalQuestions;
 
   const percentage = Math.round((score / maxScore) * 100);
   const keystrokeRatio =
@@ -534,6 +545,9 @@ export function evaluateBdeTest(params: {
     score,
     maxScore,
     percentage,
+    answeredCount,
+    totalQuestions,
+    isIncomplete,
     salaryBracket,
     outcomeTitle,
     outcomeMessage,
@@ -555,14 +569,20 @@ export async function submitBdeTestResult(payload: {
 
   const readableAnswers: Record<string, string> = {};
   for (const q of BDE_TEST_QUESTIONS) {
-    const raw = answers[q.id] || '';
-    if (q.type === 'mcq') {
+    const raw = (answers[q.id] || '').trim();
+    if (!raw) {
+      readableAnswers[q.id] = '[UNANSWERED]';
+    } else if (q.type === 'mcq') {
       const opt = q.options.find((o) => o.id === raw);
       readableAnswers[q.id] = opt ? `[${opt.closenessScore}/10] ${opt.label.en}` : raw;
     } else {
       readableAnswers[q.id] = raw;
     }
   }
+
+  const completionTag = evaluation.isIncomplete
+    ? `INCOMPLETE (${evaluation.answeredCount}/${evaluation.totalQuestions})`
+    : `COMPLETE (${evaluation.answeredCount}/${evaluation.totalQuestions})`;
 
   let emailSent = false;
   const targetUrl = (
@@ -580,8 +600,9 @@ export async function submitBdeTestResult(payload: {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `[${evaluation.outcome}] BDE Test: ${full_name} (${evaluation.percentage}% | ${evaluation.aiCheck.status})`,
+          _subject: `[${evaluation.outcome}${evaluation.isIncomplete ? ' | INCOMPLETE' : ''}] BDE Test: ${full_name} (${evaluation.percentage}% | ${evaluation.aiCheck.status})`,
           Outcome_Gate: evaluation.outcome,
+          Completion_Status: completionTag,
           Candidate_Name: full_name,
           WhatsApp: `+91 ${whatsapp}`,
           Language_Used: language === 'hi' ? 'Hinglish' : 'English',
@@ -611,6 +632,9 @@ export async function submitBdeTestResult(payload: {
     score: evaluation.score,
     max_score: evaluation.maxScore,
     percentage: evaluation.percentage,
+    answered_count: evaluation.answeredCount,
+    total_questions: evaluation.totalQuestions,
+    is_incomplete: evaluation.isIncomplete,
     salary_bracket: evaluation.salaryBracket,
     ai_check_status: evaluation.aiCheck.status,
     ai_check_reasons: evaluation.aiCheck.reasons,

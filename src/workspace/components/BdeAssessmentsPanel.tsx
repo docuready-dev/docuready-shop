@@ -250,8 +250,13 @@ export default function BdeAssessmentsPanel() {
                         #{idx + 1}
                       </span>
                       <div>
-                        <div className="text-xs font-semibold text-[#181818]">
-                          {item.full_name}
+                        <div className="text-xs font-semibold text-[#181818] flex items-center gap-1.5 flex-wrap">
+                          <span>{item.full_name}</span>
+                          {item.is_incomplete && (
+                            <span className="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800 text-[9px] font-semibold">
+                              Incomplete ({item.answered_count ?? 0}/{item.total_questions ?? 8})
+                            </span>
+                          )}
                         </div>
                         <div className="text-[11px] text-[#5C6773]">
                           +91 {item.whatsapp} &bull; {item.percentage}% ({item.score}/{item.max_score})
@@ -317,7 +322,8 @@ export default function BdeAssessmentsPanel() {
                     </span>
                   </div>
                   <div className="text-xs text-[#5C6773] mt-1">
-                    +91 {selected.whatsapp} &bull; {selected.salary_bracket} &bull;{' '}
+                    +91 {selected.whatsapp} &bull; {selected.salary_bracket} &bull; Completed{' '}
+                    {selected.answered_count ?? 8}/{selected.total_questions ?? 8} &bull;{' '}
                     {new Date(selected.created_at).toLocaleString('en-IN', {
                       timeZone: 'Asia/Kolkata',
                       dateStyle: 'medium',
