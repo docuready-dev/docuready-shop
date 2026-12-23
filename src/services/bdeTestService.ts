@@ -1,8 +1,40 @@
-import { addDoc, collection } from 'firebase/firestore';
+import {
+  addDoc,
+  collection,
+  doc,
+  getDocs,
+  orderBy,
+  query,
+  updateDoc,
+} from 'firebase/firestore';
 import { ensureFirebaseAuth, getFirestoreDb, isFirebaseConfigured } from '@/workspace/firebase';
 
 export type TestLang = 'en' | 'hi';
 export type AssessmentOutcome = 'PASS' | 'HOLD' | 'FAIL';
+export type AssessmentReviewStatus = 'NEW' | 'SHORTLISTED' | 'INTERVIEWED' | 'REJECTED';
+
+export interface BdeAssessmentRecord {
+  id: string;
+  full_name: string;
+  whatsapp: string;
+  language: TestLang;
+  outcome: AssessmentOutcome;
+  review_status?: AssessmentReviewStatus;
+  answers: Record<string, string>;
+  readable_answers?: Record<string, string>;
+  score: number;
+  max_score: number;
+  percentage: number;
+  salary_bracket: string;
+  ai_check_status: 'CLEAN' | 'INTEGRITY_FAIL' | 'WARNING';
+  ai_check_reasons: string[];
+  tab_switches?: number;
+  paste_attempts?: number;
+  keystroke_ratio?: number;
+  elapsed_seconds: number;
+  created_at: string;
+  source: 'firestore' | 'local';
+}
 
 export interface McqOption {
   id: string;
@@ -607,10 +639,84 @@ export async function submitBdeTestResult(payload: {
   try {
     const existing = JSON.parse(localStorage.getItem(LOCAL_TEST_KEY) || '[]');
     const arr = Array.isArray(existing) ? existing : [];
-    localStorage.setItem(LOCAL_TEST_KEY, JSON.stringify([record, ...arr]));
+    const localRecord = {
+      ...record,
+      id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      review_status: 'NEW' as AssessmentReviewStatus,
+      source: 'local' as const,
+    };
+    localStorage.setItem(LOCAL_TEST_KEY, JSON.stringify([localRecord, ...arr]));
   } catch {
     // Ignore storage errors
   }
 
   return { savedTo: 'local_fallback', emailSent };
+}
+
+function readLocalAssessments(): BdeAssessmentRecord[] {
+  try {
+    const raw = localStorage.getItem(LOCAL_TEST_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map((item, idx) => ({
+      ...item,
+      id: item.id || `local-${idx}-${item.created_at || Date.now()}`,
+      review_status: item.review_status || 'NEW',
+      source: 'local' as const,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchBdeAssessments(): Promise<BdeAssessmentRecord[]> {
+  const localItems = readLocalAssessments();
+  if (!isFirebaseConfigured()) {
+    return localItems;
+  }
+
+  try {
+    const db = getFirestoreDb();
+    const q = query(collection(db, 'bde_assessments'), orderBy('created_at', 'desc'));
+    const snap = await getDocs(q);
+    const remoteItems: BdeAssessmentRecord[] = snap.docs.map((d) => {
+      const data = d.data() as Omit<BdeAssessmentRecord, 'id' | 'source'>;
+      return {
+        ...data,
+        id: d.id,
+        outcome: data.outcome || (data.percentage >= 82 ? 'PASS' : data.percentage >= 65 ? 'HOLD' : 'FAIL'),
+        review_status: data.review_status || 'NEW',
+        ai_check_status: data.ai_check_status || 'CLEAN',
+        ai_check_reasons: Array.isArray(data.ai_check_reasons) ? data.ai_check_reasons : [],
+        source: 'firestore',
+      };
+    });
+    const remoteIds = new Set(remoteItems.map((r) => r.id));
+    const merged = [...remoteItems, ...localItems.filter((l) => !remoteIds.has(l.id))];
+    merged.sort((a, b) => (b.percentage || 0) - (a.percentage || 0));
+    return merged;
+  } catch {
+    return localItems;
+  }
+}
+
+export async function updateBdeAssessmentReviewStatus(
+  item: BdeAssessmentRecord,
+  review_status: AssessmentReviewStatus
+): Promise<void> {
+  if (item.source === 'firestore' && isFirebaseConfigured()) {
+    const db = getFirestoreDb();
+    await updateDoc(doc(db, 'bde_assessments', item.id), { review_status });
+  } else {
+    const localItems = readLocalAssessments();
+    const updated = localItems.map((entry) =>
+      entry.id === item.id ? { ...entry, review_status } : entry
+    );
+    try {
+      localStorage.setItem(LOCAL_TEST_KEY, JSON.stringify(updated));
+    } catch {
+      // Ignore
+    }
+  }
 }
