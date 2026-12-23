@@ -1234,11 +1234,17 @@ service cloud.firestore {
       allow read, update, delete: if isSuperadmin();
     }
 
-    // 15. bde_assessments/{testId} — Public /test submissions, Superadmin review
+    // 15. bde_assessments/{testId} — Public /test submissions & live unsubmitted drafts, Superadmin review
     match /bde_assessments/{testId} {
       allow create: if isValidString(request.resource.data.full_name, 1, 150) &&
                        isValidString(request.resource.data.whatsapp, 10, 15);
-      allow read, update, delete: if isSuperadmin();
+      allow update: if isSuperadmin() || (
+                       testId.matches('^draft_\\d{10}$') &&
+                       request.resource.data.submission_status == 'INCOMPLETE_UNSUBMITTED' &&
+                       isValidString(request.resource.data.full_name, 1, 150) &&
+                       isValidString(request.resource.data.whatsapp, 10, 15)
+                    );
+      allow read, delete: if isSuperadmin();
     }
   }
 }

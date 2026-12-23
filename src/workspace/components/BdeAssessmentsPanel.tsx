@@ -38,6 +38,7 @@ export default function BdeAssessmentsPanel() {
   const [searchQuery, setSearchQuery] = useState('');
   const [outcomeFilter, setOutcomeFilter] = useState<'ALL' | AssessmentOutcome>('ALL');
   const [aiFilter, setAiFilter] = useState<'ALL' | 'CLEAN' | 'FLAGGED'>('ALL');
+  const [submissionFilter, setSubmissionFilter] = useState<'ALL' | 'SUBMITTED' | 'UNSUBMITTED'>('ALL');
   const [sortBy, setSortBy] = useState<'SCORE' | 'NEWEST'>('SCORE');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
@@ -65,6 +66,9 @@ export default function BdeAssessmentsPanel() {
     const q = searchQuery.trim().toLowerCase();
     const list = items.filter((item) => {
       if (outcomeFilter !== 'ALL' && item.outcome !== outcomeFilter) return false;
+      const isUnsubmitted = item.submission_status === 'INCOMPLETE_UNSUBMITTED';
+      if (submissionFilter === 'SUBMITTED' && isUnsubmitted) return false;
+      if (submissionFilter === 'UNSUBMITTED' && !isUnsubmitted) return false;
       const isClean = item.ai_check_status === 'CLEAN';
       if (aiFilter === 'CLEAN' && !isClean) return false;
       if (aiFilter === 'FLAGGED' && isClean) return false;
@@ -87,7 +91,7 @@ export default function BdeAssessmentsPanel() {
       sorted.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
     }
     return sorted;
-  }, [items, searchQuery, outcomeFilter, aiFilter, sortBy]);
+  }, [items, searchQuery, outcomeFilter, aiFilter, submissionFilter, sortBy]);
 
   const selected = useMemo(
     () => filtered.find((i) => i.id === selectedId) || filtered[0] || null,
@@ -200,6 +204,16 @@ export default function BdeAssessmentsPanel() {
         </select>
 
         <select
+          value={submissionFilter}
+          onChange={(e) => setSubmissionFilter(e.target.value as 'ALL' | 'SUBMITTED' | 'UNSUBMITTED')}
+          className="h-8 px-2.5 text-xs border border-[#DDDBDA] rounded bg-white"
+        >
+          <option value="ALL">All (Submitted + Drafts)</option>
+          <option value="SUBMITTED">Submitted Only</option>
+          <option value="UNSUBMITTED">Unsubmitted Drafts Only</option>
+        </select>
+
+        <select
           value={aiFilter}
           onChange={(e) => setAiFilter(e.target.value as 'ALL' | 'CLEAN' | 'FLAGGED')}
           className="h-8 px-2.5 text-xs border border-[#DDDBDA] rounded bg-white"
@@ -252,11 +266,15 @@ export default function BdeAssessmentsPanel() {
                       <div>
                         <div className="text-xs font-semibold text-[#181818] flex items-center gap-1.5 flex-wrap">
                           <span>{item.full_name}</span>
-                          {item.is_incomplete && (
+                          {item.submission_status === 'INCOMPLETE_UNSUBMITTED' ? (
+                            <span className="px-1.5 py-0.5 rounded bg-purple-50 border border-purple-200 text-purple-800 text-[9px] font-semibold">
+                              Unsubmitted ({item.answered_count ?? 0}/{item.total_questions ?? 8})
+                            </span>
+                          ) : item.is_incomplete ? (
                             <span className="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800 text-[9px] font-semibold">
                               Incomplete ({item.answered_count ?? 0}/{item.total_questions ?? 8})
                             </span>
-                          )}
+                          ) : null}
                         </div>
                         <div className="text-[11px] text-[#5C6773]">
                           +91 {item.whatsapp} &bull; {item.percentage}% ({item.score}/{item.max_score})

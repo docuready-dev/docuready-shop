@@ -23,6 +23,8 @@ import {
   TEST_DURATION_SECONDS,
   TestLang,
   evaluateBdeTest,
+  saveBdeTestDraft,
+  sendUnsubmittedDraftBeacon,
   submitBdeTestResult,
 } from '@/services/bdeTestService';
 
@@ -45,7 +47,62 @@ export default function BdeTestPage() {
 
   const startedAtRef = useRef<number>(Date.now());
   const lastTabWarnRef = useRef<number>(0);
+  const beaconSentRef = useRef<boolean>(false);
   const isHi = lang === 'hi';
+
+  // Auto-save live draft so unsubmitted tests still appear in /workspace/admin
+  useEffect(() => {
+    if (result) return;
+    const cleanPhone = whatsapp.replace(/\D/g, '');
+    if (!fullName.trim() || cleanPhone.length !== 10) return;
+
+    const timer = window.setTimeout(() => {
+      const elapsedSeconds = Math.max(
+        1,
+        Math.round((Date.now() - startedAtRef.current) / 1000)
+      );
+      saveBdeTestDraft({
+        full_name: fullName.trim(),
+        whatsapp: cleanPhone,
+        language: lang,
+        answers,
+        elapsedSeconds,
+        pasteAttempts,
+        tabSwitches,
+        totalKeystrokes,
+      });
+    }, 1800);
+
+    return () => window.clearTimeout(timer);
+  }, [result, fullName, whatsapp, lang, answers, pasteAttempts, tabSwitches, totalKeystrokes]);
+
+  // Send unsubmitted draft to Formspree if candidate closes tab without submitting
+  useEffect(() => {
+    if (result) return;
+    const onPageHide = () => {
+      if (beaconSentRef.current) return;
+      const cleanPhone = whatsapp.replace(/\D/g, '');
+      if (!fullName.trim() || cleanPhone.length !== 10) return;
+      beaconSentRef.current = true;
+      const elapsedSeconds = Math.max(
+        1,
+        Math.round((Date.now() - startedAtRef.current) / 1000)
+      );
+      sendUnsubmittedDraftBeacon({
+        full_name: fullName.trim(),
+        whatsapp: cleanPhone,
+        language: lang,
+        answers,
+        elapsedSeconds,
+        pasteAttempts,
+        tabSwitches,
+        totalKeystrokes,
+      });
+    };
+
+    window.addEventListener('pagehide', onPageHide);
+    return () => window.removeEventListener('pagehide', onPageHide);
+  }, [result, fullName, whatsapp, lang, answers, pasteAttempts, tabSwitches, totalKeystrokes]);
 
   // Live 12-minute countdown timer
   useEffect(() => {

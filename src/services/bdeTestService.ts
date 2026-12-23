@@ -5,6 +5,7 @@ import {
   getDocs,
   orderBy,
   query,
+  setDoc,
   updateDoc,
 } from 'firebase/firestore';
 import { ensureFirebaseAuth, getFirestoreDb, isFirebaseConfigured } from '@/workspace/firebase';
@@ -19,6 +20,7 @@ export interface BdeAssessmentRecord {
   whatsapp: string;
   language: TestLang;
   outcome: AssessmentOutcome;
+  submission_status?: 'SUBMITTED' | 'INCOMPLETE_UNSUBMITTED';
   review_status?: AssessmentReviewStatus;
   answers: Record<string, string>;
   readable_answers?: Record<string, string>;
@@ -627,6 +629,7 @@ export async function submitBdeTestResult(payload: {
     whatsapp,
     language,
     outcome: evaluation.outcome,
+    submission_status: 'SUBMITTED' as const,
     answers,
     readable_answers: readableAnswers,
     score: evaluation.score,
@@ -677,6 +680,181 @@ export async function submitBdeTestResult(payload: {
   return { savedTo: 'local_fallback', emailSent };
 }
 
+export async function saveBdeTestDraft(payload: {
+  full_name: string;
+  whatsapp: string;
+  language: TestLang;
+  answers: Record<string, string>;
+  elapsedSeconds: number;
+  pasteAttempts: number;
+  tabSwitches: number;
+  totalKeystrokes: number;
+}): Promise<void> {
+  const {
+    full_name,
+    whatsapp,
+    language,
+    answers,
+    elapsedSeconds,
+    pasteAttempts,
+    tabSwitches,
+    totalKeystrokes,
+  } = payload;
+  if (!full_name.trim() || whatsapp.length !== 10) return;
+
+  const evaluation = evaluateBdeTest({
+    answers,
+    elapsedSeconds,
+    pasteAttempts,
+    tabSwitches,
+    totalKeystrokes,
+  });
+
+  const readableAnswers: Record<string, string> = {};
+  for (const q of BDE_TEST_QUESTIONS) {
+    const raw = (answers[q.id] || '').trim();
+    if (!raw) {
+      readableAnswers[q.id] = '[UNANSWERED]';
+    } else if (q.type === 'mcq') {
+      const opt = q.options.find((o) => o.id === raw);
+      readableAnswers[q.id] = opt ? `[${opt.closenessScore}/10] ${opt.label.en}` : raw;
+    } else {
+      readableAnswers[q.id] = raw;
+    }
+  }
+
+  const draftId = `draft_${whatsapp}`;
+  const draftRecord = {
+    full_name: full_name.trim(),
+    whatsapp,
+    language,
+    outcome: evaluation.outcome,
+    submission_status: 'INCOMPLETE_UNSUBMITTED' as const,
+    answers,
+    readable_answers: readableAnswers,
+    score: evaluation.score,
+    max_score: evaluation.maxScore,
+    percentage: evaluation.percentage,
+    answered_count: evaluation.answeredCount,
+    total_questions: evaluation.totalQuestions,
+    is_incomplete: true,
+    salary_bracket: evaluation.salaryBracket,
+    ai_check_status: evaluation.aiCheck.status,
+    ai_check_reasons: evaluation.aiCheck.reasons,
+    tab_switches: evaluation.aiCheck.tabSwitches,
+    paste_attempts: evaluation.aiCheck.pasteAttempts,
+    keystroke_ratio: evaluation.aiCheck.keystrokeRatio,
+    elapsed_seconds: elapsedSeconds,
+    created_at: new Date().toISOString(),
+  };
+
+  if (isFirebaseConfigured()) {
+    try {
+      try {
+        await ensureFirebaseAuth();
+      } catch {
+        // Ignore
+      }
+      const db = getFirestoreDb();
+      await setDoc(doc(db, 'bde_assessments', draftId), draftRecord, { merge: true });
+    } catch {
+      // Non-fatal
+    }
+  }
+
+  try {
+    const existing = readLocalAssessments().filter((i) => i.id !== draftId);
+    const localDraft: BdeAssessmentRecord = {
+      ...draftRecord,
+      id: draftId,
+      review_status: 'NEW',
+      source: 'local',
+    };
+    localStorage.setItem(LOCAL_TEST_KEY, JSON.stringify([localDraft, ...existing]));
+  } catch {
+    // Ignore
+  }
+}
+
+export function sendUnsubmittedDraftBeacon(payload: {
+  full_name: string;
+  whatsapp: string;
+  language: TestLang;
+  answers: Record<string, string>;
+  elapsedSeconds: number;
+  pasteAttempts: number;
+  tabSwitches: number;
+  totalKeystrokes: number;
+}): void {
+  const {
+    full_name,
+    whatsapp,
+    language,
+    answers,
+    elapsedSeconds,
+    pasteAttempts,
+    tabSwitches,
+    totalKeystrokes,
+  } = payload;
+  if (!full_name.trim() || whatsapp.length !== 10) return;
+
+  const targetUrl = (
+    import.meta.env.VITE_FORMSPREE_URL ||
+    import.meta.env.VITE_ALERT_WEBHOOK_URL ||
+    ''
+  ).trim();
+  if (!targetUrl) return;
+
+  const evaluation = evaluateBdeTest({
+    answers,
+    elapsedSeconds,
+    pasteAttempts,
+    tabSwitches,
+    totalKeystrokes,
+  });
+
+  const readableAnswers: Record<string, string> = {};
+  for (const q of BDE_TEST_QUESTIONS) {
+    const raw = (answers[q.id] || '').trim();
+    if (!raw) {
+      readableAnswers[q.id] = '[UNANSWERED]';
+    } else if (q.type === 'mcq') {
+      const opt = q.options.find((o) => o.id === raw);
+      readableAnswers[q.id] = opt ? `[${opt.closenessScore}/10] ${opt.label.en}` : raw;
+    } else {
+      readableAnswers[q.id] = raw;
+    }
+  }
+
+  try {
+    fetch(targetUrl, {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: `[UNSUBMITTED DRAFT | ${evaluation.answeredCount}/${evaluation.totalQuestions}] BDE Test: ${full_name.trim()} (${evaluation.percentage}%)`,
+        Outcome_Gate: evaluation.outcome,
+        Completion_Status: `INCOMPLETE_UNSUBMITTED (${evaluation.answeredCount}/${evaluation.totalQuestions})`,
+        Candidate_Name: full_name.trim(),
+        WhatsApp: `+91 ${whatsapp}`,
+        Language_Used: language === 'hi' ? 'Hinglish' : 'English',
+        Score: `${evaluation.score} / ${evaluation.maxScore} (${evaluation.percentage}%)`,
+        AI_Integrity_Check:
+          evaluation.aiCheck.status === 'CLEAN'
+            ? `CLEAN (Tabs: ${evaluation.aiCheck.tabSwitches}, Paste: ${evaluation.aiCheck.pasteAttempts})`
+            : `INTEGRITY_FAIL: ${evaluation.aiCheck.reasons.join('; ')}`,
+        Time_Taken_Seconds: `${elapsedSeconds}s`,
+        ...readableAnswers,
+      }),
+    }).catch(() => {});
+  } catch {
+    // Ignore beacon errors
+  }
+}
+
 function readLocalAssessments(): BdeAssessmentRecord[] {
   try {
     const raw = localStorage.getItem(LOCAL_TEST_KEY);
@@ -718,8 +896,18 @@ export async function fetchBdeAssessments(): Promise<BdeAssessmentRecord[]> {
     });
     const remoteIds = new Set(remoteItems.map((r) => r.id));
     const merged = [...remoteItems, ...localItems.filter((l) => !remoteIds.has(l.id))];
-    merged.sort((a, b) => (b.percentage || 0) - (a.percentage || 0));
-    return merged;
+    const submittedPhones = new Set(
+      merged
+        .filter((m) => (m.submission_status || 'SUBMITTED') === 'SUBMITTED')
+        .map((m) => m.whatsapp)
+    );
+    const deduped = merged.filter(
+      (m) =>
+        (m.submission_status || 'SUBMITTED') === 'SUBMITTED' ||
+        !submittedPhones.has(m.whatsapp)
+    );
+    deduped.sort((a, b) => (b.percentage || 0) - (a.percentage || 0));
+    return deduped;
   } catch {
     return localItems;
   }
