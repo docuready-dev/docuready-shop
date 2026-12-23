@@ -202,85 +202,160 @@ export default function BdeTestPage() {
       <div className="container mx-auto px-4 sm:px-8 max-w-4xl relative z-10">
         {result ? (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="glass-card rounded-3xl p-8 sm:p-12 space-y-6"
+            transition={{ duration: 0.45 }}
+            className="bg-white border border-neutral-200/90 rounded-3xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.08)] overflow-hidden font-['Plus_Jakarta_Sans',sans-serif]"
           >
-            <div className="text-center space-y-3">
-              <div
-                className={`w-14 h-14 rounded-2xl border flex items-center justify-center mx-auto ${
+            {/* Top Dossier Header Bar */}
+            <div className="px-6 sm:px-10 py-5 border-b border-neutral-200 bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <img src="/icon.webp" alt="DocuReady Dev" className="w-6 h-6 object-contain" />
+                <div>
+                  <div className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.22em] text-neutral-500">
+                    DocuReady Dev &bull; Executive Screening Dossier
+                  </div>
+                  <div className="text-xs font-semibold text-neutral-900">
+                    {fullName.trim()} &bull; +91 {whatsapp.replace(/\D/g, '')}
+                  </div>
+                </div>
+              </div>
+
+              <span
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-['JetBrains_Mono',monospace] text-[11px] font-semibold tracking-wider uppercase ${
                   result.evaluation.outcome === 'PASS'
-                    ? 'bg-emerald-50 border-emerald-200'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                     : result.evaluation.outcome === 'HOLD'
-                    ? 'bg-amber-50 border-amber-200'
-                    : 'bg-rose-50 border-rose-200'
+                    ? 'bg-amber-50 border-amber-200 text-amber-800'
+                    : 'bg-rose-50 border-rose-200 text-rose-800'
                 }`}
               >
                 {result.evaluation.outcome === 'PASS' ? (
-                  <Award className="w-7 h-7 text-emerald-600" />
+                  <Award className="w-3.5 h-3.5" />
                 ) : result.evaluation.outcome === 'HOLD' ? (
-                  <Clock className="w-7 h-7 text-amber-600" />
+                  <Clock className="w-3.5 h-3.5" />
                 ) : (
-                  <XCircle className="w-7 h-7 text-rose-600" />
+                  <XCircle className="w-3.5 h-3.5" />
                 )}
-              </div>
-              <p className="text-xs font-mono uppercase tracking-widest text-neutral-500">
-                {result.evaluation.outcome} &bull; {result.evaluation.percentage}% Alignment
-              </p>
-              <h1 className="text-2xl sm:text-4xl font-delight-black text-neutral-950">
-                {result.evaluation.outcomeTitle[lang]}
-              </h1>
+                {result.evaluation.outcome} &bull; {result.evaluation.percentage}%
+              </span>
             </div>
 
-            <div className="rounded-2xl bg-neutral-950 text-white p-6 sm:p-8 text-center space-y-3 border border-neutral-800 shadow-lg">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-neutral-400">
-                {isHi ? 'Screening Outcome & Bracket' : 'Screening Outcome & Bracket'}
-              </div>
-              <div
-                className={`text-xl sm:text-2xl font-delight-black ${
-                  result.evaluation.outcome === 'PASS'
-                    ? 'text-emerald-400'
-                    : result.evaluation.outcome === 'HOLD'
-                    ? 'text-amber-300'
-                    : 'text-rose-300'
-                }`}
-              >
-                {result.evaluation.salaryBracket}
-              </div>
-              <p className="text-sm text-neutral-300 max-w-xl mx-auto leading-relaxed pt-1">
+            {/* Editorial Serif Headline */}
+            <div className="px-6 sm:px-10 pt-9 pb-7 border-b border-neutral-100">
+              <p className="font-['JetBrains_Mono',monospace] text-[11px] uppercase tracking-[0.18em] text-neutral-400 mb-2">
+                {isHi ? 'Candidate Evaluation Summary' : 'Candidate Evaluation Summary'}
+              </p>
+              <h1 className="font-['Cormorant_Garamond',Georgia,serif] text-3xl sm:text-5xl font-bold tracking-tight text-neutral-950 leading-[1.08]">
+                {result.evaluation.outcomeTitle[lang]}
+              </h1>
+              <p className="text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed mt-3">
                 {result.evaluation.outcomeMessage[lang]}
               </p>
             </div>
 
-            {/* Candidate-side AI / Integrity Status */}
-            {result.evaluation.aiCheck.status === 'INTEGRITY_FAIL' ? (
-              <div className="rounded-2xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-3 text-xs text-rose-900">
-                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <div className="font-semibold">
-                    {isHi ? 'Integrity Check Flagged' : 'Integrity Check Flagged'}
-                  </div>
-                  <ul className="list-disc pl-4 space-y-0.5">
-                    {result.evaluation.aiCheck.reasons.map((r) => (
-                      <li key={r}>{r}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ) : (
-              <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 flex items-start gap-3 text-xs text-emerald-900">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            {/* 2-Column Executive Split: Bracket Card + Telemetry Scorecard */}
+            <div className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white">
+              {/* Left: Dark Obsidian Bracket Card */}
+              <div className="lg:col-span-7 rounded-2xl bg-gradient-to-br from-[#141519] via-[#1B1D24] to-[#23202E] text-white p-6 sm:p-8 flex flex-col justify-between border border-neutral-800 shadow-xl">
                 <div>
-                  <span className="font-semibold">
-                    {isHi ? 'AI & Integrity Check Passed:' : 'AI & Integrity Check Passed:'}
-                  </span>{' '}
-                  {isHi
-                    ? 'Zero copy-paste ya AI flags. Aapka score aur responses founder ko bhej diye gaye hain.'
-                    : 'Zero copy-paste or AI flags detected. Your score and responses have been sent to the founder.'}
+                  <div className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-3">
+                    {isHi ? 'Compensation & Track Placement' : 'Compensation & Track Placement'}
+                  </div>
+                  <div
+                    className={`font-['Cormorant_Garamond',Georgia,serif] text-2xl sm:text-3xl font-bold leading-snug ${
+                      result.evaluation.outcome === 'PASS'
+                        ? 'text-emerald-300'
+                        : result.evaluation.outcome === 'HOLD'
+                        ? 'text-amber-200'
+                        : 'text-rose-300'
+                    }`}
+                  >
+                    {result.evaluation.salaryBracket}
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-300">
+                  <span>
+                    {isHi ? 'Batch Cap: Top 3 Selected' : 'Batch Cap: Top 3 Selected'}
+                  </span>
+                  <span className="font-['JetBrains_Mono',monospace] text-[11px] text-neutral-400">
+                    docuready.space
+                  </span>
                 </div>
               </div>
-            )}
+
+              {/* Right: Architectural Scorecard */}
+              <div className="lg:col-span-5 rounded-2xl bg-[#FAFAFA] border border-neutral-200 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                <div className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+                  {isHi ? 'Assessment Telemetry' : 'Assessment Telemetry'}
+                </div>
+
+                <div className="divide-y divide-neutral-200 text-xs">
+                  <div className="py-2.5 flex items-center justify-between">
+                    <span className="text-neutral-500">Scenario Alignment</span>
+                    <span className="font-['JetBrains_Mono',monospace] font-semibold text-neutral-900">
+                      {result.evaluation.score} / {result.evaluation.maxScore} ({result.evaluation.percentage}%)
+                    </span>
+                  </div>
+                  <div className="py-2.5 flex items-center justify-between">
+                    <span className="text-neutral-500">AI &amp; Integrity</span>
+                    <span
+                      className={`font-['JetBrains_Mono',monospace] font-semibold ${
+                        result.evaluation.aiCheck.status === 'CLEAN'
+                          ? 'text-emerald-700'
+                          : 'text-rose-700'
+                      }`}
+                    >
+                      {result.evaluation.aiCheck.status}
+                    </span>
+                  </div>
+                  <div className="py-2.5 flex items-center justify-between">
+                    <span className="text-neutral-500">Tab Switches</span>
+                    <span className="font-['JetBrains_Mono',monospace] font-semibold text-neutral-900">
+                      {result.evaluation.aiCheck.tabSwitches}
+                    </span>
+                  </div>
+                  <div className="py-2.5 flex items-center justify-between">
+                    <span className="text-neutral-500">Paste Attempts</span>
+                    <span className="font-['JetBrains_Mono',monospace] font-semibold text-neutral-900">
+                      {result.evaluation.aiCheck.pasteAttempts}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Integrity Notice Strip */}
+            <div className="px-6 sm:px-10 pb-8">
+              {result.evaluation.aiCheck.status === 'INTEGRITY_FAIL' ? (
+                <div className="rounded-2xl bg-rose-50/80 border border-rose-200 p-4 flex items-start gap-3 text-xs text-rose-900">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <div className="font-semibold">
+                      {isHi ? 'Integrity Check Flagged' : 'Integrity Check Flagged'}
+                    </div>
+                    <ul className="list-disc pl-4 space-y-0.5">
+                      {result.evaluation.aiCheck.reasons.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 flex items-start gap-3 text-xs text-emerald-900">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-semibold">
+                      {isHi ? 'Verified Genuine Submission:' : 'Verified Genuine Submission:'}
+                    </span>{' '}
+                    {isHi
+                      ? 'Zero copy-paste ya AI flags. Aapka dossier founder ko bhej diya gaya hai.'
+                      : 'Zero copy-paste or AI flags detected. Your dossier has been sent directly to the founder.'}
+                  </div>
+                </div>
+              )}
+            </div>
           </motion.div>
         ) : (
           <>
