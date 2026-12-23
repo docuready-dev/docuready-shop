@@ -40,16 +40,16 @@ export const REVIEW_WINDOW_PRESETS = [
 
 export const NOTES_PRESETS: Record<PlaybookLang, string[]> = {
   en: [
-    'Owner decision-maker confirmed on call; agreed to WA mockup.',
+    'Owner decision-maker confirmed on call; ready to transfer to Founder.',
     'Currently only on Instagram/Maps; needs proper site & WhatsApp inquiry.',
-    'Interested in 50% kickoff / 50% delivery split; call back after review.',
-    'High-ticket multi-feature scope (₹40k+); ready for 3-way WA group.',
+    'Interested in 50% kickoff / 50% delivery split; ready for 3-way Founder group.',
+    'Qualified scope (₹3,000+); ready for 3-way WhatsApp intro with Founder.',
   ],
   hi: [
-    'Owner se baat hui; WhatsApp par mockup dekhne ke liye ready hain.',
+    'Owner se baat hui; Founder ke saath 3-way group transfer ke liye ready hain.',
     'Abhi sirf Instagram/Maps par hain; website aur direct inquiry chahiye.',
-    '50% advance / 50% delivery par kaam karne mein comfortable hain.',
-    'Bada custom project (₹40k+); 3-way WhatsApp group ke liye ready hain.',
+    '50% advance / 50% delivery par comfortable hain; Founder group ke liye ready.',
+    'Qualified scope (₹3,000+); Founder ke saath 3-way WhatsApp intro ke liye ready.',
   ],
 };
 
@@ -61,14 +61,14 @@ const FIELD_GUIDES: Record<
     {
       field: 'Call Status',
       whenToUse:
-        'Pick CALLBACK if they asked to call later, NO_ANSWER if unanswered, NOT_INTERESTED if declined, INTERESTED_WA for standard mockup routing, and HIGH_TICKET_GROUP for Enterprise Grid / Synapse B2B / ₹40,000+ scope.',
+        'Pick CALLBACK if they asked to call later, NO_ANSWER if unanswered, NOT_INTERESTED if declined, and HIGH_TICKET_GROUP (Founder Transfer) for every interested/qualified client so Founder Ashley takes over directly.',
       options: [
         { scenario: 'Owner Busy (Callback)', reply: 'No problem at all, Sir/Ma’am. When is a quieter 2-minute window: this evening or tomorrow morning at 11:30 AM?' },
-        { scenario: 'Gatekeeper / Receptionist', reply: 'Hi, I’m calling from DocuReady Dev for the owner regarding a quick website/brand mockup we prepared. Could you connect me or share the best time?' },
-        { scenario: 'Wants WhatsApp Only', reply: 'Sure, I’ll note your Ref DR-XXXX and send a quick tailored mockup direction on WhatsApp right away.' },
-        { scenario: 'Price Shopper', reply: 'Our founder confirms exact quotes after reviewing your goals. Let me send a tailored mockup direction on WhatsApp first so you see our fit.' },
-        { scenario: 'Standard Interested', reply: 'Great, marking this for our design desk so you receive your tailored mockup direction on our official WhatsApp thread.' },
-        { scenario: 'High-Ticket (₹40k+)', reply: 'Since you need multi-branch/custom portals, I’ll create a 3-way WhatsApp group directly with our founder Ashley to review the architecture.' },
+        { scenario: 'Gatekeeper / Receptionist', reply: 'Hi, I’m calling from DocuReady Dev for the owner regarding a quick website/brand preview we can put together. Could you connect me or share the best time?' },
+        { scenario: 'Wants WhatsApp Only', reply: 'Sure, I’ll connect you directly with our founder Ashley in a quick 3-way WhatsApp group (Ref DR-XXXX) so he can share everything clearly.' },
+        { scenario: 'Price Shopper', reply: 'Our founder confirms exact quotes directly after understanding your goals. Let me connect you with him in a quick 3-way WhatsApp group right now.' },
+        { scenario: 'Interested Client (Standard or Custom)', reply: 'Great! I’ll create a quick 3-way WhatsApp group directly with our founder Ashley (+91 90048 04043) so he can take it forward and share a tailored preview.' },
+        { scenario: 'High-Ticket (₹15k+ / ₹40k+)', reply: 'Since you need multi-branch/custom portals, I’ll create a 3-way WhatsApp group directly with our founder Ashley to review the architecture.' },
         { scenario: 'Already Has Agency', reply: 'Glad you invest in digital. Many clients keep us as a fast-turnaround backup team. Mind if I drop a quick intro on WhatsApp?' },
         { scenario: 'Wants Meeting / Demo', reply: 'Let’s lock a 15-minute discovery slot with our founder. Does tomorrow at 4:00 PM IST work for a quick call?' },
         { scenario: 'Polite Decline', reply: 'Understood, thank you for your time today. Wishing your business continued growth!' },
@@ -164,14 +164,14 @@ const FIELD_GUIDES: Record<
     {
       field: 'Call Status',
       whenToUse:
-        'Baad mein call ke liye CALLBACK, na uthe toh NO_ANSWER, mana karein toh NOT_INTERESTED. Normal mockup ke liye INTERESTED_WA aur ₹40,000+ / Enterprise / Synapse ke liye HIGH_TICKET_GROUP chunein.',
+        'Baad mein call ke liye CALLBACK, na uthe toh NO_ANSWER, mana karein toh NOT_INTERESTED. Har interested/qualified client ke liye HIGH_TICKET_GROUP (Founder Transfer) chunein taaki Founder Ashley directly takeover karein.',
       options: [
         { scenario: 'Owner Busy (Callback)', reply: 'Koi baat nahi Sir/Ma’am. Aaj shaam ya kal subah 11:30 AM par 2 minute baat karne ka sahi time rahega?' },
-        { scenario: 'Receptionist / Staff', reply: 'Namaste, main DocuReady Dev se owner ke liye call kar raha hoon ek website/brand mockup ke baare mein. Kya aap connect kar sakte hain ya unka free time bata dein?' },
-        { scenario: 'Sirf WhatsApp Chahiye', reply: 'Bilkul, main aapka Ref DR-XXXX note kar raha hoon aur abhi WhatsApp par ek tailored mockup direction bhej raha hoon.' },
-        { scenario: 'Price Pooch Rahe Hain', reply: 'Exact quote humare founder aapke goals dekh kar confirm karte hain. Pehle WhatsApp par ek mockup direction dekh lijiye taaki idea clear ho.' },
-        { scenario: 'Standard Interested', reply: 'Badhiya, main design desk ko update kar raha hoon, aapko humare official WhatsApp par tailored mockup direction mil jayegi.' },
-        { scenario: 'High-Ticket (₹40k+)', reply: 'Kyunki aapko multi-branch ya custom portal chahiye, main founder Ashley ke saath ek 3-way WhatsApp group bana raha hoon.' },
+        { scenario: 'Receptionist / Staff', reply: 'Namaste, main DocuReady Dev se owner ke liye call kar raha hoon. Unke business ke liye ek website/brand preview par baat karni thi. Kya aap connect kar sakte hain?' },
+        { scenario: 'Sirf WhatsApp Chahiye', reply: 'Bilkul, main aapka Ref DR-XXXX note karke aapko aur humare founder Ashley ko ek 3-way WhatsApp group mein connect kar raha hoon taaki wo sab clear share kar sakein.' },
+        { scenario: 'Price Pooch Rahe Hain', reply: 'Exact quote humare founder aapke goals dekh kar directly confirm karte hain. Main aapko unke saath ek quick 3-way WhatsApp group mein connect kar raha hoon.' },
+        { scenario: 'Interested Client (Any Size)', reply: 'Badhiya! Main abhi humare founder Ashley (+91 90048 04043) ke saath ek 3-way WhatsApp group bana raha hoon taaki wo aage ka kaam aur preview directly sambhal lein.' },
+        { scenario: 'High-Ticket (₹15k+ / ₹40k+)', reply: 'Kyunki aapko multi-branch ya custom portal chahiye, main founder Ashley ke saath ek 3-way WhatsApp group bana raha hoon.' },
         { scenario: 'Pehle Se Agency Hai', reply: 'Bahut achhi baat hai. Kaafi clients humein fast backup team ke liye rakhte hain. Kya main WhatsApp par apna intro drop kar doon?' },
         { scenario: 'Meeting / Demo Chahiye', reply: 'Chaliye founder ke saath 15 minute ki call lock karte hain. Kya kal shaam 4:00 PM IST sahi rahega?' },
         { scenario: 'Mana Kar Diya', reply: 'Samajh gaya Sir, apna time dene ke liye dhanyawad. Aapke business ke liye shubhkamnayein!' },

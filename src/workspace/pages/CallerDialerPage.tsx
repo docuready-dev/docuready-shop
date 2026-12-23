@@ -36,7 +36,6 @@ import {
   VARIANT_OPTIONS,
   WorkspaceLead,
   WorkspaceUser,
-  isHighTicketHint,
 } from '../types';
 import { getIstParts, isWorkingDayIst } from '../utils';
 
@@ -328,18 +327,8 @@ export default function CallerDialerPage() {
 
   const handleRouteToFounder = async (lead: WorkspaceLead) => {
     const d = drafts[lead.id] || {};
-    const recommendedHigh = isHighTicketHint(
-      (d.service_variant as ServiceVariant) || null,
-      d.estimated_budget || ''
-    );
     const chosenRouteStatus: 'INTERESTED_WA' | 'HIGH_TICKET_GROUP' =
-      d.status === 'HIGH_TICKET_GROUP'
-        ? 'HIGH_TICKET_GROUP'
-        : d.status === 'INTERESTED_WA'
-          ? 'INTERESTED_WA'
-          : recommendedHigh
-            ? 'HIGH_TICKET_GROUP'
-            : 'INTERESTED_WA';
+      d.status === 'INTERESTED_WA' ? 'INTERESTED_WA' : 'HIGH_TICKET_GROUP';
 
     setBusyLeadId(lead.id);
     try {
@@ -1425,11 +1414,6 @@ export default function CallerDialerPage() {
                 const variantsForPillar = pillar
                   ? VARIANT_OPTIONS.filter((v) => v.pillar === pillar)
                   : VARIANT_OPTIONS;
-                const highTicketSuggested = isHighTicketHint(
-                  (draft.service_variant as ServiceVariant) || null,
-                  draft.estimated_budget || ''
-                );
-
                 return (
                   <div
                     key={lead.id}
@@ -1579,15 +1563,12 @@ export default function CallerDialerPage() {
                       </div>
                     </div>
 
-                    {highTicketSuggested && (
-                      <div className="flex items-center gap-2 text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2.5">
-                        <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
-                        <span>
-                          <b>High-Ticket Scope Detected:</b> Recommended to route this prospect via{' '}
-                          <code className="bg-amber-100 px-1.5 py-0.5 rounded text-amber-950">HIGH_TICKET_GROUP</code> (3-way WhatsApp group intro with Founder).
-                        </span>
-                      </div>
-                    )}
+                    <div className="flex items-center gap-2 text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2.5">
+                      <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+                      <span>
+                        <b>Founder Transfer Rule:</b> Bring the prospect&apos;s interest, then transfer every qualified client directly to Founder Ashley via 3-way WhatsApp group (<code className="bg-amber-100 px-1.5 py-0.5 rounded text-amber-950">HIGH_TICKET_GROUP</code>) or Founder Brief.
+                      </span>
+                    </div>
 
                     {/* Mockup-First Handoff Checklist */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
@@ -1943,26 +1924,24 @@ export default function CallerDialerPage() {
                 </pre>
               </div>
 
-              {(l.status === 'HIGH_TICKET_GROUP' || templateModal.highTicketRecommended) && (
-                <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
-                      High-Ticket 3-Way Group Intro ({l.reference_code})
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy('group', templateModal.groupTemplate)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold"
-                    >
-                      {copiedKey === 'group' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span>{copiedKey === 'group' ? 'Copied' : 'Copy 3-Way Group'}</span>
-                    </button>
-                  </div>
-                  <pre className="whitespace-pre-wrap font-sans text-xs text-slate-800 leading-relaxed">
-                    {templateModal.groupTemplate}
-                  </pre>
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
+                    3-Way Founder Intro Group ({l.reference_code})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy('group', templateModal.groupTemplate)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold"
+                  >
+                    {copiedKey === 'group' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedKey === 'group' ? 'Copied' : 'Copy 3-Way Group'}</span>
+                  </button>
                 </div>
-              )}
+                <pre className="whitespace-pre-wrap font-sans text-xs text-slate-800 leading-relaxed">
+                  {templateModal.groupTemplate}
+                </pre>
+              </div>
             </div>
           </div>
         </div>
