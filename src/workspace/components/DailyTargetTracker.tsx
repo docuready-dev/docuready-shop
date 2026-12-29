@@ -64,7 +64,7 @@ export default function DailyTargetTracker({
 
   // Deal form state
   const [clientName, setClientName] = useState('');
-  const [variantLabel, setVariantLabel] = useState('Digital Nexus Core');
+  const [variantLabel, setVariantLabel] = useState('Business Website');
   const [dealValue, setDealValue] = useState(18000);
   const [todayRevenue, setTodayRevenue] = useState(9000);
 
@@ -86,16 +86,16 @@ export default function DailyTargetTracker({
 
   const variantAnchors: Record<string, number> = useMemo(
     () => ({
-      'Vectorial Mark': 1999,
-      'System Identity Matrix': 5499,
-      'Industrial Livery Matrix': 12499,
-      'Digital Nexus Core': 18000,
-      'Enterprise Grid': 45000,
-      'Synapse B2B Suite': 85000,
-      'Mobile Utility': 3999,
-      'Core Android Runtime': 9999,
-      'Progressive Edge PWA': 3999,
-      'Full-Stack Application': 9999,
+      'Logo Design': 1999,
+      'Complete Brand Kit': 5499,
+      'Packaging & Print Branding': 12499,
+      'Business Website': 18000,
+      'Multi-Page Portal & Store': 45000,
+      'Custom Web Application': 85000,
+      'Android App (Standard)': 3999,
+      'Android App (Pro)': 9999,
+      'Web App / PWA (Standard)': 3999,
+      'Full-Stack App (Pro)': 9999,
     }),
     []
   );
@@ -412,7 +412,7 @@ export default function DailyTargetTracker({
               required
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
-              placeholder="e.g., Apex Logistics"
+              placeholder="e.g., Bloom Cafe / Smile Dental Clinic"
               className="w-full px-2.5 py-1.5 border border-[#C9C7C5] rounded text-xs text-[#181818]"
             />
           </div>

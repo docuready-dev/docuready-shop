@@ -125,45 +125,45 @@ export default function HeroSection() {
 
               {/* Service Cards inside Showcase */}
               <div className="space-y-3">
-                <Link to="/services?category=Web%20Infrastructure%20%26%20Engineering" className="block group">
+                <Link to="/services?category=Web%20Design%20%26%20Development" className="block group">
                   <div className="rounded-lg p-3.5 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 transition-all flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-neutral-900 text-white flex items-center justify-center">
                         <Globe className="w-4 h-4" />
                       </div>
                       <div>
-                        <h4 className="text-xs sm:text-sm font-delight-semibold text-neutral-900 group-hover:text-black transition-colors">Web Infrastructure & Engineering</h4>
-                        <p className="text-[11px] font-delight-light text-neutral-500">Corporate sites, RFQ maps, B2B suites</p>
+                        <h4 className="text-xs sm:text-sm font-delight-semibold text-neutral-900 group-hover:text-black transition-colors">Web Design &amp; Development</h4>
+                        <p className="text-[11px] font-delight-light text-neutral-500">Business websites, portals, custom web apps</p>
                       </div>
                     </div>
                     <span className="text-xs font-mono font-semibold text-neutral-900 shrink-0 ml-2">₹18,000+</span>
                   </div>
                 </Link>
 
-                <Link to="/services?category=Brand%20Identity%20%26%20Industrial%20Systems" className="block group">
+                <Link to="/services?category=Graphic%20Design%20%26%20Branding" className="block group">
                   <div className="rounded-lg p-3.5 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 transition-all flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-neutral-900 text-white flex items-center justify-center">
                         <Palette className="w-4 h-4" />
                       </div>
                       <div>
-                        <h4 className="text-xs sm:text-sm font-delight-semibold text-neutral-900 group-hover:text-black transition-colors">Brand Identity & Industrial Systems</h4>
-                        <p className="text-[11px] font-delight-light text-neutral-500">Geometric marks, stationery, fleet livery</p>
+                        <h4 className="text-xs sm:text-sm font-delight-semibold text-neutral-900 group-hover:text-black transition-colors">Graphic Design &amp; Branding</h4>
+                        <p className="text-[11px] font-delight-light text-neutral-500">Logos, brand kits, packaging &amp; print</p>
                       </div>
                     </div>
                     <span className="text-xs font-mono font-semibold text-neutral-900 shrink-0 ml-2">₹1,999+</span>
                   </div>
                 </Link>
 
-                <Link to="/services?category=Software%20%26%20Application%20Builds" className="block group">
+                <Link to="/services?category=App%20Development" className="block group">
                   <div className="rounded-lg p-3.5 bg-neutral-950 text-white transition-all flex items-center justify-between shadow-xs border border-neutral-800">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-white text-black flex items-center justify-center">
                         <Smartphone className="w-4 h-4" />
                       </div>
                       <div>
-                        <h4 className="text-xs sm:text-sm font-delight-semibold text-white">Software & Application Builds</h4>
-                        <p className="text-[11px] font-delight-extralight text-neutral-300">Android APK, PWA & Full-Stack SPAs</p>
+                        <h4 className="text-xs sm:text-sm font-delight-semibold text-white">App Development</h4>
+                        <p className="text-[11px] font-delight-extralight text-neutral-300">Android Apps &amp; Web Apps (PWA)</p>
                       </div>
                     </div>
                     <div className="text-right shrink-0 ml-2">

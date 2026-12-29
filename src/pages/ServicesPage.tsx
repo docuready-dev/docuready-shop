@@ -17,7 +17,7 @@ interface DiscountMap {
 
 export default function ServicesPage() {
   const [searchParams] = useSearchParams();
-  const [activeTab, setActiveTab] = useState<Category>('Web Infrastructure & Engineering');
+  const [activeTab, setActiveTab] = useState<Category>('Web Design & Development');
   const { count } = useCart();
   const [discounts, setDiscounts] = useState<DiscountMap>({});
   const [deletedIds, setDeletedIds] = useState<string[]>([]);

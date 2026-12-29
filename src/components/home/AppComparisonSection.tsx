@@ -63,11 +63,11 @@ export default function AppComparisonSection() {
               </div>
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-neutral-950 mt-0.5 flex-shrink-0" />
-                <span><strong className="font-delight-semibold text-neutral-950">Ideal Scope:</strong> Fleet driver utilities, shop-floor logging, and client tracking portals.</span>
+                <span><strong className="font-delight-semibold text-neutral-950">Ideal Scope:</strong> Booking apps, retail catalogs, clinic/salon desks, and client tracking portals.</span>
               </div>
             </div>
 
-            <Link to="/services?category=Software%20%26%20Application%20Builds">
+            <Link to="/services?category=App%20Development">
               <Button variant="outline" className="w-full rounded-lg gap-2 font-delight-semibold text-xs border-neutral-300 text-neutral-900 hover:bg-neutral-50 h-11 shadow-xs">
                 <span>View Android Specifications</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -139,7 +139,7 @@ export default function AppComparisonSection() {
               Software Capability Matrix
             </h3>
             <p className="text-xs text-neutral-500 font-delight-regular mt-0.5">
-              Comparing Utility & PWA Tiers (₹3,999) vs. Runtime & Full-Stack Tiers (₹9,999)
+              Comparing Standard Apps (₹3,999) vs. Pro &amp; Full-Stack Apps (₹9,999)
             </p>
           </div>
 
@@ -147,8 +147,8 @@ export default function AppComparisonSection() {
             <thead>
               <tr className="border-b border-neutral-200 text-neutral-500 font-mono text-[11px] uppercase tracking-wider">
                 <th className="py-3 px-4">Capability Metric</th>
-                <th className="py-3 px-4">Utility Tiers (₹3,999)</th>
-                <th className="py-3 px-4 bg-neutral-50/80 font-bold text-neutral-900">Runtime & Full-Stack (₹9,999)</th>
+                <th className="py-3 px-4">Standard Tiers (₹3,999)</th>
+                <th className="py-3 px-4 bg-neutral-50/80 font-bold text-neutral-900">Pro &amp; Full-Stack (₹9,999)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-100 text-neutral-700 font-delight-regular">
@@ -160,7 +160,7 @@ export default function AppComparisonSection() {
               <tr>
                 <td className="py-3 px-4 font-delight-semibold text-neutral-900">Authentication & Profiles</td>
                 <td className="py-3 px-4">Static / Device-level token</td>
-                <td className="py-3 px-4 bg-neutral-50/80 font-bold text-neutral-950">Role-Gated (Admin vs. Client/Driver)</td>
+                <td className="py-3 px-4 bg-neutral-50/80 font-bold text-neutral-950">Role-Gated (Admin vs. Client/Staff)</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-delight-semibold text-neutral-900">Cloud Database Sync</td>

@@ -4,33 +4,33 @@ import { ArrowRight, Globe, Layers, Smartphone } from 'lucide-react';
 
 const categories = [
   {
-    id: 'Web Infrastructure & Engineering',
-    title: 'Web Infrastructure & Engineering',
+    id: 'Web Design & Development',
+    title: 'Web Design & Development',
     icon: Globe,
     priceFrom: '₹18,000 – ₹1,60,000+',
     delivery: '7 to 35 Business Days',
-    description: 'Corporate digital footprints, RFQ modules, multi-hub mapping, and enterprise B2B suites with CDN edge routing and role-gated client portals.',
-    badge: 'Enterprise Architecture',
+    description: 'Clean business websites, multi-page portals, online catalogs, and custom web applications built for any growing business.',
+    badge: 'Web Solutions',
     highlight: false,
   },
   {
-    id: 'Brand Identity & Industrial Systems',
-    title: 'Brand Identity & Industrial Systems',
+    id: 'Graphic Design & Branding',
+    title: 'Graphic Design & Branding',
     icon: Layers,
     priceFrom: '₹1,999 – ₹12,499',
     delivery: '2 to 10 Business Days',
-    description: 'Precision geometric marks, corporate stationery matrices, and vehicle/shipping container livery blueprints built for heavy industrial operations.',
-    badge: 'Industrial Grade',
+    description: 'Original logo design, complete brand kits, business stationery, and physical packaging, uniform, and signage branding.',
+    badge: 'Brand Studio',
     highlight: false,
   },
   {
-    id: 'Software & Application Builds',
-    title: 'Software & Application Builds',
+    id: 'App Development',
+    title: 'App Development',
     icon: Smartphone,
     priceFrom: '₹3,999 – ₹9,999',
     delivery: '5 to 15 Business Days',
-    description: 'Native Android APK runtimes, zero-install progressive edge PWAs, and full-stack operational back-office dashboards with real-time database sync.',
-    badge: 'High Performance',
+    description: 'Practical Android mobile apps, instant web apps (PWA), and full-stack booking or order management dashboards.',
+    badge: 'Mobile & PWA',
     highlight: true,
   },
 ];
@@ -48,7 +48,7 @@ export default function CategoriesSection() {
           Engineered for <span className="font-delight-light text-neutral-500">production rigor</span>
         </h2>
         <p className="font-delight-regular text-neutral-600 max-w-xl mx-auto text-sm sm:text-base">
-          From verified B2B web infrastructure to heavy industrial brand systems and native software runtimes.
+          From clean business websites and brand kits to practical Android and web apps for every industry.
         </p>
       </motion.div>
 

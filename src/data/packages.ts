@@ -1,7 +1,7 @@
 export interface Package {
   id: string;
   name: string;
-  category: 'Web Infrastructure & Engineering' | 'Brand Identity & Industrial Systems' | 'Software & Application Builds';
+  category: 'Web Design & Development' | 'Graphic Design & Branding' | 'App Development';
   tier: 'Tier 1' | 'Tier 2' | 'Tier 3' | 'Tier 4' | string;
   appType?: 'Android' | 'WebApp';
   price: number;
@@ -18,60 +18,60 @@ export interface Package {
 }
 
 export const CATEGORIES = [
-  'Web Infrastructure & Engineering',
-  'Brand Identity & Industrial Systems',
-  'Software & Application Builds',
+  'Web Design & Development',
+  'Graphic Design & Branding',
+  'App Development',
 ] as const;
 
 export type Category = typeof CATEGORIES[number];
 
 export const CATEGORY_DESCRIPTIONS: Record<Category, string> = {
-  'Web Infrastructure & Engineering':
-    'High-performance corporate digital footprints, RFQ modules, and custom enterprise B2B portals with CDN edge routing.',
-  'Brand Identity & Industrial Systems':
-    'Precision geometric marks, comprehensive corporate identity matrices, and factory/vehicle livery blueprints.',
-  'Software & Application Builds':
-    'Native Android runtimes, progressive edge web applications, and full-stack operational back-office suites.',
+  'Web Design & Development':
+    'Fast, modern websites, online storefronts, and custom web portals built for any growing business.',
+  'Graphic Design & Branding':
+    'Clean logos, complete brand kits, stationery, and packaging/print branding for businesses across every industry.',
+  'App Development':
+    'Practical Android mobile apps and installable web apps (PWA) built for bookings, catalogs, and daily operations.',
 };
 
 export const ALL_PACKAGES: Package[] = [
   // ==========================================
-  // CATEGORY 1: WEB INFRASTRUCTURE & ENGINEERING
+  // CATEGORY 1: WEB DESIGN & DEVELOPMENT
   // ==========================================
   {
     id: 'web-digital-nexus-core',
-    name: 'Digital Nexus Core',
-    category: 'Web Infrastructure & Engineering',
+    name: 'Business Website',
+    category: 'Web Design & Development',
     tier: 'Tier 1',
     price: 18000,
     priceDisplay: '₹18,000 – ₹40,000',
     deliveryTimeline: '7 to 10 Business Days',
     deliveryDays: 10,
     suitability:
-      'Small-to-mid manufacturing facilities, local logistics operators, and transport fleets that need a verified corporate digital footprint for vendor onboarding, audits, and tenders.',
+      'Local businesses, clinics, cafes, service firms, and growing companies that need a clean, trustworthy online presence and direct inquiries.',
     description:
-      'Verified corporate digital footprint for audits, tenders, and client vendor onboarding with high-performance responsive views.',
+      'Clean, mobile-first company website with WhatsApp inquiry triggers, quotation forms, and search-ready setup.',
     features: [
-      '4 to 6 responsive high-performance views (Home, Infrastructure, Fleet/Services, Quality Standards, Compliance, Contact)',
-      'Mobile-first performance grid architecture',
-      'WhatsApp Business direct communication trigger',
+      '4 to 6 responsive pages (Home, About, Services, Gallery/Work, Testimonials, Contact)',
+      'Mobile-first fast-loading layout',
+      'Direct WhatsApp chat & inquiry button',
       'Validated client inquiry & quotation forms',
-      'Optimized fleet & facility infrastructure showcase',
-      'Baseline SSL, HTTP/3, and semantic SEO setup',
+      'Services & offerings showcase',
+      'SSL security and basic Google SEO setup',
     ],
     deliverables: [
-      'Production-ready web build',
-      'DNS and domain linking',
-      'Raw asset handoff',
-      'Cross-browser audit',
+      'Production-ready website build',
+      'Domain & DNS linking',
+      'Source asset handoff',
+      'Cross-browser testing',
     ],
     distinguishingFactor:
-      'Best for manufacturing units & transport fleets needing rapid vendor compliance onboarding and tender validation.',
+      'Best for businesses ready to look credible online and turn visitors into direct WhatsApp or form inquiries.',
   },
   {
     id: 'web-enterprise-grid',
-    name: 'Enterprise Grid',
-    category: 'Web Infrastructure & Engineering',
+    name: 'Multi-Page Portal & Store',
+    category: 'Web Design & Development',
     tier: 'Tier 2',
     price: 45000,
     priceDisplay: '₹45,000 – ₹80,000',
@@ -79,15 +79,15 @@ export const ALL_PACKAGES: Package[] = [
     deliveryDays: 20,
     popular: true,
     suitability:
-      'Multi-branch supply chain firms, regional freight brokers, and high-capacity manufacturing plants requiring detailed technical breakdowns of capabilities and specs.',
+      'Multi-branch businesses, retail brands, wholesalers, and service providers needing detailed product catalogs, branch maps, and dynamic quote forms.',
     description:
-      'Structured enterprise portal with dynamic RFQ inquiry forms, multi-hub maps, and downloadable technical specifications.',
+      'Structured multi-page business portal or online catalog with dynamic quote forms, branch maps, and downloadable brochures.',
     features: [
-      '8 to 12 structured modules with dedicated service landing paths',
-      'Dynamic RFQ inquiry forms with automated notifications',
-      'Downloadable technical PDF spec sheets and brochures',
-      'Interactive multi-hub location and route maps',
-      'Full semantic on-page SEO & performance caching',
+      '8 to 12 structured pages with dedicated service or product category paths',
+      'Dynamic inquiry & quote forms with instant alerts',
+      'Downloadable PDF brochures, menus, or spec sheets',
+      'Interactive multi-branch location maps',
+      'Full on-page SEO & performance caching',
     ],
     deliverables: [
       'Structured CMS or web build',
@@ -97,71 +97,71 @@ export const ALL_PACKAGES: Package[] = [
       '30 days post-launch technical support',
     ],
     distinguishingFactor:
-      'Engineered for multi-branch supply chains requiring technical RFQ capture and interactive branch hubs.',
+      'Built for multi-branch businesses and growing brands needing rich catalogs, quote capture, and branch maps.',
   },
   {
     id: 'web-synapse-b2b-suite',
-    name: 'Synapse B2B Suite',
-    category: 'Web Infrastructure & Engineering',
+    name: 'Custom Web Application',
+    category: 'Web Design & Development',
     tier: 'Tier 3',
     price: 85000,
     priceDisplay: '₹85,000 – ₹1,60,000+',
     deliveryTimeline: '25 to 35 Business Days',
     deliveryDays: 35,
     suitability:
-      'Large-scale enterprise supply chains, export houses, shipping lines, and contract manufacturers requiring custom automation, client portals, and API interoperability.',
+      'Wholesalers, clinics, agencies, e-commerce brands, and enterprises needing custom portals, client logins, calculators, and API integrations.',
     description:
-      'Custom B2B architecture featuring rate RFQ calculators, tracking APIs, client document portals, and high-concurrency cloud databases.',
+      'Custom web platform featuring client/dealer portals, live pricing calculators, API integrations, and cloud databases.',
     features: [
       'Custom frontend and backend architecture',
-      'Interactive freight rate/volume RFQ calculator',
-      'Third-party tracking webhook/API integration',
-      'Role-gated client portal interface for invoices and documents',
-      'High-concurrency database connectivity with CDN edge routing',
+      'Interactive pricing, booking, or bulk order calculator',
+      'Third-party payment, CRM, or webhook/API integration',
+      'Role-gated client portal for invoices, orders, and documents',
+      'High-concurrency cloud database with fast global routing',
     ],
     deliverables: [
       'Custom codebase',
       'API documentation',
-      'Administrative control panel',
-      'Database schema',
+      'Admin control panel',
+      'Database setup',
       'Deployment pipeline setup',
     ],
     distinguishingFactor:
-      'Complete enterprise B2B suite with role-gated client portal, tracking webhooks, and volume pricing calculators.',
+      'Complete custom web platform with role-gated client/dealer portals, APIs, and live pricing or order workflows.',
   },
 
   // ==========================================
-  // CATEGORY 2: BRAND IDENTITY & INDUSTRIAL SYSTEMS
+  // CATEGORY 2: GRAPHIC DESIGN & BRANDING
   // ==========================================
   {
     id: 'brand-vector-vectorial-mark',
-    name: 'Vector Vectorial Mark',
-    category: 'Brand Identity & Industrial Systems',
+    name: 'Logo Design',
+    category: 'Graphic Design & Branding',
     tier: 'Tier 1',
     price: 1999,
     priceDisplay: '₹1,999',
     deliveryTimeline: '2 to 3 Business Days',
     deliveryDays: 3,
     suitability:
-      'New trade contractors, fabrication workshops, and micro-logistics agencies needing a sharp vector mark to replace generic clip art.',
+      'New startups, cafes, clinics, shops, and independent professionals needing a clean, original logo to launch with confidence.',
     description:
-      'Sharp geometric vector mark designed for manufacturing precision, signage, CNC cutouts, and uniform embroidery.',
+      'Clean, scalable vector logo design ready for websites, social media, shop signage, and print.',
     features: [
-      '2 bespoke conceptual logo directions based on geometric/monospaced systems',
-      'Single-color and dark-mode lockups',
-      'Scalable master assets suitable for signage, CNC cutouts, and embroidery',
+      '2 custom logo concepts tailored to your brand',
+      'Light-mode, dark-mode, and single-color lockups',
+      'Scalable master files for web, print, signage, and embroidery',
     ],
     deliverables: [
       'Master vector files (SVG, EPS, high-res PNG)',
-      'Exact hex/CMYK color definitions',
+      'Exact hex & CMYK color codes',
     ],
     distinguishingFactor:
-      'Fast, geometric vector marks engineered specifically for physical industrial applications and CNC scaling.',
+      'Fast, clean, original vector logo files ready for both digital screens and physical print signage.',
   },
   {
     id: 'brand-system-identity-matrix',
-    name: 'System Identity Matrix',
-    category: 'Brand Identity & Industrial Systems',
+    name: 'Complete Brand Kit',
+    category: 'Graphic Design & Branding',
     tier: 'Tier 2',
     price: 5499,
     priceDisplay: '₹5,499',
@@ -169,14 +169,14 @@ export const ALL_PACKAGES: Package[] = [
     deliveryDays: 7,
     popular: true,
     suitability:
-      'Expanding logistics fleets and commercial suppliers looking to unify customer paperwork, digital communications, and social platforms.',
+      'Growing businesses, clinics, restaurants, and agencies wanting consistent branding across stationery, invoices, and social media.',
     description:
-      'Complete brand guideline handbook, commercial stationery system, invoice skins, and digital social launch kit.',
+      'Complete brand guideline handbook, business stationery (cards, letterhead, invoices), and social media launch kit.',
     features: [
-      '3 refined conceptual variations with alternate horizontal and badge lockups',
-      'Commercial stationery system (letterhead, purchase orders, invoice skins, email signatures)',
+      '3 refined logo concepts with horizontal and icon lockups',
+      'Business stationery system (visiting cards, letterhead, invoice templates, email signatures)',
       'Social media launch kit with 6 editable templates',
-      'Typography specifications & brand guidelines',
+      'Typography & color brand guidelines',
     ],
     deliverables: [
       'Brand guideline handbook (PDF)',
@@ -185,42 +185,42 @@ export const ALL_PACKAGES: Package[] = [
       'Digital social kit',
     ],
     distinguishingFactor:
-      'Unifies all client-facing paperwork, invoice skins, purchase orders, and social channels under one systematic identity.',
+      'Unifies all client-facing paperwork, invoices, visiting cards, and social channels under one cohesive look.',
   },
   {
     id: 'brand-industrial-livery-matrix',
-    name: 'Industrial Livery Matrix',
-    category: 'Brand Identity & Industrial Systems',
+    name: 'Packaging & Print Branding',
+    category: 'Graphic Design & Branding',
     tier: 'Tier 3',
     price: 12499,
     priceDisplay: '₹12,499',
     deliveryTimeline: '8 to 10 Business Days',
     deliveryDays: 10,
     suitability:
-      'Heavy transport operations, ocean/air cargo companies, and plant floors requiring strict real-world asset and vehicle branding.',
+      'Retail brands, D2C products, cafes, multi-outlet stores, and field-service companies needing physical packaging, uniforms, and signage.',
     description:
-      'Vehicle and container livery blueprints, high-vis safety uniform specs, shipping stamps, pallet stencils, and factory badges.',
+      'Custom product packaging, carry bags, staff uniforms, storefront signage, and vehicle/merchandise branding blueprints.',
     features: [
-      'Vehicle and container livery blueprints (box trucks, flatbeds, shipping containers, utility vans)',
-      'Floor-ready staff wear specs (high-vis jackets, safety helmets, factory uniforms)',
-      'Shipping carton stamps, pallet stencil labels, packing tape graphics, and industrial badges',
+      'Product packaging, box/pouch layouts, and custom tape/sticker graphics',
+      'Staff wear & merchandise specs (t-shirts, aprons, caps, jackets, ID badges)',
+      'Storefront signage, standees, and optional vehicle wrap layouts',
     ],
     deliverables: [
-      'Factory-ready vector print files',
-      'Dimensional decal blueprints with scale markers',
-      'Full industrial asset kit',
+      'Print-ready vector production files',
+      'Dimensional layout specs with scale markers',
+      'Complete physical branding kit',
     ],
     distinguishingFactor:
-      'Full physical asset blueprints with millimeter scale markers for truck fleets, shipping containers, and factory floor workwear.',
+      'Production-ready physical branding blueprints for packaging, retail merch, uniforms, and signage.',
   },
 
   // ==========================================
-  // CATEGORY 3: SOFTWARE & APPLICATION BUILDS
+  // CATEGORY 3: APP DEVELOPMENT
   // ==========================================
   {
     id: 'app-mobile-utility-android',
-    name: 'Mobile Utility (Android)',
-    category: 'Software & Application Builds',
+    name: 'Android App (Standard)',
+    category: 'App Development',
     tier: 'Tier 1',
     appType: 'Android',
     price: 3999,
@@ -228,26 +228,26 @@ export const ALL_PACKAGES: Package[] = [
     deliveryTimeline: '5 to 7 Business Days',
     deliveryDays: 7,
     suitability:
-      'Localized fleet drivers, shop-floor operators, or field agents needing a lightweight reference app, directory, or contact tool without browser clutter.',
+      'Local shops, service teams, clinics, or community groups needing a lightweight, branded Android app for quick access, catalogs, or contact.',
     description:
-      'Lightweight native-style Android utility with offline asset caching, one-tap dispatch triggers, and custom branded splash.',
+      'Clean, lightweight Android app with offline support, one-tap WhatsApp/call triggers, and custom branded splash screen.',
     features: [
-      'Up to 4 custom native-style screen views',
-      'Offline caching for core assets and reference data',
-      'Direct one-tap call and WhatsApp dispatch integration',
-      'Custom launcher icon with branded splash screen',
+      'Up to 4 custom native-style screens',
+      'Offline caching for core content and catalogs',
+      'Direct one-tap call and WhatsApp inquiry integration',
+      'Custom app icon with branded splash screen',
     ],
     deliverables: [
       'Ready-to-install signed Android APK',
-      'Screen assets & master icons',
+      'Screen assets & app icons',
     ],
     distinguishingFactor:
-      'Zero-clutter native Android utility ready to sideload directly onto field driver and operator devices.',
+      'Clean, zero-clutter Android app ready to install and share directly with customers or staff.',
   },
   {
     id: 'app-core-android-runtime',
-    name: 'Core Android Runtime',
-    category: 'Software & Application Builds',
+    name: 'Android App (Pro)',
+    category: 'App Development',
     tier: 'Tier 2',
     appType: 'Android',
     price: 9999,
@@ -256,29 +256,29 @@ export const ALL_PACKAGES: Package[] = [
     deliveryDays: 15,
     popular: true,
     suitability:
-      'Transport booking services, warehouse inventory logging, or client-facing tracking utilities requiring verified access and dynamic data updates.',
+      'Booking apps, retail stores, coaching centers, and service businesses needing user logins, live databases, and online payments.',
     description:
-      'Full dynamic Android app featuring user authentication, live database synchronization, Razorpay/UPI payments, and push alerts.',
+      'Full dynamic Android app with user login, live database sync, Razorpay/UPI payments, and push notifications.',
     features: [
       '8 to 10 dynamic UI screens',
       'User authentication (Email/Phone OTP or password login)',
-      'Real-time database sync for orders/dispatches',
+      'Real-time database sync for orders, bookings, or content',
       'Payment gateway integration (Razorpay/UPI)',
-      'Push notification triggers & device alert channels',
+      'Push notification triggers & alerts',
     ],
     deliverables: [
-      'Google Play Store-compliant Android App Bundle (AAB)',
+      'Google Play Store-ready Android App Bundle (AAB)',
       'Signed APK package',
       'Backend configuration',
-      'Payment gateway sign-off',
+      'Payment gateway setup',
     ],
     distinguishingFactor:
-      'Live database synchronization, authenticated operator accounts, in-app payments, and Google Play Store distribution.',
+      'Live database sync, user accounts, in-app Razorpay/UPI payments, and Google Play Store readiness.',
   },
   {
     id: 'app-progressive-edge-pwa',
-    name: 'Progressive Edge PWA',
-    category: 'Software & Application Builds',
+    name: 'Web App / PWA (Standard)',
+    category: 'App Development',
     tier: 'Tier 3',
     appType: 'WebApp',
     price: 3999,
@@ -286,13 +286,13 @@ export const ALL_PACKAGES: Package[] = [
     deliveryTimeline: '5 to 7 Business Days',
     deliveryDays: 7,
     suitability:
-      'Quick-access client portals, route calculators, or rate lookup sheets where app store installation creates friction.',
+      'Restaurants, boutiques, booking desks, and service brands wanting an instant app experience via a link without Play Store friction.',
     description:
-      'Zero-install cross-device web application executable in any modern browser with home-screen installability and offline caching.',
+      'Instant cross-device web app (PWA) that works in any browser and installs to Android, iOS, and Desktop home screens.',
     features: [
-      'Zero-install web shell executable from any browser across mobile and desktop',
-      'Add to Home Screen prompt',
-      'Up to 4 interactive views with dynamic filter and search logic',
+      'Zero-install web app accessible from any browser on mobile and desktop',
+      'Add to Home Screen install prompt',
+      'Up to 4 interactive views with search and filter logic',
       'Offline caching via service workers',
     ],
     deliverables: [
@@ -302,12 +302,12 @@ export const ALL_PACKAGES: Package[] = [
       'Cross-device testing report',
     ],
     distinguishingFactor:
-      'Universal browser reach across iOS, Android, and Desktop with zero app store gatekeeping and instant updates.',
+      'Works instantly across iOS, Android, and Desktop with a single shareable link and home-screen icon.',
   },
   {
     id: 'app-full-stack-application',
-    name: 'Full-Stack Application',
-    category: 'Software & Application Builds',
+    name: 'Full-Stack App (Pro)',
+    category: 'App Development',
     tier: 'Tier 4',
     appType: 'WebApp',
     price: 9999,
@@ -315,24 +315,24 @@ export const ALL_PACKAGES: Package[] = [
     deliveryTimeline: '12 to 15 Business Days',
     deliveryDays: 15,
     suitability:
-      'Back-office management, custom quotation tracking, internal cargo job logging, and operational dashboards.',
+      'Businesses of any stream needing a cloud-backed customer portal, booking/order management system, or internal admin dashboard.',
     description:
-      'Cloud-backed operational SPA featuring multi-role authentication (Admin vs. Client), full CRUD operations, and CSV analytics.',
+      'Cloud-backed full-stack web app with Admin/Client logins, live order/booking management, payments, and CSV exports.',
     features: [
-      'Dynamic cloud-backed single-page application',
+      'Dynamic cloud-backed web application',
       'Multi-role authentication (Admin vs. Client)',
-      'Full CRUD operations for orders and shipments',
+      'Full CRUD management for orders, bookings, or records',
       'Interactive data tables with search and CSV export',
-      'Payment gateway hooks & transaction auditing',
+      'Payment gateway hooks & transaction tracking',
     ],
     deliverables: [
       'Deployed web application',
       'Complete database setup',
       'Master admin credentials',
-      'Administrative operational documentation',
+      'Admin usage documentation',
     ],
     distinguishingFactor:
-      'Comprehensive operational command center with role-based access, full cargo/order ledger management, and CSV reporting.',
+      'Complete cloud web app with role-based logins, live order/booking management, and CSV reporting.',
   },
 ];
 

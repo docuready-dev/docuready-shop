@@ -20,7 +20,7 @@ export default function CartPage() {
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold mb-2">Your cart is empty</h2>
           <p className="text-muted-foreground text-sm mb-8 leading-relaxed font-delight-regular">
-            Explore our Web Infrastructure, Brand Identity, and Software Application tiers to get started.
+            Explore our Web Design, Graphic Design &amp; Branding, and App Development tiers to get started.
           </p>
           <Link to="/services">
             <Button size="lg" className="rounded-xl font-bold px-8 shadow-lg shadow-primary/20">

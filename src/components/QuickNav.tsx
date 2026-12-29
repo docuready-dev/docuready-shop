@@ -5,9 +5,9 @@ import { LayoutGrid, Palette, Globe, Smartphone, ChevronRight } from 'lucide-rea
 import { CATEGORIES, getPackagesByCategory, Category } from '@/data/packages';
 
 const ICONS: Record<Category, React.ComponentType<{ className?: string }>> = {
-  'Web Infrastructure & Engineering': Globe,
-  'Brand Identity & Industrial Systems': Palette,
-  'Software & Application Builds': Smartphone,
+  'Web Design & Development': Globe,
+  'Graphic Design & Branding': Palette,
+  'App Development': Smartphone,
 };
 
 export default function QuickNav() {

@@ -38,10 +38,10 @@ export default function AboutPage() {
     },
     {
       num: '04',
-      name: 'Industrial Telematics & Logistics Apps',
-      role: 'High-Density Geospatial Web & Signed Android Builds',
+      name: 'Operations, Booking & Retail Apps',
+      role: 'Custom Web Portals & Signed Android Builds',
       year: '2024 - 2026',
-      desc: 'Production web platforms and signed Android runtimes built for logistics fleets and plant floors. Features geospatial map plotting, dynamic RFQ calculation matrices, offline service-worker caching, and Razorpay/UPI transactional gateways.',
+      desc: 'Production web platforms and signed Android apps built for clinics, retail chains, service teams, and growing B2B companies. Features interactive maps, quote calculators, offline caching, and Razorpay/UPI gateways.',
       stack: 'React · Android SDK · PWA Offline Cache · Razorpay · Tailwind CSS',
     },
   ];
@@ -73,7 +73,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-xl sm:text-3xl md:text-4xl font-delight-light text-neutral-800 max-w-4xl leading-snug tracking-tight mb-12">
-              Boutique digital engineering and identity studio based in Mumbai. Authoring high-impact web infrastructure, bespoke graphic systems, and native Android runtimes with ruthless attention to typography, sub-second performance, and visual elegance.
+              Boutique digital design and engineering studio based in Mumbai. Building fast websites, complete brand kits, and mobile/web apps with ruthless attention to typography, performance, and visual clarity.
             </p>
 
             {/* Editorial Metadata Bar (Clean Columns, No Pills) */}
@@ -308,7 +308,7 @@ export default function AboutPage() {
               Ready to construct something enduring?
             </h2>
             <p className="text-lg sm:text-xl font-delight-light text-neutral-700 leading-relaxed mb-10">
-              Whether you need verified B2B web infrastructure, industrial fleet branding, or an Android APK runtime, connect directly with Ashley.
+              Whether you need a high-converting business website, a complete brand kit, or a custom Android/web app, connect directly with Ashley.
             </p>
 
             <div className="flex flex-wrap items-center gap-6">

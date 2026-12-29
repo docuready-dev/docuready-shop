@@ -242,7 +242,7 @@ export default function ProjectInquiryModal({
                   <Input
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="e.g. Apex Freight Logistics"
+                    placeholder="e.g. Bloom Cafe & Bakery / Smile Dental Clinic"
                     className="h-10 text-xs sm:text-sm rounded border-neutral-300 focus:border-neutral-950"
                   />
                 </div>

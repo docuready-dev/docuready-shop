@@ -91,9 +91,9 @@ export interface PaymentMilestone {
 }
 
 export const PILLAR_OPTIONS: { key: ServicePillar; label: string }[] = [
-  { key: 'BRAND_IDENTITY', label: 'Brand & Industrial Identity' },
-  { key: 'WEB_INFRASTRUCTURE', label: 'Web Infrastructure & Engineering' },
-  { key: 'SOFTWARE_APPS', label: 'Software & Application Builds' },
+  { key: 'BRAND_IDENTITY', label: 'Graphic Design & Branding' },
+  { key: 'WEB_INFRASTRUCTURE', label: 'Web Design & Development' },
+  { key: 'SOFTWARE_APPS', label: 'App Development' },
 ];
 
 export const VARIANT_OPTIONS: {
@@ -103,16 +103,16 @@ export const VARIANT_OPTIONS: {
   priceRange: string;
   highTicket?: boolean;
 }[] = [
-  { key: 'VECTORIAL_MARK', label: 'Vectorial Mark', pillar: 'BRAND_IDENTITY', priceRange: '₹1,999' },
-  { key: 'SYSTEM_IDENTITY_MATRIX', label: 'System Identity Matrix', pillar: 'BRAND_IDENTITY', priceRange: '₹5,499' },
-  { key: 'INDUSTRIAL_LIVERY_MATRIX', label: 'Industrial Livery Matrix', pillar: 'BRAND_IDENTITY', priceRange: '₹12,499' },
-  { key: 'DIGITAL_NEXUS_CORE', label: 'Digital Nexus Core', pillar: 'WEB_INFRASTRUCTURE', priceRange: '₹18,000 – ₹40,000' },
-  { key: 'ENTERPRISE_GRID', label: 'Enterprise Grid', pillar: 'WEB_INFRASTRUCTURE', priceRange: '₹45,000 – ₹80,000', highTicket: true },
-  { key: 'SYNAPSE_B2B_SUITE', label: 'Synapse B2B Suite', pillar: 'WEB_INFRASTRUCTURE', priceRange: '₹85,000 – ₹1,60,000+', highTicket: true },
-  { key: 'MOBILE_UTILITY', label: 'Mobile Utility', pillar: 'SOFTWARE_APPS', priceRange: '₹3,999' },
-  { key: 'CORE_ANDROID_RUNTIME', label: 'Core Android Runtime', pillar: 'SOFTWARE_APPS', priceRange: '₹9,999' },
-  { key: 'PROGRESSIVE_EDGE_PWA', label: 'Progressive Edge PWA', pillar: 'SOFTWARE_APPS', priceRange: '₹3,999' },
-  { key: 'FULL_STACK_APPLICATION', label: 'Full-Stack Application', pillar: 'SOFTWARE_APPS', priceRange: '₹9,999' },
+  { key: 'VECTORIAL_MARK', label: 'Logo Design', pillar: 'BRAND_IDENTITY', priceRange: '₹1,999' },
+  { key: 'SYSTEM_IDENTITY_MATRIX', label: 'Complete Brand Kit', pillar: 'BRAND_IDENTITY', priceRange: '₹5,499' },
+  { key: 'INDUSTRIAL_LIVERY_MATRIX', label: 'Packaging & Print Branding', pillar: 'BRAND_IDENTITY', priceRange: '₹12,499' },
+  { key: 'DIGITAL_NEXUS_CORE', label: 'Business Website', pillar: 'WEB_INFRASTRUCTURE', priceRange: '₹18,000 – ₹40,000' },
+  { key: 'ENTERPRISE_GRID', label: 'Multi-Page Portal & Store', pillar: 'WEB_INFRASTRUCTURE', priceRange: '₹45,000 – ₹80,000', highTicket: true },
+  { key: 'SYNAPSE_B2B_SUITE', label: 'Custom Web Application', pillar: 'WEB_INFRASTRUCTURE', priceRange: '₹85,000 – ₹1,60,000+', highTicket: true },
+  { key: 'MOBILE_UTILITY', label: 'Android App (Standard)', pillar: 'SOFTWARE_APPS', priceRange: '₹3,999' },
+  { key: 'CORE_ANDROID_RUNTIME', label: 'Android App (Pro)', pillar: 'SOFTWARE_APPS', priceRange: '₹9,999' },
+  { key: 'PROGRESSIVE_EDGE_PWA', label: 'Web App / PWA (Standard)', pillar: 'SOFTWARE_APPS', priceRange: '₹3,999' },
+  { key: 'FULL_STACK_APPLICATION', label: 'Full-Stack App (Pro)', pillar: 'SOFTWARE_APPS', priceRange: '₹9,999' },
 ];
 
 export const STATUS_OPTIONS: { key: LeadStatus; label: string }[] = [

@@ -1580,7 +1580,7 @@ export default function CallerDialerPage() {
                           type="text"
                           value={draft.mockup_direction || ''}
                           onChange={(e) => updateDraft(lead.id, { mockup_direction: e.target.value })}
-                          placeholder="e.g. Modern industrial fleet page + RFQ drawer"
+                          placeholder="e.g. Modern business website + WhatsApp inquiry"
                           className="w-full bg-gray-50 border border-gray-200 focus:border-emerald-600 focus:bg-white rounded-xl px-3 py-2.5 text-xs text-gray-900 placeholder-slate-400 focus:outline-none"
                         />
                         <div className="flex flex-wrap gap-1 mt-1.5">

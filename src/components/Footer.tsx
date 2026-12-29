@@ -46,21 +46,21 @@ export default function Footer() {
 
           {/* Services Column */}
           <div>
-            <p className="font-delight-bold text-white text-xs uppercase tracking-widest mb-5">Practice Domains</p>
+            <p className="font-delight-bold text-white text-xs uppercase tracking-widest mb-5">Services</p>
             <ul className="space-y-3 text-sm font-delight-regular">
               <li>
-                <Link to="/services?category=Web%20Infrastructure%20%26%20Engineering" className="text-neutral-400 hover:text-white transition-colors">
-                  Web Infrastructure & Engineering
+                <Link to="/services?category=Web%20Design%20%26%20Development" className="text-neutral-400 hover:text-white transition-colors">
+                  Web Design &amp; Development
                 </Link>
               </li>
               <li>
-                <Link to="/services?category=Brand%20Identity%20%26%20Industrial%20Systems" className="text-neutral-400 hover:text-white transition-colors">
-                  Brand Identity & Industrial Systems
+                <Link to="/services?category=Graphic%20Design%20%26%20Branding" className="text-neutral-400 hover:text-white transition-colors">
+                  Graphic Design &amp; Branding
                 </Link>
               </li>
               <li>
-                <Link to="/services?category=Software%20%26%20Application%20Builds" className="text-neutral-400 hover:text-white transition-colors flex items-center gap-2">
-                  <span>Software & Application Builds</span>
+                <Link to="/services?category=App%20Development" className="text-neutral-400 hover:text-white transition-colors flex items-center gap-2">
+                  <span>App Development</span>
                   <span className="font-mono text-[9px] bg-neutral-900 text-neutral-300 border border-neutral-700 px-1.5 py-0.5 rounded font-bold uppercase">Active</span>
                 </Link>
               </li>

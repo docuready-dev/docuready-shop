@@ -29,7 +29,7 @@ type AnyService = CustomSvc | BuiltinSvc;
 
 const emptyForm = {
   name: '',
-  category: 'Software & Application Builds' as Category,
+  category: 'App Development' as Category,
   tier: 'Standard',
   price: '',
   priceDisplay: '',

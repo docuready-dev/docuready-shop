@@ -11,15 +11,15 @@ export default function RateCardPage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [viewMode, setViewMode] = useState<'slides' | 'scroll'>('slides');
 
-  const webPackages = ALL_PACKAGES.filter(p => p.category === 'Web Infrastructure & Engineering');
-  const brandPackages = ALL_PACKAGES.filter(p => p.category === 'Brand Identity & Industrial Systems');
-  const softwarePackages = ALL_PACKAGES.filter(p => p.category === 'Software & Application Builds');
+  const webPackages = ALL_PACKAGES.filter(p => p.category === 'Web Design & Development');
+  const brandPackages = ALL_PACKAGES.filter(p => p.category === 'Graphic Design & Branding');
+  const softwarePackages = ALL_PACKAGES.filter(p => p.category === 'App Development');
 
   const slides = [
     { id: 'cover', title: '01 / Overview & Manifesto' },
-    { id: 'web', title: '02 / Web Infrastructure' },
-    { id: 'brand', title: '03 / Brand Identity Systems' },
-    { id: 'software', title: '04 / Software & Application Builds' },
+    { id: 'web', title: '02 / Web Design & Development' },
+    { id: 'brand', title: '03 / Graphic Design & Branding' },
+    { id: 'software', title: '04 / App Development' },
     { id: 'order', title: '05 / Direct WhatsApp Protocol' },
   ];
 
@@ -212,25 +212,25 @@ export default function RateCardPage() {
                 Engineered for Rigor.<br />Authored without Middlemen.
               </h1>
               <p className="text-lg sm:text-2xl font-delight-light text-neutral-700 max-w-4xl leading-relaxed">
-                We design and build verified web infrastructure, sharp vector identity systems, and signed Android runtimes for logistics fleets, industrial manufacturers, and ambitious founders. Every deliverable is hand-authored with ruthless attention to typography, sub-second execution, and full commercial copyright ownership.
+                We design and build modern websites, clean brand identity systems, and Android &amp; web apps for clinics, cafes, retail stores, service brands, and growing companies. Every deliverable is hand-authored with attention to typography, fast performance, and full commercial copyright ownership.
               </p>
             </div>
 
             {/* Bottom 3 Core Pillars */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-neutral-200">
               <div>
-                <div className="font-mono text-xs text-neutral-400 mb-1">PRACTICE DOMAIN 01</div>
-                <div className="text-base font-delight-bold text-neutral-950 mb-1">Web Infrastructure</div>
+                <div className="font-mono text-xs text-neutral-400 mb-1">PILLAR 01</div>
+                <div className="text-base font-delight-bold text-neutral-950 mb-1">Web Design &amp; Development</div>
                 <p className="text-xs font-delight-light text-neutral-600 leading-relaxed">
-                  Verified corporate digital footprints, RFQ matrices, and edge-routed enterprise portals with zero bloated code.
+                  Clean business websites, multi-page portals, online catalogs, and custom web applications built for any growing business.
                 </p>
               </div>
 
               <div>
-                <div className="font-mono text-xs text-neutral-400 mb-1">PRACTICE DOMAIN 02</div>
-                <div className="text-base font-delight-bold text-neutral-950 mb-1">Brand Identity Systems</div>
+                <div className="font-mono text-xs text-neutral-400 mb-1">PILLAR 02</div>
+                <div className="text-base font-delight-bold text-neutral-950 mb-1">Graphic Design &amp; Branding</div>
                 <p className="text-xs font-delight-light text-neutral-600 leading-relaxed">
-                  Precision geometric vector marks, complete stationery systems, and dimensional vehicle/container livery blueprints.
+                  Original logos, complete brand kits, business stationery, and physical packaging, uniform, and signage branding.
                 </p>
               </div>
 
@@ -264,7 +264,7 @@ export default function RateCardPage() {
                     02 / PRACTICE DOMAIN
                   </span>
                   <h2 className="text-3xl sm:text-5xl font-delight-extrabold text-neutral-950 tracking-tight">
-                    Web Infrastructure & Engineering
+                    Web Design &amp; Development
                   </h2>
                 </div>
                 <div className="font-mono text-xs text-neutral-500 sm:text-right">
@@ -276,9 +276,9 @@ export default function RateCardPage() {
               {/* Preferable Variant Editorial Note */}
               <div className="mb-6 bg-neutral-50 border-l-2 border-neutral-950 p-4 rounded-r-xl text-xs sm:text-sm font-delight-regular text-neutral-700">
                 <span className="font-delight-bold text-neutral-950 not-italic">How They Differ: </span>
-                Tier 1 is designed for corporate vendor onboarding audits and tenders. Tier 2 introduces dynamic RFQ capture, interactive branch maps, and spec sheet downloads. Tier 3 is a comprehensive custom B2B web app with role-gated client portals, freight rate engines, and API interoperability.
+                Tier 1 (Business Website) gives any company a clean, trustworthy online footprint with WhatsApp inquiry triggers. Tier 2 (Multi-Page Portal &amp; Store) adds dynamic quote capture, interactive branch maps, and brochure downloads. Tier 3 (Custom Web Application) delivers a custom web platform with role-gated client/dealer portals, pricing calculators, and API integrations.
                 <div className="mt-2 text-xs font-delight-medium italic text-neutral-800">
-                  ★ Recommended for most expanding operations: Enterprise Grid (Tier 2) delivers the optimal balance of dynamic RFQ intake, technical spec downloads, and multi-hub mapping within a fast 2 to 3 week delivery window.
+                  ★ Recommended for most growing businesses: Multi-Page Portal &amp; Store (Tier 2) delivers the optimal balance of dynamic quote intake, downloadable brochures, and branch mapping within a fast 2 to 3 week delivery window.
                 </div>
               </div>
 
@@ -383,7 +383,7 @@ export default function RateCardPage() {
                     03 / PRACTICE DOMAIN
                   </span>
                   <h2 className="text-3xl sm:text-5xl font-delight-extrabold text-neutral-950 tracking-tight">
-                    Brand Identity & Industrial Systems
+                    Graphic Design &amp; Branding
                   </h2>
                 </div>
                 <div className="font-mono text-xs text-neutral-500 sm:text-right">
@@ -395,9 +395,9 @@ export default function RateCardPage() {
               {/* Preferable Variant Editorial Note */}
               <div className="mb-6 bg-neutral-50 border-l-2 border-neutral-950 p-4 rounded-r-xl text-xs sm:text-sm font-delight-regular text-neutral-700">
                 <span className="font-delight-bold text-neutral-950 not-italic">How They Differ: </span>
-                Tier 1 focuses strictly on a sharp, mathematical geometric logo mark suitable for CNC, embroidery, and signage. Tier 2 broadens this into a complete commercial identity system covering invoices, letterheads, and social skins. Tier 3 delivers physical real-world blueprints with millimeter scale markers for truck fleets, containers, and factory floor workwear.
+                Tier 1 (Logo Design) focuses on a clean, original vector logo suitable for websites, social media, and signage. Tier 2 (Complete Brand Kit) broadens this into business stationery covering invoices, letterheads, and social templates. Tier 3 (Packaging &amp; Print Branding) delivers physical packaging, uniforms, storefront signage, and merchandise branding blueprints.
                 <div className="mt-2 text-xs font-delight-medium italic text-neutral-800">
-                  ★ Recommended for growing transport firms & industrial suppliers: System Identity Matrix (Tier 2 at ₹5,499) unifies every customer-facing interaction, from WhatsApp invoice skins and formal purchase orders to digital letterheads, creating an instant enterprise impression.
+                  ★ Recommended for growing businesses: Complete Brand Kit (Tier 2 at ₹5,499) unifies every customer-facing touchpoint, from WhatsApp invoice skins and visiting cards to digital letterheads, creating an instant professional impression.
                 </div>
               </div>
 
@@ -502,11 +502,11 @@ export default function RateCardPage() {
                     04 / PRACTICE DOMAIN
                   </span>
                   <h2 className="text-3xl sm:text-5xl font-delight-extrabold text-neutral-950 tracking-tight">
-                    Software & Application Builds
+                    App Development
                   </h2>
                 </div>
                 <div className="font-mono text-xs text-neutral-500 sm:text-right">
-                  <span>Android APKs & Full-Stack Cloud SPAs</span><br />
+                  <span>Android APKs &amp; Full-Stack Cloud SPAs</span><br />
                   <span className="text-neutral-400">Starting at ₹3,999 to ₹9,999</span>
                 </div>
               </div>
@@ -514,9 +514,9 @@ export default function RateCardPage() {
               {/* Preferable Variant Editorial Note */}
               <div className="mb-6 bg-neutral-50 border-l-2 border-neutral-950 p-4 rounded-r-xl text-xs sm:text-sm font-delight-regular text-neutral-700">
                 <span className="font-delight-bold text-neutral-950 not-italic">How They Differ: </span>
-                Mobile Utility (Android Tier 1 at ₹3,999) is a lean, signed APK for quick internal reference and driver dispatch without app store friction. Core Android Runtime (Tier 2 at ₹9,999) delivers dynamic database synchronization, authenticated operator accounts, and Play Store AAB bundles. Progressive Edge PWA (Tier 3 at ₹3,999) offers zero-install universal browser reach across iOS and Android. Full-Stack Application (Tier 4 at ₹9,999) provides a complete operational command dashboard with role-based access, shipment ledger CRUD, and CSV analytics.
+                Android App (Standard at ₹3,999) is a lean, signed APK for quick customer or team access without app store friction. Android App (Pro at ₹9,999) delivers live database sync, user logins, Razorpay/UPI payments, and Play Store AAB bundles. Web App / PWA (Standard at ₹3,999) offers zero-install universal browser reach across iOS and Android. Full-Stack App (Pro at ₹9,999) provides a complete operational dashboard with role-based access, order/booking CRUD, and CSV analytics.
                 <div className="mt-2 text-xs font-delight-medium italic text-neutral-800">
-                  ★ Recommended for internal field teams: Core Android Runtime (Tier 2) when physical drivers and warehouse handlers need verified accounts and live tracking; or Full-Stack Application (Tier 4) when back-office staff require a desktop operational command center.
+                  ★ Recommended for active businesses: Android App (Pro) when customers or staff need verified accounts and live mobile tracking; or Full-Stack App (Pro) when teams require a desktop and mobile web command center.
                 </div>
               </div>
 
